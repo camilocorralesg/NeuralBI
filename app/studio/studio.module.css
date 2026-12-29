@@ -1,0 +1,100 @@
+/* Isolated typography scope for /studio using NeuralBI's «Instrumento» faces (Archivo + Martian Mono). */
+@font-face {
+  font-family: 'Studio Archivo Respaldo';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto');
+  font-stretch: 100%;
+  size-adjust: 98.2%;
+  ascent-override: 89.4%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Studio Archivo Respaldo';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto');
+  font-stretch: 108%;
+  size-adjust: 110.9%;
+  ascent-override: 79.2%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Studio Archivo Respaldo';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto');
+  font-stretch: 118%;
+  size-adjust: 119.6%;
+  ascent-override: 73.4%;
+  descent-override: 17.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Studio Martian Respaldo';
+  src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Menlo');
+  size-adjust: 116.6%;
+  ascent-override: 85.8%;
+  descent-override: 17.2%;
+  line-gap-override: 0%;
+}
+
+.studio {
+  --font-sans: var(--font-archivo), 'Studio Archivo Respaldo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: var(--font-archivo), 'Studio Archivo Respaldo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: var(--font-sans);
+  --font-button: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-martian), 'Studio Martian Respaldo', ui-monospace, 'SFMono-Regular', monospace;
+
+  --st-ground: #000000;
+  --st-surface-1: #0a0b0d;
+  --st-surface-2: #111316;
+  --st-surface-3: #181a1f;
+  --st-ink: #ffffff;
+  --st-ink-2: #b8b8b8;
+  --st-ink-3: #9c9c9c;
+  --st-line: #23252a;
+  --st-line-strong: #353840;
+  --st-accent: #c6ff34;
+  --st-accent-ink: #080908;
+  --st-danger: #ff6a55;
+  --st-amber: #ffb547;
+
+  --st-power-bi: #f2c811;
+  --st-power-apps: #e7a2cd;
+  --st-power-automate: #9bc5ec;
+  --st-copilot-studio: #a2d8c1;
+
+  --st-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --st-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--st-ground);
+  color: var(--st-ink);
+  font-family: var(--font-body);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:where(.studio) :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(.studio) :is(h3, button, nav a) {
+  font-stretch: 108%;
+}
+
+:where(.studio) p {
+  text-wrap: pretty;
+}
+
+/* Keep the published site's cookie notice from overlapping studio prototypes. */
+.studio ~ section {
+  display: none;
+}

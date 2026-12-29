@@ -1,16 +1,46 @@
-# React + Vite
+# NeuralBI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+El sitio web de NeuralBI, consultoría de datos e IA de Microsoft. Next.js 15 (App Router) con React 19, CSS Modules y animaciones propias en WebGL, SVG y CSS. En español e inglés.
 
-Currently, two official plugins are available:
+## Empezar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Abre `http://localhost:3000/NeuralBI`: todo el sitio vive bajo `/NeuralBI` (`basePath`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El formulario de contacto guarda cada solicitud en Zoho CRM. Para probarlo, copia `.env.example` a `.env.local` y complétalo; esas claves no se suben al repositorio.
 
-## Expanding the Oxlint configuration
+| Comando | Qué hace |
+| :--- | :--- |
+| `npm run dev` | Servidor de desarrollo (escribe en `.next-dev/`) |
+| `npm run test` | Todas las pruebas, con Vitest |
+| `npm run lint` | Revisión del código, con Oxlint |
+| `npm run build` | Versión de producción (escribe en `.next/`) |
+| `npm run checklist` | Las tres anteriores en cadena. Obligatorio antes de una entrega mayor |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Dónde está cada cosa
+
+| Carpeta | Contenido |
+| :--- | :--- |
+| `app/` | Las páginas, el formulario (`api/lead`), las fuentes y los estilos globales |
+| `components/lab/` | La home, «Encuentro», y el taller donde se diseña (`/lab`) |
+| `components/` | Lo que comparte todo el sitio: la intro, el logo, el desplazamiento y la analítica |
+| `lib/` | Textos en los dos idiomas, consentimiento, desplazamiento |
+| `test/` | Las pruebas |
+
+## Varios sitios, uno al azar
+
+La home va a tener más de un diseño completo y cada visita verá uno al azar. Se hacen uno por uno. El primero es «Encuentro», que es la home desde el 29 de diciembre de 2026; cada una de sus secciones se puede ver sola en `/lab`. Todavía no hay un segundo.
+
+## Qué leer
+
+| Documento | Para qué |
+| :--- | :--- |
+| [AGENTS.md](AGENTS.md) | Cómo se trabaja en este repositorio. Obligatorio para agentes de IA |
+| [PRODUCT.md](PRODUCT.md) | Qué es NeuralBI, para quién y con qué carácter |
+| [DESIGN.md](DESIGN.md) | Lo que comparte todo el sitio: tokens, letra, movimiento, rendimiento y las reglas de cada diseño (sección 8). Guarda, como registro, el diseño de la home anterior |
+| [DESIGN.encuentro.md](DESIGN.encuentro.md) | El diseño de la home, «Encuentro» |
+| [components/lab/BRIEF.md](components/lab/BRIEF.md) | El encargo del rediseño, lo que se eligió en cada sección, lo que falta por decidir y dónde están las copias de lo que se borró |

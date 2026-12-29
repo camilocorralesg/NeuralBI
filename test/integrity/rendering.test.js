@@ -23,12 +23,11 @@ const webpInfo = (file) => {
 
 describe('Pre-Flight Integrity: rendering that looks the same in Safari and Chrome', () => {
   it('draws film grain from a fixed tile, never an SVG feTurbulence filter (WebKit renders it differently)', () => {
-    for (const file of ['app/globals.css', 'components/sections/ArsenalExperience.module.css']) {
-      // The filter itself, inline or URL-encoded in a data URI (comments may still name it).
-      expect(read(file)).not.toMatch(/<feTurbulence|%3CfeTurbulence/);
-    }
+    const drawn = ['app', 'components'].flatMap((folder) => fs.readdirSync(path.join(root, folder), { recursive: true }).filter((file) => /\.(css|jsx?)$/.test(file)).map((file) => path.join(folder, file)));
+    expect(drawn.length).toBeGreaterThan(50);
+    // The filter itself, inline or URL-encoded in a data URI (comments may still name it).
+    drawn.forEach((file) => expect(read(file), file).not.toMatch(/<feTurbulence|%3CfeTurbulence/));
     expect(read('app/globals.css')).toMatch(/\.grain-overlay \{[^}]*url\('\/NeuralBI\/assets\/grain\.webp'\)/);
-    expect(read('components/sections/ArsenalExperience.module.css')).toContain("--arsenal-grain: url('/NeuralBI/assets/grain.webp')");
   });
 
   it('lays one static dither over the page, so dark CSS gradients do not band in WebKit', () => {
@@ -50,13 +49,5 @@ describe('Pre-Flight Integrity: rendering that looks the same in Safari and Chro
     expect(dither.signature).toBe('89504e470d0a1a0a');
     expect([dither.width, dither.height]).toEqual([128, 128]);
     expect(dither.bytes).toBeLessThan(8000);
-  });
-
-  it('gates the travelling edge beam on path() motion paths, not on basic shapes some Safari versions lack', () => {
-    for (const file of ['components/EdgeBeam.module.css', 'components/sections/Impact.module.css', 'components/sections/FooterCTA.module.css']) {
-      expect(read(file)).not.toMatch(/@supports not \(offset-path: inset/);
-      expect(read(file)).toMatch(/@supports not \(offset-path: path\('M 0 0 H 1'\)\)/);
-    }
-    expect(read('components/EdgeBeam.module.css')).toContain('offset-path: var(--beam-path,');
   });
 });

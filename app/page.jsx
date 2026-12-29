@@ -1,7 +1,6 @@
-'use client';
+import Site from '../components/lab/encuentro/Site';
 
-import App from '../components/App';
-
+/** The home is «Encuentro» (DESIGN.encuentro.md). */
 export default function Home() {
-  return <App />;
+  return <Site />;
 }

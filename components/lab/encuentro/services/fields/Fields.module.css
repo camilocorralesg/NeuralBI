@@ -1,0 +1,168 @@
+/* «Cuatro campos». Four fields of colour side by side; the one that opens takes the row and the others stay as strips. */
+.section { position: relative; padding: 9svh 0 12svh; }
+/* What comes next is one more field, as near as they are to one another. */
+.section[data-joined] { padding-bottom: 8px; }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto clamp(1.5rem, 4svh, 2.5rem); padding: 0 var(--gutter); }
+.header p { max-width: 26em; margin-top: 0; }
+
+.row { --thin: 92px; --ink: #0a0a0a; --round: 28px; position: relative; display: grid; grid-template-columns: var(--tracks); gap: 8px; height: clamp(560px, 100svh - 200px, 820px); margin: 0 12px; touch-action: pan-y; scroll-margin-top: 12px; }
+.picture { position: absolute; inset: 0; pointer-events: none; }
+.picture canvas { display: block; width: 100%; height: 100%; }
+
+.field { container-type: inline-size; position: relative; display: grid; min-width: 0; min-height: 0; border-radius: var(--round); color: var(--ink); font-family: var(--font-ui); font-stretch: var(--stretch-ui); overflow: hidden; scroll-margin-top: 12px; }
+.field:nth-of-type(1) { --own: #f2c811; --pale: #ffeb8a; }
+.field:nth-of-type(2) { --own: #e879d9; --pale: #ffc4ea; }
+.field:nth-of-type(3) { --own: #5b93ff; --pale: #a9d4ff; }
+.field:nth-of-type(4) { --own: #38d6b5; --pale: #b4f7d2; }
+/* Until its picture is there, or if it cannot be, a field is its colour. */
+.row:not([data-live]) .field { background: radial-gradient(circle at 30% 20%, var(--pale), var(--own) 62%); transition: background-color .2s; }
+
+/* The name: a button that opens its field, and that covers it while it is shut. */
+.name { min-width: 0; font: inherit; }
+.name button { display: flex; align-items: center; gap: .75rem; max-width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; font-stretch: inherit; text-align: left; cursor: pointer; }
+.field:not([data-state='open']) .name button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.badge { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--ink); }
+.badge img { display: block; width: 26px; height: 26px; object-fit: contain; }
+.tool { font-size: clamp(1rem, 6.6cqi, 1.375rem); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; white-space: nowrap; }
+.glyph { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; transition: transform .5s var(--ease-out), background-color .2s var(--ease-out); }
+.glyph::before, .glyph::after { content: ''; position: absolute; top: 21px; left: 13px; width: 18px; height: 2px; border-radius: 1px; background: var(--ink); }
+.glyph::after { transform: rotate(90deg); }
+.field[data-state='open'] .glyph { transform: rotate(135deg); }
+.name button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.field:not([data-state='open']) .name button:focus-visible { outline: none; }
+.field:not([data-state='open']) .name button:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -9px; border-radius: var(--round); }
+
+.promise { font-size: clamp(1.25rem, 7.6cqi, 1.75rem); font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.body { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.zones { min-width: 0; min-height: 0; list-style: none; }
+.zones button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-stretch: inherit; text-align: left; cursor: pointer; }
+.zones strong { font-weight: 500; }
+.zones button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.cover, .art { position: relative; min-height: 0; }
+.still { position: absolute; inset: 0; object-fit: contain; }
+
+/* Shut */
+.field[data-state='shut'] { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 16px; padding: 20px 20px 14px; }
+.field[data-state='shut'] .promise { min-height: 4.32em; }
+.field[data-state='shut'] :is(.body, .art, .says > span) { display: none; }
+.field[data-state='shut'] .zones { position: relative; z-index: 1; margin: 0 -10px; }
+.field[data-state='shut'] .zones button { position: relative; display: block; width: 100%; padding: .4375rem 10px; border-radius: 10px; font-size: clamp(.875rem, 4.8cqi, 1rem); line-height: 1.2; }
+.field[data-state='shut'] .zones strong { display: block; transition: transform .5s var(--ease-out); }
+.field[data-state='shut'] .zones button::before { content: ''; position: absolute; top: calc(50% - 4px); left: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .5s var(--ease-out); }
+.field[data-state='shut'] .zones [data-slot='0'] button::before { transform: none; }
+.field[data-state='shut'] .zones [data-slot='0'] strong { max-width: calc(100% - 18px); transform: translateX(18px); }
+
+/* A strip, with the name along it */
+.field[data-state='thin'] { padding: 24px 0; }
+.field[data-state='thin'] :is(.promise, .cover, .body, .zones) { display: none; }
+.field[data-state='thin'] .name, .field[data-state='thin'] .name button { height: 100%; width: 100%; }
+/* Under the logo: at the foot of the last one is where the page has its pause. */
+.field[data-state='thin'] .name button { flex-direction: column; gap: 1.25rem; }
+.field[data-state='thin'] .tool { font-size: 1.375rem; writing-mode: vertical-rl; transform: rotate(180deg); }
+.field[data-state='thin'] .glyph { display: none; }
+
+/* Open */
+.field[data-state='open'] { grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); gap: 18px clamp(1.5rem, 5cqi, 5rem); align-items: center; padding: 22px; }
+.field[data-state='open'] :is(.promise, .cover) { display: none; }
+.field[data-state='open'] .tool { font-size: clamp(1.25rem, 3cqi, 1.75rem); }
+.field[data-state='open'] .body { max-width: 34rem; min-height: 44px; margin: 0 52px 0 auto; font-size: clamp(.9375rem, 1.5cqi, 1.0625rem); }
+.field[data-state='open'] .zones { display: grid; grid-column: 1 / -1; grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr) clamp(180px, 23cqi, 270px); gap: 10px; height: 100%; }
+.field[data-state='open'] li { min-width: 0; min-height: 0; border-radius: 16px; }
+.field[data-state='open'] [data-slot='0'] { grid-area: 1 / 1 / -1 / 2; }
+.field[data-state='open'] [data-slot='1'] { grid-area: 1 / 2; }
+.field[data-state='open'] [data-slot='2'] { grid-area: 2 / 2; }
+.field[data-state='open'] [data-slot='3'] { grid-area: 3 / 2; }
+.field[data-state='open'] .zones button { display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: 16px; }
+.art { flex: 1; border-radius: 16px; }
+.field[data-state='open'] li:not([data-slot='0']) .art { margin: 8px 8px 0; }
+.field[data-state='open'] li:not([data-slot='0']) .says { padding: 6px 14px 12px; font-size: 1rem; line-height: 1.15; }
+.field[data-state='open'] li:not([data-slot='0']) .says > span { display: none; }
+.field[data-state='open'] [data-slot='0'] .says { display: grid; gap: .375rem; padding: 14px 4px 0; }
+.field[data-state='open'] [data-slot='0'] strong { font-size: clamp(1.5rem, 3.6cqi, 2.5rem); font-stretch: var(--stretch-display); line-height: 1.05; letter-spacing: -.03em; }
+.field[data-state='open'] [data-slot='0'] .says > span { font-size: clamp(1rem, 1.8cqi, 1.3125rem); line-height: 1.35; text-wrap: pretty; }
+
+/* The words come in once their field is there, and again each time they change places. */
+@keyframes comes { from { opacity: 0; transform: translateY(12px); } }
+@keyframes leads { from { opacity: 0; transform: translateY(16px); } }
+@keyframes waits { from { opacity: 0; } }
+.promise, .field[data-state='shut'] .zones, .field:not([data-state='open']) .tool { animation: comes .6s var(--ease-out) .2s backwards; }
+.body { animation: waits .6s var(--ease-out) .5s backwards; }
+.field[data-state='open'] [data-slot='0'] .says { animation: leads .65s var(--ease-out) .5s backwards; }
+.field[data-state='open'] li:not([data-slot='0']) .says { animation: waits .5s var(--ease-out) .7s backwards; }
+.field:not([data-state='shut']) .glyph { animation: waits .4s var(--ease-out) .45s backwards; }
+.row[data-dark] .field > * { opacity: 0; }
+.row:not([data-dark]) .field > * { transition: opacity .5s var(--ease-out); }
+
+/* In a narrow column the name goes under its logo, away from the button. */
+@container (max-width: 290px) {
+  .field[data-state='shut'] .name button { flex-direction: column; align-items: flex-start; gap: .5rem; }
+}
+
+/* A phone that lies down: a whole field in its screen, and of each one that is shut the characteristic that is being drawn. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .row { --thin: 60px; --round: 22px; height: max(336px, 100svh - 24px); gap: 6px; }
+  .badge { width: 36px; height: 36px; border-radius: 11px; }
+  .badge img { width: 22px; height: 22px; }
+  .tool, .field[data-state='thin'] .tool { font-size: 1rem; }
+  .glyph { top: 10px; right: 8px; }
+  .promise { font-size: clamp(1rem, 8.6cqi, 1.25rem); }
+  .field[data-state='shut'] { gap: 6px; padding: 14px 14px 6px; }
+  .field[data-state='shut'] li:not([data-slot='0']) { display: none; }
+  .field[data-state='shut']:last-of-type .zones { margin-right: 34px; }     /* the page's pause is in that corner */
+  .field[data-state='thin'] { padding: 14px 0; }
+  .field[data-state='open'] { gap: 10px 1.5rem; padding: 14px; }
+  .field[data-state='open'] .tool { font-size: 1.25rem; }
+  .field[data-state='open'] .body { margin-right: 44px; font-size: .875rem; line-height: 1.35; }
+  .field[data-state='open'] .zones { grid-template-columns: minmax(0, 1fr) clamp(150px, 27cqi, 200px); gap: 6px; }
+  .field[data-state='open'] li:not([data-slot='0']) .art { margin: 4px 4px 0; }
+  .field[data-state='open'] li:not([data-slot='0']) .says { padding: 2px 10px 6px; font-size: .8125rem; }
+  .field[data-state='open'] [data-slot='0'] .says { gap: .125rem; padding: 8px 2px 0; }
+  .field[data-state='open'] [data-slot='0'] strong { font-size: 1.375rem; }
+  .field[data-state='open'] [data-slot='0'] .says > span { font-size: .9375rem; line-height: 1.3; }
+}
+
+/* Two and two; and once one is open, one over another */
+@media (max-aspect-ratio: 1/1) {
+  .row { --thin: 52px; --round: 22px; grid-template: var(--tracks) / minmax(0, 1fr); height: clamp(720px, 100svh - 84px, 960px); gap: 6px; }
+  .row:not([data-open]) { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .field[data-state='shut'] { gap: 8px; padding: 14px 14px 8px; }
+  .field[data-state='shut'] .name button { flex-direction: column; align-items: flex-start; gap: .625rem; }
+  .field[data-state='shut'] .glyph { top: 10px; right: 6px; }
+  .field[data-state='shut'] .promise { min-height: 5.4em; }
+  .promise { font-size: clamp(.875rem, 9.4cqi, 1.875rem); text-wrap: pretty; }
+  /* Of its characteristics, the one that is being drawn. */
+  .field[data-state='shut'] li:not([data-slot='0']) { display: none; }
+  .field[data-state='shut'] .zones button { font-size: clamp(.75rem, 6.4cqi, 1.0625rem); }
+  .badge { width: 36px; height: 36px; border-radius: 11px; }
+  .badge img { width: 22px; height: 22px; }
+  .tool { font-size: clamp(.875rem, 9.4cqi, 1.5rem); }
+  .field[data-state='thin'] { padding: 0 14px; }
+  .field[data-state='thin'] .name button { flex-direction: row; justify-content: flex-start; }
+  .field[data-state='thin'] .tool { font-size: 1.0625rem; writing-mode: horizontal-tb; transform: none; }
+  .field[data-state='thin'] .glyph { display: block; top: 4px; right: 6px; }
+  .field[data-state='open'] { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .field[data-state='open'] .glyph { top: 10px; right: 8px; }
+  .field[data-state='open'] .tool { font-size: 1.25rem; }
+  .field[data-state='open'] .body { max-width: 38rem; margin: 0; font-size: clamp(.875rem, 2.3cqi, 1.125rem); line-height: 1.4; }
+  .field[data-state='open'] .zones { grid-template: minmax(0, 1fr) clamp(98px, 15cqi, 150px) / repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .field[data-state='open'] [data-slot='0'] { grid-area: 1 / 1 / 2 / -1; }
+  .field[data-state='open'] [data-slot='1'] { grid-area: 2 / 1; }
+  .field[data-state='open'] [data-slot='2'] { grid-area: 2 / 2; }
+  .field[data-state='open'] [data-slot='3'] { grid-area: 2 / 3; }
+  .field[data-state='open'] li:not([data-slot='0']) .art { margin: 5px 5px 0; }
+  .field[data-state='open'] li:not([data-slot='0']) .says { padding: 3px 8px 8px; font-size: clamp(.75rem, 2cqi, 1rem); }
+  .field[data-state='open'] [data-slot='0'] .says { padding: 10px 2px 2px; }
+  .field[data-state='open'] [data-slot='0'] strong { font-size: clamp(1.375rem, 5cqi, 2.25rem); }
+}
+
+/* Without a graphics card, or if its picture is lost: the colours, and each characteristic as it is best told. */
+.row[data-plain] .still { display: block; }
+:is(.row[data-plain], [data-flat] ~ * .row) .still { width: 100%; height: 100%; }
+:is(.row[data-plain], [data-flat] ~ * .row) .field[data-state='open'] li:not([data-slot='0']) { background: rgba(10, 10, 10, .1); }
+:is(.row[data-plain], [data-flat] ~ * .row) .field[data-state='open'] [data-slot='0'] .art { background: rgba(10, 10, 10, .07); }
+
+/* The site gives every change a hundredth of a millisecond here, and a row measured just after it would still have the shape it had. */
+@media (prefers-reduced-motion: reduce) {
+  .promise, .body, .zones, .tool, .says, .glyph { animation: none !important; }
+  .row, .row *, .row *::before, .row *::after { transition: none !important; }
+}

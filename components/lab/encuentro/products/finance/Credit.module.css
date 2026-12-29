@@ -1,0 +1,95 @@
+.canvas { grid-template-columns: minmax(0, 1fr) 19em; align-items: center; gap: 1.4em; }
+.desk { display: grid; height: 100%; min-width: 0; min-height: 0; }
+.body { grid-template: 6.6em minmax(0, 1.08fr) minmax(0, .92fr) / repeat(2, minmax(0, 1fr)); }
+.body > [data-area='line'] { grid-area: 1 / 1 / auto / span 2; }
+.body > [data-area='books'] { grid-area: 2 / 1; }
+.body > [data-area='rating'] { grid-area: 2 / 2; }
+.body > [data-area='votes'] { grid-area: 3 / 1; }
+.body > [data-area='record'] { grid-area: 3 / 2; }
+
+/* What is asked for, and how far it has got. */
+.line { flex-direction: row; align-items: center; gap: 2.4em; }
+.much { display: grid; flex: none; gap: .22em; }
+.much span, .much em { color: var(--lead); font-size: var(--small); font-style: normal; white-space: nowrap; }
+.much strong { font-size: 1.7em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
+.stages { display: grid; flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4em; margin: 0; padding: 0; list-style: none; }
+.stages li { display: grid; gap: .2em; min-width: 0; color: var(--lead); white-space: nowrap; transition: color .32s var(--ease-out); }
+.stages i { display: block; height: .5em; margin-bottom: .45em; border-radius: 99em; background: var(--g1); transition: background-color .32s var(--ease-out); }
+.stages strong { font-size: max(.88em, 11px); font-weight: 500; }
+.stages small { font-size: var(--small); opacity: 0; transition: opacity .32s var(--ease-out); }
+.stages [data-at] { color: var(--ink); }
+.stages [data-at] small { color: var(--lead); opacity: 1; }
+.stages [data-at='done'] i { background: var(--ink); }
+.stages [data-at='now'] i { background: var(--told); }
+.stages [data-at='now'] strong { font-weight: 600; }
+
+.books { flex: 1; }
+.books td:last-child, .books th:last-child { color: var(--ink); font-weight: 600; }
+.books tbody tr { opacity: .16; }
+.books tbody tr[data-in] { opacity: 1; }
+
+/* The scale gets darker as the risk goes up. */
+.scale { position: relative; padding-top: 2.4em; }
+.scale ol { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2em; margin: 0; padding: 0; list-style: none; }
+.scale li { display: grid; place-items: center; height: 2.1em; background: color-mix(in srgb, var(--g3) calc(var(--i) * 13%), var(--g1)); font-size: var(--small); font-weight: 500; }
+.scale li:first-child { border-radius: .7em 0 0 .7em; }
+.scale li:last-child { border-radius: 0 .7em .7em 0; }
+.scale p { display: flex; justify-content: space-between; margin: .5em 0 0; color: var(--lead); font-size: var(--small); line-height: 1.1; }
+.grade { position: absolute; top: 0; padding: .45em .75em; border-radius: 99em; background: var(--told); color: #0a0b08; font-size: max(.9em, 11px); font-weight: 600; line-height: 1; opacity: 0; transform: translate(-50%, -.7em); transition: opacity .3s var(--ease-out), transform .5s var(--ease-out); }
+.grade::after { content: ''; position: absolute; top: 100%; left: 50%; width: .16em; height: .75em; margin-left: -.08em; background: var(--ink); }
+.grade[data-on] { opacity: 1; transform: translate(-50%, 0); }
+.checks { display: grid; flex: 1; align-content: space-between; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 6.4em; align-items: center; gap: .65em; opacity: .4; white-space: nowrap; transition: opacity .32s var(--ease-out); }
+.checks li[data-on] { opacity: 1; }
+.checks li > span:nth-child(2) { font-size: max(.88em, 11px); }
+.checks b { font-size: max(.88em, 11px); font-weight: 600; }
+.checks small { color: var(--lead); font-size: var(--small); text-align: right; }
+
+.votes { display: grid; flex: 1; align-content: space-between; margin: 0; padding: 0; list-style: none; }
+.votes li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8em; }
+.votes li + li { border-top: 1px solid var(--g1); }
+.votes li { padding: .5em 0; }
+.votes li > div { display: grid; gap: .1em; white-space: nowrap; }
+.votes strong { font-size: max(.92em, 11px); font-weight: 500; }
+.votes small { color: var(--lead); font-size: var(--small); }
+.votes li > :first-child { background: var(--card); }
+.votes li > [data-tone='told']:first-child { background: var(--told); }
+
+.record { display: grid; flex: 1; align-content: space-between; margin: 0 -.5em; padding: 0; list-style: none; }
+.record li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); align-items: baseline; gap: .4em; padding: .3em .5em; border-radius: .6em; opacity: 0; transform: translateY(-.5em); white-space: nowrap; transition: opacity .32s var(--ease-out), transform .5s var(--ease-out), background-color .32s var(--ease-out); }
+.record li[data-on] { opacity: 1; transform: none; }
+.record li[data-new] { background: color-mix(in srgb, var(--told) 26%, transparent); }
+.record small { color: var(--lead); font-size: var(--small); }
+.record span { overflow: hidden; font-size: max(.86em, 11px); text-overflow: ellipsis; }
+
+/* The phone of the last one who votes. */
+.phone { height: 40em; }
+.screen { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: .8em; min-height: 0; padding: .5em 1.1em 1.4em; }
+.asked { display: grid; gap: .3em; }
+.asked span { color: var(--lead); font-size: max(.88em, 11px); }
+.asked strong { font-size: 2.2em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.asked span:first-child { color: var(--ink); font-size: max(1em, 11px); font-weight: 600; }
+.small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4em; margin: 0; padding: 0; list-style: none; }
+.small li { display: grid; gap: .25em; padding: .7em .65em; border-radius: .9em; background: var(--screen); }
+.small span { color: var(--lead); font-size: var(--small); }
+.small strong { font-size: 1.2em; font-weight: 500; letter-spacing: -.02em; }
+.odd { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .7em; }
+.odd > div { display: grid; gap: .1em; white-space: nowrap; }
+.odd strong { font-size: max(.88em, 11px); font-weight: 500; }
+.odd small { color: var(--lead); font-size: var(--small); }
+.said { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--g1); list-style: none; }
+.said li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .6em; padding: .65em 0; border-bottom: 1px solid var(--g1); white-space: nowrap; }
+.said strong { font-size: max(.88em, 11px); font-weight: 500; }
+.said small { color: var(--lead); font-size: var(--small); text-align: right; }
+.lock { display: grid; justify-items: center; gap: .5em; font-size: max(.9em, 11px); text-align: center; transition: color .32s var(--ease-out); }
+.lock svg { width: 2.6em; height: 2.6em; stroke-width: 1.4; transition: color .32s var(--ease-out); }
+.odd, .screen > :last-child { transition: opacity .32s var(--ease-out), transform .16s var(--ease-out), background-color .32s var(--ease-out), color .32s var(--ease-out); }
+.odd:not([data-on]) { opacity: .3; }
+.screen > :last-child { height: 3em; }
+.screen:not([data-ready]) > :last-child { opacity: .3; }
+
+@container product (max-width: 960px) {
+  .canvas { grid-template-columns: 20.6em; justify-content: center; }
+  .phone { height: 100%; }
+  .screen { gap: .5em; padding-bottom: 1.1em; }
+}

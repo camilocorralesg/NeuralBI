@@ -1,0 +1,4 @@
+.land { position: absolute; width: var(--wide); aspect-ratio: 2; }
+.land > svg { width: 100%; height: 100%; stroke-linejoin: round; }
+.near { fill: var(--g2); stroke: var(--screen); stroke-width: 1; }
+.far { fill: var(--g1); stroke: var(--screen); stroke-width: 1; }

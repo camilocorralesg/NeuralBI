@@ -1,0 +1,110 @@
+.body { grid-template: minmax(0, 1fr) 15.4em / 32em minmax(0, 1fr); }
+.body > .talk { grid-area: 1 / 1 / span 2 / auto; }
+.body > [data-area='map'] { grid-area: 1 / 2; }
+.body > [data-area='plan'] { grid-area: 2 / 2; }
+
+/* The map: the way there was, the one it found, and when the order gets there by each one. */
+.frame { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: inherit; }
+.land { --wide: 48em; top: -1.3em; left: -.6em; }
+.old, .way, .done { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.old { stroke: var(--ink); stroke-width: 2.4; transition: opacity .4s var(--ease-out); }
+.old[data-shut] { stroke-width: 2; stroke-dasharray: .1 5; opacity: .6; }
+.done { stroke: var(--ink); stroke-width: 2.8; }
+.way { stroke: var(--told); stroke-width: 3.4; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: .75; }
+.way[data-on] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.7s var(--ease-in-out), opacity .4s var(--ease-out), stroke-width .4s var(--ease-out); }
+.way[data-sure] { stroke-width: 4.6; opacity: 1; }
+.stop { fill: var(--card); stroke: var(--ink); stroke-width: 2.4; }
+.stop[data-on] { fill: var(--told); }
+.name { position: absolute; font-size: max(.85em, var(--small)); font-weight: 600; line-height: 1; white-space: nowrap; transform: translate(.85em, -50%); }
+.name[data-place='manzanillo'] { transform: translate(calc(-100% - .85em), -30%); }
+.name[data-place='buenaventura'] { transform: translate(-70%, .95em); }
+.shut { position: absolute; }
+.shut i { display: grid; place-items: center; width: 1.7em; height: 1.7em; margin: -.85em; border-radius: 50%; background: var(--ink); color: var(--card); }
+.shut svg { width: .95em; height: .95em; }
+.shut em { position: absolute; top: 0; left: 1.5em; padding: .5em .8em; border-radius: 99em; background: var(--ink); color: var(--card); font-size: var(--small); font-style: normal; font-weight: 500; line-height: 1; white-space: nowrap; transform: translateY(-50%); }
+.van { position: absolute; }
+.van svg { box-sizing: border-box; width: 2.3em; height: 2.3em; margin: -1.15em; padding: .5em; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 .16em var(--ink); }
+.key { display: grid; position: absolute; top: 1.1em; right: 1.3em; gap: .5em; margin: 0; padding: 0; color: var(--lead); font-size: var(--small); line-height: 1; list-style: none; }
+.key li { display: flex; align-items: center; justify-content: flex-end; gap: .6em; transition: opacity .4s var(--ease-out); }
+.key [data-new]:not([data-on]) { opacity: .4; }
+.key li::after { content: ''; width: 2em; border-top: .2em dotted var(--ink); }
+.key [data-new]::after { border-top: .3em solid var(--told); border-radius: 9em; }
+.time { display: grid; position: absolute; bottom: 1.1em; left: 1.1em; gap: .25em; min-width: 13.6em; padding: .85em 1.1em .9em; border-radius: 1em; background: var(--card); transition: background-color .4s var(--ease-out); }
+.time small { color: var(--lead); font-size: var(--small); white-space: nowrap; }
+.time strong { font-size: 1.55em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+.time[data-tone='ink'] { background: var(--ink); color: var(--card); }
+.time[data-tone='ink'] small { color: inherit; opacity: .75; }
+.time[data-tone='told'] { background: var(--told); color: #0a0b08; }
+.time[data-tone='told'] small { color: inherit; }
+
+/* The conversation goes up as it is written, and what was said the day before goes with it. What has not been looked up yet is there, quiet. */
+.talk { padding: .1em .9em .1em .1em; }
+.feed { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: .9em; min-height: 0; }
+.feed[data-stage='1'] { animation: rises .7s var(--ease-out); --by: 9em; }
+.feed[data-stage='2'] { animation: goes-up .6s var(--ease-out); --by: 5em; }
+@keyframes rises { from { transform: translateY(var(--by)); } }
+@keyframes goes-up { from { transform: translateY(var(--by)); } }
+.past { display: grid; justify-items: end; transition: opacity .3s var(--ease-out); }
+.past[data-last] { justify-items: start; }
+.past header { transition: opacity .3s var(--ease-out); }
+.feed[data-stage='1'] > .past:not([data-last]), .feed[data-stage='1'] > .past header, .feed[data-stage='2'] > .past { opacity: 0; }
+.told { margin: 0; padding: .9em 1.1em; border-radius: .35em 1.3em 1.3em; background: var(--screen); font-size: max(.95em, 11px); line-height: 1.42; }
+.looks { padding: .55em 1em; border-radius: 1em; box-shadow: inset 0 0 0 1.5px var(--g1); }
+.looks ul li[data-state='wait'] { opacity: .45; }
+.looks ul li[data-state='wait'] > span:first-child { border-top-color: var(--g1); animation: none; }
+.looks ul li > em { font-size: max(.89em, var(--small)); }
+.said { display: grid; gap: .7em; }
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .95em 1.1em; border-radius: 1.05em; background: color-mix(in srgb, var(--told) 22%, var(--card)); }
+.ask > p { margin: 0; font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; }
+.write { display: flex; align-items: center; justify-content: space-between; padding: .5em .5em .5em 1.2em; border-radius: 99em; background: var(--screen); color: var(--lead); font-size: max(.9em, 11px); }
+.write span { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--g1); color: var(--ink); }
+.write svg { width: 1.1em; height: 1.1em; }
+
+/* The week of the fleet: today is a line behind the trips. */
+.plan { gap: .6em; }
+.grid { display: grid; position: relative; flex: 1; grid-template-rows: auto minmax(0, 1fr); gap: .3em; min-height: 0; --head: 10.6em; }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); margin-left: var(--head); color: var(--lead); font-size: max(1em, 11px); line-height: 1; }
+.days span { font-size: var(--small); }
+.days [data-today] { color: var(--ink); font-weight: 600; }
+.grid ul { display: grid; grid-auto-rows: minmax(0, 1fr); gap: .3em; margin: 0; padding: 0; list-style: none; }
+.grid li { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); align-items: center; min-height: 0; }
+.grid li > span { display: flex; align-items: baseline; gap: .5em; white-space: nowrap; }
+.grid li strong { font-size: max(.87em, var(--small)); font-weight: 500; }
+.grid li small { color: var(--lead); font-size: var(--small); }
+.grid li > div { position: relative; height: 100%; border-radius: .5em; background: var(--card); }
+.grid b { display: flex; position: absolute; top: .16em; bottom: .16em; align-items: center; justify-content: center; border-radius: .45em; background: var(--g1); font-size: var(--small); font-weight: 500; white-space: nowrap; transition: opacity .35s var(--ease-out), transform .6s var(--ease-out), background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.grid .was[data-hit] { background: var(--ink); color: var(--card); }
+.grid .was[data-gone] { opacity: 0; }
+.grid .trip { background: var(--told); color: #0a0b08; opacity: 0; transform: translateX(-1.4em); }
+.grid .trip[data-on] { opacity: 1; transform: none; }
+.lines { display: grid; position: absolute; top: 1.2em; right: 0; bottom: 0; left: var(--head); grid-template-columns: repeat(5, 1fr); }
+.lines i:not(:first-child) { border-left: 1px solid var(--g1); }
+.now { position: absolute; top: 1.2em; bottom: 0; left: calc(var(--head) + (100% - var(--head)) * var(--at)); width: .14em; margin-left: -.07em; border-radius: 9em; background: var(--ink); }
+.grid b { z-index: 1; }
+
+@container product (max-width: 960px) {
+  .body { grid-template: 11.4em minmax(0, 1fr) / minmax(0, 1fr); }
+  .body > [data-area='map'] { grid-area: 1 / 1; }
+  .body > .talk { grid-area: 2 / 1; padding: 0; gap: .7em; }
+  .land { --wide: 25.5em; top: -.55em; left: .6em; }
+  .way { stroke-width: 5.5; }
+  .way[data-sure] { stroke-width: 7; }
+  .old, .old[data-shut], .done { stroke-width: 3.6; }
+  .old[data-shut] { stroke-dasharray: .1 7; }
+  .stop { stroke-width: 3.6; }
+  .name:is([data-place='cartagena'], [data-place='buenaventura']), .key { display: none; }
+  .van svg { width: 1.9em; height: 1.9em; margin: -.95em; padding: .4em; }
+  .time { bottom: .7em; left: .7em; min-width: 0; padding: .6em .8em; }
+  .time strong { font-size: 1.15em; }
+  .time small { max-width: 12.5em; white-space: normal; }
+  .time small:first-child { display: none; }
+  .feed { justify-content: flex-start; gap: .7em; }
+  .feed:not([data-stage='0']) .looks { display: none; }
+}
+/* A small phone: the map already says which port is shut, so once there is something to decide the notice goes. */
+@container product (max-width: 960px) and (max-height: 520px) {
+  .body { grid-template-rows: 14em minmax(0, 1fr); }
+  .feed > div > header { display: none; }
+  .feed[data-stage='2'] > div:not([data-extra]):nth-child(3) { display: none; }
+  .ask { flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 1em; }
+}

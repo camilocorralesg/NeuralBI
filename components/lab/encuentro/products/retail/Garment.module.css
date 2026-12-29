@@ -1,0 +1,9 @@
+.garment { flex: none; width: 2.2em; height: 2.2em; }
+.garment path { fill: var(--card); stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: fill .4s var(--ease-out); }
+.garment[data-lit] path { fill: var(--told); }
+.garment path[data-seam] { fill: none; }
+.coat path, .coat circle { fill: var(--told); stroke: #0a0b08; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.coat path[data-seam] { fill: none; }
+.coat path[data-deep] { fill: color-mix(in srgb, var(--told) 58%, #0a0b08); }
+.coat path[data-card] { fill: #ffffff; }
+.coat circle { fill: #0a0b08; stroke: none; }

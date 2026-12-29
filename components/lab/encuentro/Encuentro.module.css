@@ -1,0 +1,61 @@
+/* «Encuentro». Black, everything on one axis: the words, the button, the symbol and, at the foot, what it is built with. */
+.root { --still: url('/NeuralBI/assets/lab/encuentro/wide.webp'); background: #000000; }
+@media (max-aspect-ratio: 1/1) { .root { --still: url('/NeuralBI/assets/lab/encuentro/tall.webp'); } }
+.opening { position: relative; display: flex; flex-direction: column; align-items: center; height: max(100svh, 520px); padding: calc(72px + clamp(1.25rem, 6.6svh, 4.5rem)) var(--gutter) 0; }
+.words { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.title { font-size: clamp(2.125rem, min(4.3vw, 7.4svh), 4.5rem); font-weight: 500; line-height: 1.08; }
+.title span { margin-inline: auto; }
+.lead { max-width: 34em; margin-top: clamp(.875rem, 2.4svh, 1.5rem); color: #a8a8a8; font-family: var(--font-mono); font-size: clamp(.8125rem, .5rem + .5vw, 1rem); font-stretch: 100%; line-height: 1.7; }
+.actions { justify-content: center; margin-top: clamp(1rem, 2.8svh, 1.75rem); }
+
+.products { position: absolute; bottom: clamp(1rem, 4.4svh, 2.5rem); left: 50%; display: flex; list-style: none; opacity: calc(1 - var(--leave) * 7); transform: translateX(-50%); }
+.products li { display: flex; flex-direction: column; align-items: center; gap: .625rem; width: clamp(72px, min(5.9vw, 9.4svh), 92px); color: #a2a7a1; font: 500 .8125rem/1.25 var(--font-ui); font-stretch: var(--stretch-ui); text-align: center; text-wrap: balance; transition: color .5s var(--ease-out); }
+.products img { display: block; width: 28px; height: 28px; object-fit: contain; filter: grayscale(1) brightness(1.25) contrast(.8); opacity: .62; transition: filter .5s var(--ease-out), opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.root[data-step='0'] .products li:nth-child(1), .root[data-step='1'] .products li:nth-child(2), .root[data-step='2'] .products li:nth-child(3), .root[data-step='3'] .products li:nth-child(4), .root[data-step='4'] .products li:nth-child(5) { color: #ffffff; }
+.root[data-step='0'] .products li:nth-child(1) img, .root[data-step='1'] .products li:nth-child(2) img, .root[data-step='2'] .products li:nth-child(3) img, .root[data-step='3'] .products li:nth-child(4) img, .root[data-step='4'] .products li:nth-child(5) img { filter: none; opacity: 1; transform: translateY(-3px); }
+
+/* As soon as one hand starts to stand over the other (`tall` in world.js) the person's arm comes in along the foot: the
+   products stand in a column on the left, name beside logo. */
+@media (max-aspect-ratio: 23/20) {
+  .products { left: var(--gutter); flex-direction: column; gap: clamp(.5rem, 1.6svh, 1.125rem); transform: none; }
+  /* They read over the glow of the symbol here: a brighter grey. */
+  .products li { flex-direction: row; gap: .75rem; width: auto; color: #c6ccc4; text-align: left; }
+}
+@media (max-width: 760px) {
+  .opening { padding-top: calc(64px + 4.5svh); }
+  .title { font-size: clamp(1.3125rem, 6.8vw, 3.5rem); }
+  .lead { max-width: 28em; line-height: 1.6; }
+  .products { bottom: 1.375rem; }
+  .products li { gap: .625rem; }
+  .products img { width: 24px; height: 24px; }
+}
+/* A phone with the browser's bars on: the words go up a little. */
+@media (max-width: 760px) and (max-height: 740px) and (orientation: portrait) {
+  .opening { padding-top: calc(60px + 2.6svh); }
+  .products { bottom: 1.25rem; gap: .5rem; }
+  .products img { width: 22px; height: 22px; }
+}
+/* The smallest phones have room for the logos only. */
+@media (max-width: 350px) and (orientation: portrait) {
+  .products img { width: 20px; height: 20px; }
+  .products span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .opening { height: max(100svh, 340px); padding-top: 60px; }
+  .title { font-size: clamp(1.5rem, 8.4svh, 2.25rem); }
+  .lead { margin-top: .5rem; font-size: .75rem; }
+  .actions { margin-top: .625rem; }
+  /* The hands take the whole foot: the logos go down the right side, where nothing passes. */
+  .products { top: 76px; right: var(--gutter); bottom: auto; left: auto; flex-direction: column; gap: 1rem; transform: none; }
+  .products li { width: 24px; gap: 0; }
+  .products img { width: 24px; height: 24px; }
+  .products span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* A scene as it ends: only seen, and only downloaded, where there is no GPU. */
+.still { display: none; }
+[data-flat] ~ * .still { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .products li, .products img { transition: none; }
+  .root[data-step] .products li { color: #d0d0d0; }
+  .root[data-step] .products li img { filter: none; opacity: 1; transform: none; }
+}

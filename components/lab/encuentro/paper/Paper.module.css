@@ -1,0 +1,34 @@
+/* What the drawings on paper are made of (`paper/sheet.js`): each thing says its tone, and here is its colour. The section that has them says what the colours are, and which one is being told. */
+.paper {
+  --ground: #eceee6; --card: #ffffff; --ink: #0a0b08; --lead: #4a5047;
+  --g1: #e3e6db; --g2: #cfd3c5; --g3: #b3b9a8; --screen: #f3f5ee; --line: #e6e9df; --chip: #eef0e8; --pointer: #0a0b08; --rim: #ffffff; --plate: #0e110c; --told: #3d95ff;
+}
+.paper [data-tone='told'] { --tone: var(--told); }
+.paper [data-tone='toldSoft'] { --tone: color-mix(in srgb, var(--told) 20%, transparent); }
+.paper [data-tone='toldMid'] { --tone: color-mix(in srgb, var(--told) 48%, transparent); }
+.paper [data-tone='plate'] { --tone: var(--plate); }
+.paper [data-tone='g1'] { --tone: var(--g1); }
+.paper [data-tone='g2'] { --tone: var(--g2); }
+.paper [data-tone='g3'] { --tone: var(--g3); }
+.paper [data-tone='line'] { --tone: var(--line); }
+.paper [data-tone='chip'] { --tone: var(--chip); }
+.paper [data-tone='paper'] { --tone: #ffffff; }
+.paper [data-tone='screen'] { --tone: var(--screen); }
+.paper [data-tone='card'] { --tone: var(--card); }
+.paper [data-tone='ink'] { --tone: var(--ink); }
+.paper [data-tone='lead'] { --tone: var(--lead); }
+.paper [data-tone='onInk'] { --tone: var(--ground); }
+.paper [data-tone='volt'] { --tone: var(--color-accent); }
+.paper :is([data-tone='onVolt'], [data-tone='onTold']) { --tone: #0a0b08; }
+.paper [data-tone='touch'] { --tone: color-mix(in srgb, var(--ink) 22%, transparent); }
+.paper [data-tone='pointer'] { --tone: var(--pointer); }
+
+.paper :is(rect, path, circle, text)[data-tone] { fill: var(--tone); }
+.paper :is(rect, circle, path)[data-kind='edge'] { fill: none; stroke: var(--tone); }
+.paper path:is([data-kind='stroke'], [data-kind='icon'], [data-kind='tick'], [data-kind='arc']) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+.paper path[data-kind='arc'] { stroke-linecap: butt; }
+.paper path[data-kind='icon'] { stroke-width: 1.9; }
+.paper path[data-kind='tick'] { stroke-width: 2.2; }
+.paper path[data-kind='arrow'] { stroke: var(--rim); stroke-width: 1.6; stroke-linejoin: round; }
+.paper text { font-family: var(--font-ui); font-stretch: var(--stretch-ui); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.005em; }
+.paper text[data-heavy] { font-weight: 600; }

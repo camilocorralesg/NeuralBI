@@ -1,0 +1,77 @@
+/* The button of «Encuentro»: a plain face, a light under the pointer and an arrow that goes on. */
+@property --glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+.button {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  min-height: 50px;
+  padding: 0 1.625rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 1rem/1.2 var(--font-ui);
+  font-stretch: var(--stretch-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .16s var(--ease-out), box-shadow .3s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.button[data-small] { min-height: 44px; padding: 0 1.125rem; font-size: .9375rem; }
+.button:active { transform: scale(.97); }
+.button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(120px 90px at var(--x) var(--y), var(--lamp), transparent 72%);
+  opacity: var(--glow);
+  transition: --glow .35s var(--ease-out);
+}
+
+.white {
+  --lamp: rgba(198, 255, 52, .85);
+  background: #f1f2ee;
+  color: #0a0b08;
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px rgba(0, 0, 0, .28), 0 10px 40px -12px rgba(255, 255, 255, .34);
+}
+.glass {
+  --lamp: rgba(255, 255, 255, .24);
+  background: rgba(10, 12, 13, .62);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .17), inset 0 1px 0 rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+}
+.button[aria-busy] { cursor: progress; }
+.button:disabled { background: #1b1d1b; color: #a3a8a0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); cursor: not-allowed; }
+.button:disabled:active { transform: none; }
+.button:disabled::before { content: none; }
+
+.arrow { position: relative; display: block; width: 16px; height: 16px; margin-right: -.125rem; overflow: hidden; }
+.arrow svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: transform .42s cubic-bezier(.65, 0, .2, 1); }
+.arrow svg + svg { transform: translateX(-130%); }
+.button:focus-visible .arrow svg { transform: translateX(130%); }
+.button:focus-visible .arrow svg + svg { transform: none; }
+
+.dots { display: flex; gap: 4px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: turn 1.05s infinite var(--ease-out); }
+.dots i:nth-child(2) { animation-delay: .16s; }
+.dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes turn { 0%, 60%, 100% { opacity: .28; transform: scale(.8); } 22% { opacity: 1; transform: scale(1.15); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover::before { --glow: 1; }
+  .button:hover .arrow svg { transform: translateX(130%); }
+  .button:hover .arrow svg + svg { transform: none; }
+  .glass:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1px 0 rgba(255, 255, 255, .22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::before, .arrow svg { transition: none; }
+  .dots i { animation: none; }
+}

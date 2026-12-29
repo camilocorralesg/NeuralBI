@@ -1,0 +1,91 @@
+.body { grid-template: 20.6em minmax(0, 1fr) / 30.6em minmax(0, 1.18fr) minmax(0, 1fr); }
+.body > [data-area='talk'] { grid-area: 1 / 1 / span 2 / auto; }
+.body > [data-area='drawing'] { grid-area: 1 / 2 / auto / span 2; }
+.body > [data-area='steps'] { grid-area: 2 / 2; }
+.body > [data-area='past'] { grid-area: 2 / 3; }
+
+.talk { display: flex; flex-direction: column; justify-content: space-between; gap: .9em; min-width: 0; min-height: 0; padding-right: .5em; }
+.thread { gap: 1em; }
+.asks { align-self: flex-end; display: grid; gap: .5em; width: 25.5em; max-width: 100%; padding: .9em 1.15em 1em; border-radius: 1.3em 1.3em .35em; background: var(--ink); color: var(--card); }
+.asks small { opacity: .72; font-size: var(--small); }
+.asks p { font-size: max(.95em, 11px); line-height: 1.35; text-wrap: balance; }
+.voice { display: flex; align-items: center; gap: .22em; height: 2em; }
+.voice i { flex: 1; border-radius: 99em; background: var(--told); }
+.voice[data-on] i { animation: voice .52s calc(var(--i) * -.11s) var(--ease-in-out) infinite alternate; }
+@keyframes voice { from { transform: scaleY(.35); } }
+.answer { display: grid; gap: .7em; opacity: 0; transition: opacity .3s var(--ease-out); }
+.answer[data-on] { opacity: 1; }
+
+.thread li[data-state='wait'] { opacity: .5; }
+.thread li[data-state='wait'] > span:first-child { border-color: var(--g1); animation: none; }
+.answer > ul { opacity: 0; transition: opacity .4s var(--ease-out); }
+.answer:has(> .aloud[data-on]) > ul { opacity: 1; }
+.aloud { display: flex; align-items: center; gap: .6em; color: var(--lead); font-size: var(--small); opacity: 0; transition: opacity .4s var(--ease-out); }
+.aloud[data-on] { opacity: 1; }
+.aloud svg { width: 1.4em; height: 1.4em; color: var(--ink); }
+.aloud span { display: flex; align-items: center; gap: .16em; height: 1.3em; }
+.aloud i { width: .2em; border-radius: 99em; background: var(--g3); }
+
+/* Where one speaks, until the agent asks for something: then it is where one answers. */
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 4.4em; padding: .8em .9em .8em 1.2em; border-radius: 1.3em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out); }
+.ask[data-on] { background: color-mix(in srgb, var(--told) 26%, var(--card)); color: var(--ink); }
+.ask > p { display: flex; align-items: center; gap: .7em; font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; text-wrap: balance; animation: comes .5s var(--ease-out); }
+.ask svg { width: 1.2em; height: 1.2em; }
+@keyframes comes { from { opacity: 0; transform: translateY(.5em); } }
+
+/* The drawing: ink on paper, what is cut is hatched, and the part that is being changed is in colour. */
+.sheet { gap: .3em; }
+.plan { position: relative; align-self: center; width: 43.4em; height: 15.98em; margin: auto; }
+.drawing { width: 100%; height: 100%; }
+.lines { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.thin { fill: none; stroke: var(--lead); stroke-width: .9; }
+.paper { fill: var(--card); }
+.hatch { fill: none; stroke: var(--g3); stroke-width: 1.5; }
+.rubber { fill: var(--g3); }
+.bore { fill: var(--card); }
+.bearing { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; transition: fill .5s var(--ease-out); }
+.drawing[data-found] .bearing { fill: var(--told); }
+.axis { fill: none; stroke: var(--lead); stroke-width: .9; stroke-dasharray: 12 3 2 3; }
+.lead { fill: none; stroke: var(--lead); stroke-width: 1; }
+.lead[data-own] { stroke: var(--ink); stroke-width: 1.8; }
+.name { display: flex; position: absolute; align-items: center; gap: .45em; transform: translate(-.95em, -50%); white-space: nowrap; }
+.name b { display: grid; flex: none; place-items: center; width: 2.35em; height: 2.35em; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); font-size: var(--small); font-weight: 600; transition: background-color .4s var(--ease-out); }
+.name em { font-size: var(--small); font-style: normal; font-weight: 500; }
+/* The pump is at its right, so this one is read at the left of its number. */
+.name[data-back] { flex-direction: row-reverse; transform: translate(calc(.95em - 100%), -50%); }
+.name[data-own] b { background: var(--told); color: #0a0b08; }
+.name[data-own] em { font-weight: 600; }
+
+.quiet > :not(header) { opacity: var(--on); transition: opacity .5s var(--ease-out); }
+.steps { display: grid; flex: 1; align-content: space-between; margin: 0 -.6em; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); align-items: center; gap: .8em; padding: .42em .6em; border-radius: .8em; transition: background-color .4s var(--ease-out); }
+.steps li[data-now] { background: color-mix(in srgb, var(--told) 28%, transparent); }
+.steps b { display: grid; place-items: center; width: 1.875em; height: 1.875em; border-radius: 50%; background: var(--g1); font-size: var(--small); font-weight: 600; }
+.steps li[data-now] b { background: var(--ink); color: var(--card); }
+.steps li > span:last-child { font-size: max(.9em, 11px); line-height: 1.25; }
+.past { display: grid; position: relative; flex: 1; align-content: space-between; margin: 0; padding: 0 0 0 1.5em; list-style: none; }
+.past::before { content: ''; position: absolute; top: .6em; bottom: 3em; left: .35em; width: 1.5px; background: var(--g2); }
+.past li { display: grid; position: relative; gap: .12em; }
+.past li::before { content: ''; position: absolute; top: .15em; left: -1.5em; width: .8em; height: .8em; border-radius: 50%; background: var(--g3); transition: background-color .4s var(--ease-out); }
+.past li[data-own]::before { background: var(--ink); }
+.past small { color: var(--lead); font-size: var(--small); line-height: 1.3; }
+.past strong { font-size: max(.9em, 11px); font-weight: 600; }
+.past li > span { justify-self: start; color: var(--lead); font-size: var(--small); line-height: 1.35; }
+.past li[data-own] > span { padding: .3em .7em; margin: .15em 0 0 -.5em; border-radius: .6em; background: color-mix(in srgb, var(--told) 32%, var(--card)); color: var(--ink); font-weight: 500; }
+
+@container product (max-width: 960px) {
+  .body { grid-template: 11.3em minmax(0, 1fr) / minmax(0, 1fr); }
+  .body > [data-area='drawing'] { grid-area: 1 / 1; }
+  .body > [data-area='talk'] { grid-area: 2 / 1; padding: 0; }
+  .sheet { padding: .8em 1em; }
+  .plan { width: 24.4em; height: 9.6em; }
+  .drawing { height: 8.98em; }
+  .name { transform: translate(-1.06em, -50%); }
+  .name[data-low] { transform: translate(-1.06em, -80%); }
+  .thread li > em { font-size: max(1em, 11px); }
+  .name[data-back] { transform: translate(calc(1.06em - 100%), -50%); }
+  .wide, .sheet > header, .name:not([data-own]) em, .asks small, .voice, .thread header, .answer ul, .aloud { display: none; }
+  /* There is no room for what it looks up and for its answer: one comes after the other. */
+  .answer:not([data-on]), .talk[data-answers] .thread > div > ul { display: none; }
+}
+@container product (max-width: 300px) { .name[data-own] em { display: none; } }

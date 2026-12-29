@@ -1,0 +1,95 @@
+/* The integrations with one colour at a time. The section is all of the screen from side to side; its ground is light. */
+.panel {
+  --neck: clamp(108px, 27%, 176px); --ahead: clamp(76px, 19%, 140px);
+  position: relative; display: grid; grid-template: auto minmax(0, 1fr) / clamp(280px, 20.5%, 330px) minmax(0, 1fr) clamp(420px, 41%, 660px);
+  height: clamp(740px, 100svh, 1120px); margin-top: clamp(40px, 9svh, 96px); padding: clamp(28px, 5svh, 52px) var(--gutter);
+  color: var(--ink); font-family: var(--font-ui); font-stretch: var(--stretch-ui); touch-action: pan-y;
+}
+.panel:not([data-live]), .panel[data-laid], .panel[data-plain] { background: var(--ground); }
+.picture { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.picture :is(canvas, svg) { display: block; width: 100%; height: 100%; }
+.panel > :not(.picture) { position: relative; z-index: 2; }
+
+.header { grid-area: 1 / 1 / 2 / 3; padding: 0 clamp(24px, 3vw, 48px) clamp(20px, 3.4svh, 34px) 0; }
+.header h2 { color: var(--ink); }
+.header p { max-width: 31em; color: var(--lead); }
+
+.systems { display: grid; grid-area: 2 / 1; align-content: center; gap: clamp(8px, 1.7svh, 16px); list-style: none; }
+.systems button { display: grid; grid-template: auto auto / auto minmax(0, 1fr); align-content: center; column-gap: 12px; width: 100%; height: clamp(54px, 7.6svh, 68px); padding: 0 8px 0 10px; border: 0; border-radius: 16px; background: none; color: var(--ink); font: inherit; font-stretch: inherit; text-align: left; cursor: pointer; transition: color .2s var(--ease-out); }
+.systems button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.panel:is([data-goes], :not([data-live])) .systems [data-told] button { color: #0a0b08; }
+.badge { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #ffffff; }
+.badge img { display: block; width: 24px; height: 24px; object-fit: contain; }
+.systems .badge { grid-row: 1 / -1; align-self: center; }
+/* The logos are in greys until it is their turn. */
+.systems img { filter: grayscale(1); transition: filter .25s var(--ease-out); }
+.panel:is([data-goes], :not([data-live])) .systems [data-told] img { filter: none; }
+.systems strong { align-self: end; font-size: 1.0625rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.brings { font-size: .875rem; line-height: 1.25; white-space: nowrap; }
+
+.neck { grid-area: 1 / 2 / -1 / 3; align-self: center; justify-self: end; width: var(--neck); height: clamp(170px, 30svh, 280px); margin: 0 var(--ahead) 0 0; }
+.ends { display: grid; grid-area: 1 / 3 / -1 / 4; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; margin-block: -12px; list-style: none; }
+.ends li { display: grid; position: relative; grid-template: auto auto minmax(0, 1fr) / auto minmax(0, 1fr); align-content: start; gap: 0 12px; min-height: 0; padding: 14px 18px 18px 24px; border-radius: 24px; transition: opacity .24s var(--ease-out); }
+.panel[data-focus-end] .ends li:not([data-focused]) { opacity: .6; }
+.ends .badge { grid-row: 1 / 3; width: 36px; height: 36px; background: #0a0b08; }
+.ends .badge img { width: 22px; height: 22px; }
+.ends strong { align-self: end; font-size: 1.0625rem; font-weight: 500; line-height: 1.15; letter-spacing: -.012em; }
+.does { color: var(--lead); font-size: .875rem; line-height: 1.3; }
+.pick { display: none; }
+.art { grid-column: 1 / -1; min-height: 0; margin-top: 11px; }
+.art > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* What is said waits for its place to be there. */
+.panel[data-live] :is(.header, .systems, .ends) { opacity: 0; transition: opacity .45s var(--ease-out); }
+.panel[data-live][data-words] .header, .panel[data-live][data-plugged] .systems, .panel[data-live][data-made] .ends { opacity: 1; }
+
+/* What comes after is in the dark until it is day here: nothing down there is lit before what is over it. */
+.panel[data-live]:not([data-laid], [data-plain]) + .after:not(:focus-within) { opacity: 0; }
+
+/* A narrow screen that lies down */
+@media (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .panel { --neck: 100px; --ahead: 62px; grid-template-columns: 250px minmax(0, 1fr) 40%; }
+  .header { padding-right: 28px; }
+  .systems button { column-gap: 10px; padding-left: 8px; }
+  :is(.brings, .does) { font-size: .8125rem; }
+  .ends li { padding: 12px 14px 14px 20px; }
+}
+
+/* A phone, or any screen that stands: the data fall */
+@media (max-aspect-ratio: 1/1) {
+  .panel { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); height: auto; min-height: min(100svh, 1180px); margin-top: 56px; padding: 32px 12px 14px; }
+  .panel > :not(.picture) { grid-area: auto; }
+  .header { padding: 0 calc(var(--gutter) - 12px) 14px; }
+  .header p { margin-top: .75rem; }
+  .systems { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 46px 0 0; }
+  .systems button { display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start; height: clamp(136px, 16.5svh, 200px); padding: 7px 0 10px; border-radius: 14px; }
+  .systems strong { align-self: center; font-size: clamp(.9375rem, 2.4vw, 1.25rem); white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .brings { position: absolute; top: 0; right: calc(var(--gutter) - 12px); left: calc(var(--gutter) - 12px); color: var(--ink); font-size: clamp(.9375rem, 4.4vw, 1.0625rem); font-weight: 500; line-height: 1.3; opacity: 0; transition: opacity .3s var(--ease-out); }
+  [data-told] .brings { opacity: 1; }
+  .neck { align-self: center; justify-self: center; width: clamp(150px, 52%, 330px); height: clamp(92px, 12.5svh, 150px); margin: clamp(68px, 9.4svh, 116px) 0 clamp(54px, 7.4svh, 104px); }
+  /* There is room for one of the three at a time: what is made with the data are three tabs, and under them the one that is seen. */
+  .ends { --tab: 78px; --gap: 6px; --room: clamp(264px, 44vw, 460px); position: relative; grid-template: var(--tab) var(--room) / repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-block: 0; }
+  .ends::before { content: ''; grid-area: 2 / 1 / 3 / -1; border-radius: 20px; background: var(--card); }
+  .ends li { display: flex; position: static; flex-direction: column; gap: 7px; align-items: center; justify-content: center; grid-row: 1; padding: 4px 6px 0; border-radius: 18px; }
+  .panel[data-focus-end] .ends li:not([data-focused]) { opacity: 1; }
+  .ends li[data-shown]::before { content: ''; position: absolute; top: calc(var(--tab) - 14px); left: calc(var(--k) * (100% + var(--gap)) / 3); width: calc((100% - 2 * var(--gap)) / 3); height: calc(28px + var(--gap)); background: var(--card); }
+  .ends strong { z-index: 1; align-self: center; font-size: clamp(.875rem, 3.7vw, 1.25rem); }
+  .ends .badge { width: 30px; height: 30px; border-radius: 9px; transition: opacity .2s var(--ease-out); }
+  .ends .badge img { width: 18px; height: 18px; }
+  .ends li:not([data-shown]) strong { color: var(--lead); }
+  .pick { display: block; position: absolute; z-index: 2; top: 0; left: calc(var(--k) * (100% + var(--gap)) / 3); width: calc((100% - 2 * var(--gap)) / 3); height: var(--tab); border: 0; border-radius: 18px; background: none; cursor: pointer; }
+  .pick:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  :is(.does, .art) { position: absolute; right: 16px; left: 16px; opacity: 0; transition: opacity .22s var(--ease-out); }
+  .does { top: calc(var(--tab) + var(--gap) + 13px); color: var(--ink); font-size: clamp(.9375rem, 4vw, 1.125rem); font-weight: 500; }
+  .art { top: calc(var(--tab) + var(--gap) + 44px); bottom: 16px; margin: 0; }
+  [data-shown] :is(.does, .art) { opacity: 1; }
+}
+@media (max-width: 350px) { .panel :is(.does, .art) { right: 9px; left: 9px; } .ends strong { font-size: .8125rem; white-space: nowrap; } }
+
+/* Until its picture is there, or if it cannot be, each card is one. */
+.panel:not([data-live]) :is(.systems button, .ends li) { background: var(--card); }
+.panel:not([data-live]) .systems [data-told] button { background: var(--told); }
+.panel:not([data-live]) .neck { border-radius: 24px; background: var(--plate); }
+.panel:not([data-live]) .neck::before { content: ''; position: absolute; inset: 19%; background: url('/NeuralBI/assets/Neuralbi%20logo%20solo.svg') center / contain no-repeat; }
+
+@media (prefers-reduced-motion: reduce) { .panel, .panel * { transition: none !important; } }

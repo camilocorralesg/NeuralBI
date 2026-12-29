@@ -83,10 +83,9 @@ describe('hardwareContext', () => {
   });
 
   it('is the one way an effect gets WebGL', () => {
-    ['components/linesRenderer.js', 'components/auroraRenderer.js', 'components/liquidGradientRenderer.js'].forEach((file) => {
-      const source = fs.readFileSync(path.join(root, file), 'utf8');
-      expect(source, file).toMatch(/hardwareContext\(canvas, \[/);
-      expect(source, file).not.toMatch(/getContext\(['"]webgl/);
-    });
+    const sources = fs.readdirSync(path.join(root, 'components'), { recursive: true }).filter((file) => /\.jsx?$/.test(file)).map((file) => [file, fs.readFileSync(path.join(root, 'components', file), 'utf8')]);
+    // The film of the site, the dusk, the ink of the results and the paper of the fields.
+    expect(sources.filter(([, source]) => /hardwareContext\(canvas, \[/.test(source)).length).toBeGreaterThan(3);
+    sources.forEach(([file, source]) => expect(source, file).not.toMatch(/getContext\(['"](experimental-)?webgl/));
   });
 });

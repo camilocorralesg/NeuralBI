@@ -1,0 +1,256 @@
+/**
+ * Verified sample operational datasets for Prototype 2 («Marco»).
+ * All sample numbers reconcile mathematically and are explicitly labeled as samples.
+ */
+
+export const MARCO_CASE = {
+  invoiceId: 'FE-4821',
+  supplier: 'Andina Empaques S.A.S.',
+  contractId: 'CT-2026-09',
+  subtotal: 14200,
+  taxRate: 0.19,
+  tax: 2698,
+  total: 16898,
+  contractTotal: 15478,
+  variance: 1420,
+  quarterWeeks: 13,
+  neuralWeeks: 6,
+  savedWeeks: 7,
+};
+
+export const MARCO_SOURCES = [
+  {
+    id: 'invoice',
+    es: {
+      system: 'SharePoint interno',
+      title: 'Factura FE-4821',
+      meta: 'Subtotal $14,200 + IVA $2,698 = $16,898',
+      highlightKey: 'invoice',
+    },
+    en: {
+      system: 'Internal SharePoint',
+      title: 'Invoice FE-4821',
+      meta: 'Subtotal $14,200 + Tax $2,698 = $16,898',
+      highlightKey: 'invoice',
+    },
+  },
+  {
+    id: 'contract',
+    es: {
+      system: 'Dataverse · Contratos',
+      title: 'Contrato CT-2026-09',
+      meta: 'Tarifa acordada: $15,478 · Umbral: $500',
+      highlightKey: 'contract',
+    },
+    en: {
+      system: 'Dataverse · Contracts',
+      title: 'Contract CT-2026-09',
+      meta: 'Agreed amount: $15,478 · Threshold: $500',
+      highlightKey: 'contract',
+    },
+  },
+  {
+    id: 'dlp',
+    es: {
+      system: 'Gobierno DLP · Tenant',
+      title: 'Perímetro Zero-Trust',
+      meta: 'Salida a LLMs públicos bloqueada · 0 bytes',
+      highlightKey: 'dlp',
+    },
+    en: {
+      system: 'Tenant DLP Governance',
+      title: 'Zero-Trust Perimeter',
+      meta: 'Public LLM egress blocked · 0 external bytes',
+      highlightKey: 'dlp',
+    },
+  },
+];
+
+export const MARCO_SPRINTS = [
+  {
+    id: 'blueprint',
+    startCol: 1,
+    spanCols: 1,
+    es: {
+      window: 'Días 1–5',
+      title: 'Blueprint',
+      detail: 'Auditoría técnica, diseño de arquitectura en Microsoft Fabric y alcance cerrado bajo NDA mutuo.',
+    },
+    en: {
+      window: 'Days 1–5',
+      title: 'Blueprint',
+      detail: 'Technical audit, Microsoft Fabric architecture design, and fixed-scope roadmap under mutual NDA.',
+    },
+  },
+  {
+    id: 'fabric',
+    startCol: 2,
+    spanCols: 2,
+    es: {
+      window: 'Sem 2–3',
+      title: 'Fabric + Direct Lake',
+      detail: 'Conexión privada a ERPs y modelo semántico unificado con seguridad a nivel de fila (RLS).',
+    },
+    en: {
+      window: 'Wks 2–3',
+      title: 'Fabric + Direct Lake',
+      detail: 'Private ERP connectors and unified semantic layer with row-level security (RLS).',
+    },
+  },
+  {
+    id: 'pcf',
+    startCol: 4,
+    spanCols: 2,
+    es: {
+      window: 'Sem 4–5',
+      title: 'Power Apps + PCF',
+      detail: 'Componentes pro-code en React y TypeScript integrados con flujos de Power Automate.',
+    },
+    en: {
+      window: 'Wks 4–5',
+      title: 'Power Apps + PCF',
+      detail: 'Pro-code React and TypeScript components wired to resilient Power Automate workflows.',
+    },
+  },
+  {
+    id: 'prod',
+    startCol: 6,
+    spanCols: 1,
+    es: {
+      window: 'Sem 6',
+      title: 'Producción',
+      detail: 'Despliegue en su tenant, copilotos activos y equipo capacitado para operar desde el día uno.',
+    },
+    en: {
+      window: 'Wk 6',
+      title: 'Production',
+      detail: 'Deployed inside your tenant, live Copilot agents, and team trained from day one.',
+    },
+  },
+];
+
+export const MARCO_LEGACY_GRID = [
+  ['SOC_ERP', 'CO-01'],
+  ['DOC_TIPO', 'FACT_COM'],
+  ['CENTRO_C', 'PL-02-NOR'],
+  ['CTA_MAYOR', '51040200'],
+  ['ORD_COMP', 'OT-00904'],
+  ['LOTE_ALM', 'ALM-B14'],
+  ['PROVEED', 'SKF-IND'],
+  ['COD_IMP', 'IVA-19'],
+  ['MONEDA', 'USD'],
+  ['CANT_REQ', '18.000'],
+  ['PRIORIDAD', 'P1-URG'],
+  ['APROB_N1', 'PENDIENTE'],
+  ['APROB_N2', 'BLOQUEADO'],
+  ['FOLIO_INT', '99412-X'],
+];
+
+export const MARCO_COPY = {
+  es: {
+    skip: 'Ir al contenido principal',
+    pause: 'Pausar campo',
+    resume: 'Reanudar campo',
+    canvasAria: 'Campo topográfico de puntos en movimiento representando flujos de datos en tiempo real',
+    telemetryTop: 'Microsoft Fabric · Direct Lake 41 ms',
+    telemetryBottom: 'Tenant Microsoft · 0 bytes externos',
+    telemetrySample: 'Ejemplo: FE-4821 · +$1,420 retenida',
+    tabsAria: 'Pruebas de Por qué NeuralBI',
+    stage1: {
+      badge: 'Ejemplo · Tres fuentes convergen en una decisión',
+      sheetTitle: 'Decisión Copilot Studio · Tenant propio',
+      rowInvoice: 'Factura FE-4821 (Andina Empaques S.A.S.)',
+      rowContract: 'Contrato vigente CT-2026-09',
+      rowVariance: 'Diferencia detectada sobre umbral',
+      rowDlp: 'Perímetro de datos',
+      dlpValue: '0 bytes enviados a LLMs públicos',
+      actionLine: 'Estado: pago retenido y tarjeta enviada a Finanzas en Teams.',
+    },
+    stage2: {
+      badge: 'Ejemplo · Regla proporcional de 13 semanas',
+      tradRow: 'Consultoría tradicional de TI',
+      tradMeta: '13 semanas (1 trimestre)',
+      neuralRow: 'NeuralBI · Power Platform + React PCF',
+      neuralMeta: 'Producción en semana 6 (2–8 semanas)',
+      savedLabel: '7 semanas recuperadas frente a un trimestre',
+      weekPrefix: 'S',
+    },
+    stage3: {
+      badge: 'Ejemplo · Arrastre la línea para comparar',
+      sliderAria: 'Comparador entre interfaz NeuralBI y formulario ERP heredado',
+      leftLabel: 'NeuralBI · Power Apps + React PCF',
+      rightLabel: 'Formulario ERP heredado (14 campos)',
+      appTopBar: 'Power Apps · Planta Norte · Dataverse',
+      appStockBadge: 'Stock verificado: 18 u.',
+      appRoleLabel: 'Rol operativo',
+      appRoleVal: 'Jefe de turno',
+      appEffortLabel: 'Fricción',
+      appEffortVal: '1 toque · 0 pantallas extra',
+      orderTitle: 'OT-904 · Línea de Empaque 2',
+      orderMeta: 'Rodamiento SKF-6205 · Validado contra inventario en tiempo real',
+      orderCta: 'Aprobar orden en 1 toque',
+      orderDone: 'Aprobada · Sync Dataverse 42 ms',
+      legacyHeaderLeft: 'TRANSACCIÓN ZMM_OT904',
+      legacyHeaderRight: '14 CAMPOS OBLIGATORIOS · PANTALLA 1/3',
+      legacyNote: 'Requiere 3 pantallas anidadas, 0 validaciones en vivo y manual de 18 páginas',
+    },
+    closing: {
+      heading: 'Su arquitectura en producción en semanas.',
+      sub: 'Blueprint técnico de alcance fijo en 5 días hábiles bajo NDA mutuo.',
+      cta: 'Agendar Llamada',
+    },
+  },
+  en: {
+    skip: 'Skip to main content',
+    pause: 'Pause field',
+    resume: 'Resume field',
+    canvasAria: 'Kinetic halftone dot field illustrating live enterprise data topography',
+    telemetryTop: 'Microsoft Fabric · Direct Lake 41 ms',
+    telemetryBottom: 'Microsoft Tenant · 0 external bytes',
+    telemetrySample: 'Sample: FE-4821 · +$1,420 held',
+    tabsAria: 'Why NeuralBI proof selector',
+    stage1: {
+      badge: 'Sample · Three internal sources converge into one decision',
+      sheetTitle: 'Copilot Studio Decision · Private Tenant',
+      rowInvoice: 'Invoice FE-4821 (Andina Empaques S.A.S.)',
+      rowContract: 'Active contract CT-2026-09',
+      rowVariance: 'Variance above threshold',
+      rowDlp: 'Data perimeter',
+      dlpValue: '0 bytes sent to public LLMs',
+      actionLine: 'Status: payout held and approval routed to Finance in Teams.',
+    },
+    stage2: {
+      badge: 'Sample · Proportional 13-week delivery ruler',
+      tradRow: 'Traditional IT consulting',
+      tradMeta: '13 weeks (1 quarter)',
+      neuralRow: 'NeuralBI · Power Platform + React PCF',
+      neuralMeta: 'Live by week 6 (2–8 weeks)',
+      savedLabel: '7 weeks recovered against a full quarter',
+      weekPrefix: 'W',
+    },
+    stage3: {
+      badge: 'Sample · Drag the divider to compare interfaces',
+      sliderAria: 'Comparator between NeuralBI interface and legacy ERP form',
+      leftLabel: 'NeuralBI · Power Apps + React PCF',
+      rightLabel: 'Legacy ERP form (14 fields)',
+      appTopBar: 'Power Apps · North Plant · Dataverse',
+      appStockBadge: 'Verified stock: 18 u.',
+      appRoleLabel: 'Floor role',
+      appRoleVal: 'Shift supervisor',
+      appEffortLabel: 'Friction',
+      appEffortVal: '1 tap · 0 nested screens',
+      orderTitle: 'OT-904 · Packaging Line 2',
+      orderMeta: 'SKF-6205 Bearing · Validated against live plant inventory',
+      orderCta: 'Approve order in 1 tap',
+      orderDone: 'Approved · Dataverse sync 42 ms',
+      legacyHeaderLeft: 'TRANSACTION ZMM_OT904',
+      legacyHeaderRight: '14 REQUIRED FIELDS · SCREEN 1/3',
+      legacyNote: 'Requires 3 nested screens, 0 live checks, and an 18-page manual',
+    },
+    closing: {
+      heading: 'Your architecture in production in weeks.',
+      sub: 'Fixed-scope technical blueprint in 5 business days under mutual NDA.',
+      cta: 'Book a Call',
+    },
+  },
+};

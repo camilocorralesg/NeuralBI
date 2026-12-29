@@ -1,0 +1,37 @@
+@property --seen { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --leave { syntax: '<number>'; inherits: false; initial-value: 0; }
+/* What the prototypes share: a picture that stays behind the page and the words that go by over it. */
+/* The site keeps 100px over every address for a header that these pages do not have: something at the top of the screen would count as covered, and the page would move to show it. */
+html:has(.root) { scroll-padding-top: 0; }
+.root { position: relative; isolation: isolate; touch-action: pan-y; }
+.stage { position: sticky; z-index: 0; top: 0; height: 100svh; margin-bottom: -100svh; }
+/* Without a GPU the opening has a still, that leaves with it, and the rest is a page like any other. */
+.stage[data-flat] { position: absolute; inset: 0 0 auto; margin-bottom: 0; }
+.stage[data-flat] .picture { height: 100svh; background: var(--still) 50% 100% / cover no-repeat; }
+.stage[data-flat] ~ .controls { display: none; }
+/* And the pictures of the page are blended with what is behind it. */
+.stage[data-flat] ~ .page { z-index: auto; }
+/* A phone hides its bars as the page goes on and the screen grows: the picture is already that tall. */
+.picture { position: absolute; inset: 0 0 auto; height: 100lvh; }
+.picture canvas { display: block; width: 100%; height: 100svh; transition: opacity .7s var(--ease-out); }
+.page { position: relative; z-index: 1; }
+/* Where the page ends the picture goes dark first: its edge is never a cut. It lies under the words. A picture that also goes dark by itself asks for less of it (`--seam`). */
+.page::after { content: ''; position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 30svh; background: var(--seam, linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .72) 62%, #000000)); pointer-events: none; }
+
+.title { width: fit-content; max-width: 100%; }
+.title span { display: block; width: fit-content; }
+.lead { max-width: 33em; color: #e6e6e6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.action { display: inline-flex; border-radius: var(--radius-pill); }
+
+/* The section's title: one line, on the left (DESIGN.md, The Section Title Rule). Its weight and tracking are the site's. */
+.sectionTitle { font-size: min(var(--type-h2, clamp(2rem, 1.2rem + 3.2vw, 4rem)), 8.4vw); font-stretch: var(--stretch-display); font-weight: var(--weight-section, 500); line-height: 1.04; letter-spacing: var(--track-section, var(--track-display)); }
+.sectionLead { max-width: 30em; margin-top: 1rem; color: var(--color-ink-2); font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
+
+/* Sticks as the picture does, over the page, and lets everything else through. */
+.controls { position: sticky; z-index: 2; top: 0; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+.controls > button { pointer-events: auto; }
+.pause { position: absolute; right: calc(var(--gutter) - 12px); bottom: 14px; }
+@media (max-width: 760px) { .pause { right: 8px; bottom: 8px; } }
+
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

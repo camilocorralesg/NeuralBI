@@ -1,0 +1,163 @@
+/* What the products of the industries are built with: windows, a phone, a tablet, panels, flows and conversations, on paper. Everything is in em:
+ * a product is 80em wide and 44em tall, as big as its place lets it be, and in a narrow place 28em wide with only the panels that tell it.
+ * One colour at a time (`--told`), and ink. The smallest letters are `--small`: never smaller than that. */
+.product {
+  container: product / size; position: relative; width: 100%; height: 100%; color: var(--ink);
+  font-family: var(--font-ui); font-stretch: var(--stretch-ui); font-variant-numeric: tabular-nums; line-height: 1.2; text-align: left; user-select: none;
+  --quick: .32s var(--ease-out); --calm: .7s var(--ease-out);
+}
+.canvas { --small: max(.8em, 11px); position: relative; display: grid; width: 100%; height: 100%; overflow: clip; font-size: min(1.25cqw, 2.2727cqh); }
+.product svg { display: block; overflow: visible; }
+
+/* A window: its bar says what it is, and its body is a grid that each product lays out. */
+.window { display: grid; grid-template-rows: 4em minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; border-radius: 1.5em; background: var(--card); }
+.bar { display: flex; align-items: center; gap: .8em; min-width: 0; padding: 0 1.3em 0 1.1em; }
+.mark { display: grid; flex: none; place-items: center; width: 2.2em; height: 2.2em; border-radius: .65em; background: var(--plate); }
+.mark img { display: block; width: 1.35em; height: 1.35em; }
+.path { display: flex; align-items: baseline; gap: .5em; min-width: 0; font-size: max(1.05em, 11px); white-space: nowrap; }
+.path span { color: var(--lead); }
+.path strong { overflow: hidden; font-weight: 600; letter-spacing: -.012em; text-overflow: ellipsis; }
+.aside { display: flex; align-items: center; gap: .6em; margin-left: auto; white-space: nowrap; }
+.body { display: grid; gap: .8em; min-width: 0; min-height: 0; padding: 0 1.1em 1.1em; }
+
+/* A panel of it. */
+.panel { display: flex; position: relative; flex-direction: column; gap: .8em; min-width: 0; min-height: 0; padding: 1.1em 1.2em; border-radius: 1.05em; background: var(--screen); transition: background-color var(--calm); }
+.panel[data-told] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
+.panel[data-flat] { padding: 0; background: none; }
+.panel > header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; min-width: 0; }
+.panel > header > strong { font-size: max(.95em, 11px); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.panel > header > span { overflow: hidden; color: var(--lead); font-size: var(--small); white-space: nowrap; text-overflow: ellipsis; }
+
+.figure { display: grid; position: relative; gap: .22em; align-content: center; height: calc(100% + .9em); margin: -.45em 0; min-width: 0; }
+.spark { display: flex; position: absolute; right: 0; bottom: .45em; gap: .22em; align-items: flex-end; height: 2.6em; }
+.spark i { width: .34em; border-radius: .12em; background: var(--g2); }
+.spark i:last-child { background: var(--ink); }
+.figure > span:first-child { overflow: hidden; color: var(--lead); padding-bottom: .1em; font-size: max(.85em, var(--small)); line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.figure > strong { font-size: 1.9em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
+.figure > em { display: flex; align-items: center; gap: .35em; color: var(--lead); font-size: var(--small); font-style: normal; white-space: nowrap; }
+.figure > em b { color: var(--ink); font-weight: 600; }
+
+/* What state something is in: `told` is what matters now, `ink` is what needs somebody. */
+.chip { display: inline-flex; flex: none; align-items: center; gap: .4em; height: 2.05em; padding: 0 .8em; border-radius: 99em; background: var(--g1); color: var(--ink); font-size: var(--small); font-weight: 500; white-space: nowrap; transition: background-color var(--quick), color var(--quick); }
+.chip svg { width: 1.15em; height: 1.15em; }
+.chip[data-tone='told'] { background: var(--told); color: #0a0b08; }
+.chip[data-tone='ink'] { background: var(--ink); color: var(--card); }
+.chip[data-tone='card'] { background: var(--card); }
+
+.rows { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8em; min-width: 0; padding: .55em 0; border-top: 1px solid var(--g1); transition: opacity var(--quick), background-color var(--quick); }
+.rows > .row:first-child { border-top-color: transparent; }
+.row > .icon + div, .row > div { display: grid; gap: .1em; min-width: 0; }
+.row strong { overflow: hidden; font-size: max(.9em, 11px); font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.row small { overflow: hidden; color: var(--lead); font-size: var(--small); white-space: nowrap; text-overflow: ellipsis; }
+.row > b { font-size: max(.9em, 11px); font-weight: 500; white-space: nowrap; }
+.icon { display: grid; flex: none; place-items: center; width: 2.3em; height: 2.3em; border-radius: .7em; background: var(--card); color: var(--ink); transition: background-color var(--quick), color var(--quick); }
+.icon svg { width: 1.2em; height: 1.2em; stroke-width: 1.9; }
+.icon[data-tone='told'] { background: var(--told); color: #0a0b08; }
+.icon[data-tone='ink'] { background: var(--ink); color: var(--card); }
+.icon[data-tone='quiet'] { background: var(--g1); }
+
+.tick { display: grid; flex: none; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--g1); color: transparent; transition: background-color var(--quick), color var(--quick); }
+.tick svg { width: .95em; height: .95em; stroke-width: 3; }
+.tick[data-on] { background: var(--told); color: #0a0b08; }
+.tick[data-on='wrong'] { background: var(--ink); color: var(--card); }
+
+.track { display: block; height: .5em; overflow: hidden; border-radius: 99em; background: var(--g1); }
+.track > span { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--told); transform-origin: 0 50%; transition: transform var(--calm); }
+
+/* What is pressed. It is ink, and once it is done it takes the colour. */
+.press { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .5em; height: 2.6em; padding: 0 1.25em; border-radius: 99em; background: var(--ink); color: var(--card); font-size: max(.9em, 11px); font-weight: 500; white-space: nowrap; transition: background-color var(--quick), color var(--quick), transform .16s var(--ease-out); }
+.press[data-down] { transform: scale(.95); }
+.press[data-done] { background: var(--told); color: #0a0b08; }
+.press svg { width: 1.15em; height: 1.15em; stroke-width: 2.4; }
+
+/* The pointer, or the finger, that presses it. It says where it is in hundredths of the product. */
+.pointer { position: absolute; z-index: 9; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .24s var(--ease-out), transform .75s var(--ease-in-out); }
+.pointer[data-seen] { opacity: 1; }
+.pointer svg { width: 1.7em; height: 1.7em; fill: var(--ink); stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: round; transform-origin: 10% 10%; transition: transform .16s var(--ease-out); }
+.pointer[data-down] svg { transform: scale(.84); }
+.pointer[data-touch] span { display: block; width: 3em; height: 3em; margin: -1.5em; border-radius: 50%; background: color-mix(in srgb, var(--g3) 62%, transparent); transition: transform .16s var(--ease-out); }
+.pointer[data-touch][data-down] span { transform: scale(.72); }
+
+/* Hardware: one edge of ink, and the screen. */
+.phone { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: .55em solid var(--plate); border-radius: 3em; background: var(--card); }
+.status { display: flex; position: relative; flex: none; align-items: center; justify-content: space-between; height: 2.9em; padding: 0 1.6em; font-size: max(.85em, var(--small)); font-weight: 600; }
+.status i { position: absolute; top: .75em; left: 50%; width: 5.4em; height: 1.45em; margin-left: -2.7em; border-radius: 99em; background: var(--plate); }
+.status span { display: flex; gap: .3em; }
+.status svg { width: 1.15em; height: 1.15em; }
+.tablet { display: flex; position: relative; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: .85em solid var(--plate); border-radius: 2em; background: var(--card); }
+.head { display: flex; flex: none; align-items: center; gap: .75em; min-width: 0; padding: .7em 1.1em; }
+.head > div { display: grid; flex: 1; gap: .08em; min-width: 0; }
+.head strong { overflow: hidden; font-size: max(1em, 11px); font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.head small { overflow: hidden; color: var(--lead); font-size: var(--small); white-space: nowrap; text-overflow: ellipsis; }
+.who { display: grid; flex: none; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--g1); font-size: var(--small); font-weight: 600; }
+.who[data-tone='told'] { background: var(--told); color: #0a0b08; }
+
+/* A flow: its steps are cards, and the wires between them are drawn as it runs. */
+.node { display: grid; position: relative; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75em; min-width: 0; padding: .7em .85em .7em .75em; border-radius: 1em; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--g1); transition: box-shadow var(--quick), opacity var(--quick), background-color var(--quick); }
+.node > div { display: grid; gap: .1em; min-width: 0; }
+.node strong { overflow: hidden; font-size: max(.9em, 11px); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; text-overflow: ellipsis; }
+.node small { overflow: hidden; color: var(--lead); font-size: var(--small); white-space: nowrap; text-overflow: ellipsis; }
+.node[data-state='wait'] { opacity: .5; }
+.node[data-state='run'] { box-shadow: inset 0 0 0 2px var(--told); }
+.node:is([data-state='stop'], [data-state='ask']) { box-shadow: inset 0 0 0 2px var(--ink); }
+.node[data-state='skip'] { opacity: .32; box-shadow: inset 0 0 0 1.5px var(--g2); }
+.state { display: flex; align-items: center; gap: .5em; font-size: var(--small); font-weight: 500; white-space: nowrap; }
+.spin { width: 1.3em; height: 1.3em; border: .22em solid var(--g1); border-top-color: var(--told); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.wires { position: absolute; z-index: 0; top: 0; left: 0; pointer-events: none; }
+.wires path { fill: none; stroke: var(--g2); stroke-width: .13; stroke-linecap: round; stroke-linejoin: round; }
+.wires path[data-on] { stroke: var(--told); stroke-width: .24; stroke-dasharray: 1 2; stroke-dashoffset: 0; transition: stroke-dashoffset .55s var(--ease-in-out); }
+.wires path[data-on='0'] { stroke-dashoffset: 1.08; transition: none; }
+
+/* A conversation with an agent: what sets it off, what it looks up and what it answers. */
+.thread { display: flex; flex-direction: column; gap: .9em; min-width: 0; min-height: 0; }
+.asks { align-self: flex-end; display: grid; gap: .25em; max-width: 88%; padding: .8em 1.1em; border-radius: 1.3em 1.3em .35em; background: var(--ink); color: var(--card); }
+.asks small { opacity: .72; font-size: var(--small); }
+.asks p { font-size: max(.95em, 11px); line-height: 1.35; }
+.agent { display: grid; gap: .7em; min-width: 0; }
+.agent > header { display: flex; align-items: center; gap: .6em; font-size: max(.9em, 11px); font-weight: 600; }
+.tools { display: grid; gap: .1em; margin: 0; padding: 0; list-style: none; }
+.tools li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7em; min-width: 0; padding: .42em 0; font-size: max(.9em, 11px); transition: opacity var(--quick); }
+.tools li[data-state='wait'] { opacity: 0; }
+.tools li > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tools li > em { color: var(--lead); font-size: max(.89em, 11px); font-style: normal; white-space: nowrap; }
+.answer { padding: .9em 1.1em; border-radius: .35em 1.3em 1.3em; background: var(--screen); font-size: max(.95em, 11px); line-height: 1.42; }
+.word { opacity: 0; transition: opacity .3s var(--ease-out); }
+.word[data-on] { opacity: 1; }
+.sources { display: flex; flex-wrap: wrap; gap: .4em; margin: 0; padding: 0; list-style: none; }
+
+/* A table: its first column says, and the rest are figures. */
+.table { width: 100%; border-collapse: collapse; font-size: max(.85em, var(--small)); }
+.table th { padding: 0 .4em .5em; color: var(--lead); font-size: max(.942em, 11px); font-weight: 500; text-align: right; white-space: nowrap; }
+.table td { padding: .5em .4em; border-top: 1px solid var(--g1); text-align: right; white-space: nowrap; }
+.table :is(th, td):first-child { padding-left: 0; text-align: left; }
+.table :is(th, td):last-child { padding-right: 0; }
+.table tr { transition: opacity var(--quick); }
+
+/* The letters of a chart: SVG has no em of its own, so they are words of the page over it. */
+.label { position: absolute; color: var(--lead); font-size: var(--small); line-height: 1; white-space: nowrap; }
+.plot { position: relative; flex: 1; min-height: 0; }
+.plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot path, .plot line { vector-effect: non-scaling-stroke; }
+.comes { clip-path: inset(-12% var(--cut) -12% -4%); transition: clip-path 1.1s var(--ease-in-out); }
+
+/* A narrow place: 28em wide, and only what tells it. */
+@container product (max-width: 960px) {
+  .canvas { --small: max(.9em, 11px); font-size: clamp(11.5px, min(3.5714cqw, 2.747cqh), 17px); }
+  .product [data-extra] { display: none !important; }
+  .window { grid-template-rows: 3.6em minmax(0, 1fr); border-radius: 1.3em; }
+  .bar { padding: 0 1em 0 .9em; }
+  .path span { display: none; }
+  .body { padding: 0 .8em .8em; }
+  .panel { padding: 1em; }
+  .spark { display: none; }
+}
+/* The narrowest phones: the letters stay at 11px, a little narrower, and what is around them gets tighter. The bar keeps the name of the product and leaves its state out. */
+@container product (max-width: 300px) {
+  .canvas { font-size: clamp(9.6px, min(3.5714cqw, 2.747cqh), 11.5px); font-stretch: 82%; }
+  .aside { display: none; }
+  .body { gap: .7em; padding: 0 .6em .6em; }
+  .panel { padding: .85em; }
+}
+@media (prefers-reduced-motion: reduce) { .product, .product * { transition: none !important; animation: none !important; } }

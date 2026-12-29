@@ -1,0 +1,18 @@
+/* The terms the site works under: one column of text on black, that is there to be read. */
+.page { position: relative; background: #000000; }
+.text { --hill: clamp(4rem, 9.4vw, 9.75rem); max-width: calc(46rem + 2 * var(--gutter)); margin: 0 auto; padding: clamp(116px, 15svh, 168px) var(--gutter) calc(clamp(120px, 11vw, 176px) + var(--hill)); color: #c9cfc6; font-size: 1.0625rem; line-height: 1.62; }
+.only { display: block; margin-bottom: 1.5rem; color: #a2aaa0; font-size: .9375rem; }
+.text h1 { color: #f1f4ee; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); line-height: 1.04; }
+.date { margin-top: 1rem; color: #a2aaa0; font-size: .9375rem; }
+.text h2 { margin: 0 0 .75rem; color: #f1f4ee; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-stretch: var(--stretch-ui); line-height: 1.25; letter-spacing: 0; text-wrap: balance; }
+.text section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.text :is(p, ul, address) + :is(p, ul, address) { margin-top: 1rem; }
+.text ul { display: grid; gap: .625rem; padding-left: 1.125rem; list-style: disc; }
+.text li::marker { color: #7d867c; }
+.text strong { color: #f1f4ee; font-weight: 500; }
+.text address { display: grid; gap: .375rem; font-style: normal; }
+.text a { color: #f1f4ee; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.text a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+/* What the whole text comes to, before it. */
+.sum { padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 26px; background: #111511; }
+@media (max-width: 640px) { .text { padding-top: 104px; font-size: 1rem; } .sum { margin-inline: calc(12px - var(--gutter)); } }
