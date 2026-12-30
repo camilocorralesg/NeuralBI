@@ -33,7 +33,7 @@ export function createLight(world, { placed }) {
   const telling = createTelling(PHASES);
   const rings = createRings();
   const start = createFall({ placed }, rings);
-  const focus = createWeights(3, 46, 13);
+  const focus = createWeights(3, 46);
   const stories = [READ - 0.2, LONG, LONG].map((tells) => createStory(tells));
   let place = null;
   let ends = 0;                                     // where the words end while they are still

@@ -25,9 +25,8 @@
 
 .paper :is(rect, path, circle, text)[data-tone] { fill: var(--tone); }
 .paper :is(rect, circle, path)[data-kind='edge'] { fill: none; stroke: var(--tone); }
-.paper path:is([data-kind='stroke'], [data-kind='icon'], [data-kind='tick'], [data-kind='arc']) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
+.paper path:is([data-kind='stroke'], [data-kind='tick'], [data-kind='arc']) { fill: none; stroke: var(--tone); stroke-linecap: round; stroke-linejoin: round; }
 .paper path[data-kind='arc'] { stroke-linecap: butt; }
-.paper path[data-kind='icon'] { stroke-width: 1.9; }
 .paper path[data-kind='tick'] { stroke-width: 2.2; }
 .paper path[data-kind='arrow'] { stroke: var(--rim); stroke-width: 1.6; stroke-linejoin: round; }
 .paper text { font-family: var(--font-ui); font-stretch: var(--stretch-ui); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.005em; }

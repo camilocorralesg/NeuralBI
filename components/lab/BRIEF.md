@@ -8,7 +8,7 @@ El encargo del rediseño de NeuralBI, puesto en claro: lo que se pidió, lo que 
 
 **Orden de trabajo, desde el 24 de diciembre de 2026.** *«Continuemos trabajando en encuentro. Borra los otros prototipos. Primero desarrollemos bien esta opción antes de pasar a la siguiente.»* Se hace un sitio de principio a fin, y solo entonces se empieza otro.
 
-**«Encuentro».** La mano de un robot y la de una persona buscan el símbolo de NeuralBI. Con sus bloques construyen lo que cada sección cuenta, y al final esos bloques se abren en cuatro campos de color, uno por producto. Después amanece: los sistemas del cliente, las industrias, los resultados y las preguntas son tinta sobre papel, con un solo color a la vez. En el cierre vuelve la noche, y con ella las manos. Es en 3D hasta las fases; de Power Platform en adelante, en 2D (26 de diciembre de 2026).
+**«Encuentro».** La mano de un robot y la de una persona buscan el símbolo de NeuralBI. Con sus bloques construyen lo que cada sección cuenta, y al final esos bloques se abren en cuatro campos de color, uno por producto. Después amanece: los sistemas del cliente, las industrias y los resultados son tinta sobre papel, con un solo color a la vez. En el cierre vuelve la noche, y con ella las manos. Es en 3D hasta las fases; de Power Platform en adelante, en 2D (26 de diciembre de 2026).
 
 **El orden de la página.** Desde el 26 de diciembre: *«podemos reorganizar y poner luego de por qué NeuralBI la sección 3 actual de cómo entregamos y ya luego el tema de Power Platform»*. Es el de la tabla del punto 2.
 
@@ -35,11 +35,11 @@ El encargo del rediseño de NeuralBI, puesto en claro: lo que se pidió, lo que 
 | **Integraciones con sus sistemas** (`#integrations`) | «Horizonte», en claro (punto 6) | `/lab/encuentro/integraciones/1` |
 | **Soluciones por industria** (`#verticals`) | «Un caso», con los iconos de Power Platform en un eje, sin horas (punto 6 ter) | `/lab/encuentro/industrias/1` |
 | **Resultados** (`#results`) | «Tinta animada», entre doce bentos sin cifras. Las cifras se quitaron porque no eran reales (punto 6 quater) | `/lab/encuentro/resultados/1` |
-| **Preguntas** (`#faq`) | «Cuatro discos» (punto 6 quinquies) | `/lab/encuentro/preguntas/1` |
+| **Preguntas** | Fuera de la página desde el 30 de diciembre: cada una se responde donde aparece la duda (punto 6 sexies). «Cuatro discos» se guarda | `/lab/encuentro/preguntas/1` |
 | **Cierre y formulario** (`#contact`) | «Se tocan» (punto 6 quinquies) | `/lab/encuentro/cierre/1` |
-| **Pie de página** | El de la home anterior, retocado (punto 6 quinquies) | Con el cierre |
+| **Pie de página** | El de la home anterior, retocado (punto 6 quinquies), con los enlaces en una línea | Con el cierre |
 
-**Es la home desde el 29 de diciembre de 2026**: *«Corrige los tres primeros puntos y pon /encuentro como la home, borra las versiones que no fueron elegidas. El blueprint no lo borres»*. Quedó así:
+**Está publicada desde el 30 de diciembre de 2026.** Es la home desde el 29: *«Corrige los tres primeros puntos y pon /encuentro como la home, borra las versiones que no fueron elegidas. El blueprint no lo borres»*. Quedó así:
 
 - **La home es `/`**, y `/encuentro` lleva a ella. Lo del taller sigue en `/lab`, que no sale en buscadores y al que ninguna página del sitio lleva.
 - **Las versiones que no se eligieron se borraron**, con sus imágenes, sus palabras y sus pruebas. La que queda de cada sección es siempre la número 1. La copia completa está en `C:/Users/Usuario/Documents/NeuralBI-variaciones-2026-12-29.tar.gz`.
@@ -355,7 +355,9 @@ Los cuatro titulares están aprobados, y son los de la sección construida.
 
 *«Me quedo con Tinta animada, borra los otros bentos»* (29 de diciembre de 2026).
 
-Está en `/lab/encuentro/resultados/1`, entre Industrias y Preguntas. Dice seis cambios que ya decía el sitio, sin una sola cifra de resultado (`components/lab/words/encuentro-results.js`). Cada imagen es una escena corta impresa en puntos negros: tres barras que se nivelan, hojas que pasan solas de una pila a otra, el robot que marca tareas, la mano que oprime el botón, el calendario que se llena de 2 a 8 semanas y un dato que no puede salir del candado. Se imprime al llegar y después queda quieta: solo se mueve con el cursor, o con un toque en el celular.
+Está en `/lab/encuentro/resultados/1`, entre Industrias y el cierre. Dice seis cambios que ya decía el sitio, sin una sola cifra de resultado (`components/lab/words/encuentro-results.js`). Cada imagen es una escena corta impresa en puntos negros: tres barras que se nivelan, hojas que pasan solas de una pila a otra, el robot que marca tareas, la mano que oprime el botón, el calendario que se llena de 2 a 8 semanas y un dato que no puede salir del candado. Se imprime al llegar y después queda quieta: solo se mueve con el cursor, o con un toque en el celular.
+
+**El bento se queda.** El 30 de diciembre se cambió por una lista, porque Anti Web Slop lo señalaba, y volvió ese mismo día: *«sí quiero que lo mantengas, me parece un falso trigger de slop»*. Desde entonces cada tarjeta cuenta su ventaja con un ejemplo, y está ahí desde el principio: lo único que llega es la tinta.
 
 **Cómo se llegó a ella.** Doce bentos en tres rondas: cinco con fondo de colores, que parecieron *«demasiado saturados de color»*; cinco en un solo tono y quietos hasta que alguien los toca, de los que gustaron «Una tinta» y «Penumbra»; y esos dos otra vez, el primero sin antes y después. Los otros once se borraron ese día. Hay una copia completa fuera del repositorio, en `C:/Users/Usuario/Documents/NeuralBI-bentos-2026-12-29.tar.gz`.
 
@@ -367,10 +369,9 @@ Referencias: [Halftone Dots de Paper](https://21st.dev/@paper-design/components/
 
 *«Asegúrate de que haya una buena animación de transición entre secciones»* (29 de diciembre de 2026). Desde Industrias hasta el pie, el hilo es un punto de tinta:
 
-1. **De Industrias a Resultados:** las tarjetas llegan en blanco y se imprimen al verse.
-2. **De Resultados a Preguntas:** los círculos de las imágenes toman los cuatro colores de las preguntas, se despegan del papel y caen a su sitio.
-3. **De Preguntas al cierre:** la noche cae impresa en puntos, que crecen hasta que no queda papel.
-4. **El muro de Industrias** ya no deja un vacío debajo: su eje se ve mientras pregunta, y se abre apenas alguien sigue de largo.
+1. **De Industrias a Resultados:** cada imagen se imprime al verse, una tras otra.
+2. **De Resultados al cierre:** la noche cae impresa en puntos, que crecen hasta que no queda papel.
+3. **El muro de Industrias** ya no deja un vacío debajo: su eje se ve mientras pregunta, y se abre apenas alguien sigue de largo.
 
 Se ven una vez, por tiempo y no con el scroll. Sus valores y sus reglas están en DESIGN.encuentro.md, en «The way from one section to the next».
 
@@ -399,7 +400,20 @@ Se ven una vez, por tiempo y no con el scroll. Sus valores y sus reglas están e
 - **El pie.** *«Mantén el footer actual, la forma, la animación del logo, la palabra al final, retoca y mejora ciertos elementos de diseño además de la transición ahí, también el look del logo […] pero no hagas cambios sobre la base actual».* Este sitio tiene su propia copia (`encuentro/foot/`): la colina sube desde la noche del cierre, el símbolo se asienta en ella y su luz baja por los dos lados, las columnas se leen mejor y la palabra del final se traza al verse. Los enlaces son los mismos. El de la home no cambió.
 - **El pie, segunda ronda.** *«Necesito que continúes puliendo el footer y las animaciones»* (28 de diciembre de 2026). La colina y la palabra están impresas con los bloques del símbolo. Cada vez que el logo se completa, su luz baja por la colina y recorre la palabra; el cursor enciende los bloques que toca, y un clic manda una luz desde ahí. La colina sube sobre el mismo fondo del cierre, sin una franja entre los dos, y el logo es más grande y deja su forma apagada cuando se desarma, para que la cima no quede vacía.
 
-**Lo que hay que aprobar.** Los nombres cortos de las cuatro preguntas (*Power Platform, Cómo trabajamos, Plazos, Seguridad*) y las palabras del buscador (`components/lab/words/encuentro-questions.js`).
+**Si «Cuatro discos» vuelve a usarse, hay que aprobar** los nombres cortos de las cuatro preguntas (*Power Platform, Cómo trabajamos, Plazos, Seguridad*) y las palabras del buscador (`components/lab/words/encuentro-questions.js`).
+
+## 6 sexies. Los diecisiete problemas de plantilla
+
+*«En mi web hay 17 problemas de diseño. Arréglalos uno por uno, sin tocar nada más, y al final dime qué cambiaste en cada uno»* (30 de diciembre de 2026). La lista es de Anti Web Slop. Qué se cambió en cada uno, y la regla que quedó, está en DESIGN.encuentro.md, sección 11.
+
+**Lo que deshace algo elegido antes**, porque la lista lo pedía:
+
+- El bento de Resultados se quitó y volvió el mismo día, a pedido de quien encargó el trabajo (punto 6 quater).
+- «Cuatro discos» no está en la página. No se borró: sigue en `/lab/encuentro/preguntas/1`.
+- El pie perdió sus columnas y los doce enlaces a las guías de Microsoft. La colina, la animación del logo y la palabra del final siguen.
+- El botón blanco no tiene flecha.
+
+**Lo que no se tocó, y es de quien dirige la marca:** el verde lima. Es el color del logo. Se quitó solo de donde adornaba.
 
 ### De dónde salió: los diez prototipos
 
@@ -452,6 +466,7 @@ Cada ronda dejó una regla. Todas están en los archivos de diseño.
 | Una transición brutal hacia Integraciones | Lo último que se vio es de lo que está hecho lo que sigue (The Handover Rule), y la luz llega cuando todo está conectado, no antes (The Light Is Earned Rule) |
 | Animaciones de otro nivel en cada campo y en cada tarjeta | Cada producto tiene su manera de moverse (The One Family Rule), un dibujo se convierte en otro pieza por pieza (The Same Pieces Rule) y lo que hace el cursor es lo que hace esa característica (The True Answer Rule) |
 | Mockups con más de la presentación que tenían | Rico y legible no se pelean: se pueden poner tantos paneles como el producto tendría, con un solo color y ningún texto de menos de 11 px (The Rich And Read Rule) |
+| Que la página no parezca hecha con una plantilla | Lo que se oprime es redondo y lo que se lee es recto; los iconos son propios; nada rebota ni aparece solo por bajar; cada duda se responde donde aparece (DESIGN.encuentro.md, sección 11) |
 | Que no haya cifras que no son reales | Donde otro sitio pone un porcentaje, aquí va lo que se recibe y cuándo (The True Or Nothing Rule) |
 
 ## 8. Lo que está guardado fuera del repositorio
@@ -491,14 +506,16 @@ Para copiar, completar lo que está entre corchetes y enviar:
 
 ## 10. Por decidir
 
-1. **Las palabras nuevas**, que falta aprobar: las dieciséis frases de «Cuatro campos» (punto 4), las dieciocho líneas de Integraciones y las palabras de sus dibujos (punto 6), las frases de las industrias y lo que se lee dentro de sus productos (punto 6 ter), los seis cambios de Resultados (6 quater) y las del buscador de Preguntas (6 quinquies).
+1. **Las palabras nuevas**, que falta aprobar: las dieciséis frases de «Cuatro campos» (punto 4), las dieciocho líneas de Integraciones y las palabras de sus dibujos (punto 6), las frases de las industrias y lo que se lee dentro de sus productos (punto 6 ter), los seis cambios de Resultados con sus ejemplos (6 quater), y las del 30 de diciembre: las frases bajo «Por qué NeuralBI», «Cómo entregamos» y «Servicios», la de la seguridad en Integraciones y las del cierre (6 sexies).
 2. **«El blueprint»:** si se usa en otro lugar, y si sus cuatro hojas son las que se entregan.
 3. **Los textos legales** están solo en inglés, y la página lo dice a quien lee en español. Si se traducen, los tiene que revisar quien responda por ellos.
 4. **Si se acorta «Por qué NeuralBI».** Con la portada ocupa 7,7 pantallas, y es la única escena larga del sitio.
 5. **La entrada al azar:** cuando haya un segundo sitio terminado, azar puro en cada visita, o al azar la primera vez y otro sitio la siguiente.
 6. **Si el formulario debe decir desde qué sitio llegó cada contacto**, para saber cuál convence más. Solo hace falta cuando haya más de uno.
 
-## 11. Antes de publicar
+## 11. Lo que falta por probar
+
+Se publicó el 30 de diciembre de 2026, y esto sigue pendiente.
 
 - **Probar en teléfonos de verdad, en Firefox y en Safari.** Hasta ahora solo se ha visto en Chrome, desde un computador, con sus tres motores de dibujo (Direct3D, OpenGL y Vulkan) y en tamaño de teléfono.
 - **El arranque con OpenGL en Windows no es un fallo de la página.** En las pruebas con ese motor (`--use-angle=gl`), Chrome reinicia la tarjeta gráfica en cerca de la mitad de los arranques, también en la home anterior, y a veces la escena se queda en sus imágenes fijas. Su registro dice por qué: falla al presentar la ventana (`eglPostSubBufferNV: Failed to present swap chain, 0x887A0001`), un paso que solo existe en Windows. No dice nada de los teléfonos Android ni de Linux. Al medir con ese motor, se repite el arranque.

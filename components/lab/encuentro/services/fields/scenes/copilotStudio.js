@@ -1,4 +1,4 @@
-import { along, back, both, clamp, dice, left, lerp, mod, near, part, quick, soft, spring, TAU } from './move';
+import { along, brake, both, clamp, dice, left, lerp, mod, near, part, quick, soft, spring, TAU } from './move';
 
 /** Copilot Studio is alive: its agents are drops that part, stretch and melt into one another. What a drawing is given is said in `powerBi.js`. */
 
@@ -28,11 +28,11 @@ const sources = {
         for (let i = 0; i < PAGES; i += 1) {
           const k = picks.indexOf(i);
           const [x, y] = seat(i);
-          const taken = k < 0 ? 0 : part(now, touch(k) - 0.1, touch(k) + 0.25, back) * (1 - ends);
+          const taken = k < 0 ? 0 : part(now, touch(k) - 0.1, touch(k) + 0.25, brake) * (1 - ends);
           // Once the answer is whole, each page shows itself in turn with the line that came out of it.
           const shows = k < 0 ? 0 : Math.sin(part(now, 3.7 + k * 0.9, 4.6 + k * 0.9, clamp) * Math.PI);
           lift[i] = near(lift[i], over === i ? 1 : 0, dt, 12);
-          const grown = part(t, i * 0.035, 0.4 + i * 0.035, back) * (1 + Math.max(shows, lift[i]) * 0.1 + taken * 0.03);
+          const grown = part(t, i * 0.035, 0.4 + i * 0.035, brake) * (1 + Math.max(shows, lift[i]) * 0.1 + taken * 0.03);
           const [ww, hh] = [pw * grown, ph * grown];
           const lit = Math.max(taken, lift[i]);
           pen.box(x, y, ww, hh, 1.8 * scale, pen.mix('deep', 'paper', lit), lerp(0.5, 1, lit));
@@ -45,7 +45,7 @@ const sources = {
           pen.frame(x, y, ww + 3.4 * scale, hh + 3.4 * scale, 3 * scale, 1.5 * scale * Math.max(shows, 0), 'ink', shows > 0.05 ? 1 : 0);
         }
         // The agent goes from page to page, and takes with it only what it needs.
-        const alive = part(t, 0.1, 0.6, back);
+        const alive = part(t, 0.1, 0.6, brake);
         const home = [bubble.x - (stands ? bubble.w * 0.36 : bubble.w * 0.42), bubble.y + (stands ? -bubble.h * 0.42 : bubble.h * 0.44)];
         const stops = [home, ...picks.map((i) => [seat(i)[0] + pw * 0.3, seat(i)[1] + ph * 0.36]), home];
         const goes = now < 0.1 ? 0 : clamp((now - 0.1) / 0.6) + picks.reduce((sum, _, k) => sum + clamp((now - touch(k) - 0.25) / 0.6), 0);
@@ -72,7 +72,7 @@ const sources = {
           const shows = Math.sin(part(now, 3.7 + n * 0.9, 4.6 + n * 0.9, clamp) * Math.PI);
           const x = rx - bubble.w * 0.4 + long / 2;
           pen.box(lerp(fx, x, flies), lerp(fy, ry, flies) - Math.sin(flies * Math.PI) * 9 * scale, lerp(pw * 0.5, long, flies) * seen, lerp(1.4, 3.6, flies) * scale * seen, 2 * scale, 'paper', 1, Math.sin(flies * Math.PI) * -0.35);
-          const said = part(now, touch(n) + 0.7, touch(n) + 1.05, back) * (1 - ends);
+          const said = part(now, touch(n) + 0.7, touch(n) + 1.05, brake) * (1 - ends);
           pen.box(rx - bubble.w * 0.4 + (long * 0.62) / 2, ry + 5.2 * scale, long * 0.62 * Math.max(said, 0), 1.7 * scale, 1, 'own', 0.6);
           pen.disc(rx + bubble.w * 0.34, ry + scale, 4.6 * scale * Math.max(said, 0) * (1 + shows * 0.3), pen.mix('own', 'paper', shows));
           pen.shape(i % 6, rx + bubble.w * 0.34, ry + scale, 2.5 * scale * Math.max(said, 0) * (1 + shows * 0.3), 'ink');
@@ -95,15 +95,15 @@ const ACTS = 7;
 const actions = {
   many: 7 + LINES * 8, still: 4.35,
   make() {
-    const knobs = Array.from({ length: LINES }, () => spring(0, 330, 21));
+    const knobs = Array.from({ length: LINES }, () => spring(0, 330));
     const flipped = Array.from({ length: LINES }, () => ({ on: false, at: -9 }));
     return {
       draw(pen, { t, dt, w, h, at, near: counts }) {
         const now = mod(t, ACTS);
         const [bw, bh] = [Math.min(2 * w - 12, (2 * h - 14) * 1.75), Math.min(2 * h - 16, 86)];
         const wobble = (n) => Math.sin(t * 1.5 + n * 2.1) * 0.7;
-        const grown = part(t, 0, 0.6, back);
-        const speaks = part(now, 0.6, 1.1, back) * (1 - part(now, ACTS - 0.6, ACTS - 0.1, both));
+        const grown = part(t, 0, 0.6, brake);
+        const speaks = part(now, 0.6, 1.1, brake) * (1 - part(now, ACTS - 0.6, ACTS - 0.1, both));
         const [ww, hh] = [lerp(30, bw, speaks) * grown, lerp(19, bh, speaks) * grown];
         const cy = -3;
         // It is a drop before it is a balloon: it breathes, and what it says stretches it.
@@ -134,7 +134,7 @@ const actions = {
           const sx = edge - sw / 2;
           const flash = left(t, flipped[i].at, 0.55);
           pen.ring(sx, y, sw * (0.5 + (1 - flash) * 0.42), 1.6 * flash * (on ? 1 : 0), 'paper', flash);
-          pen.box(sx, y, sw * back(turns), sh * back(turns), sh, pen.mix('deep', 'own', clamp(k)));
+          pen.box(sx, y, sw * brake(turns), sh * brake(turns), sh, pen.mix('deep', 'own', clamp(k)));
           const kx = sx + lerp(-1, 1, k) * (sw - sh) * 0.5;
           // The knob stretches while it goes.
           const fast = Math.sin(clamp(k) * Math.PI) * sh * 0.4;
@@ -145,7 +145,7 @@ const actions = {
         for (let i = 0; i < LINES; i += 1) {
           const goes = part(now, 3.25 + i * 0.55, 4.5 + i * 0.55, clamp);
           const [x, y] = [lerp(ww / 2 - 6, w + 9, quick(goes) * 0.35 + goes * 0.65), cy + (i - 1) * row - Math.sin(goes * Math.PI) * 5];
-          const seen = goes > 0 && goes < 1 && !(over === i) ? back(clamp(goes * 6)) : 0;
+          const seen = goes > 0 && goes < 1 && !(over === i) ? brake(clamp(goes * 6)) : 0;
           pen.disc(x, y, 4.6 * seen, 'ink');
           pen.tick(x, y, 2.7 * seen, 1.1 * seen, 'paper');
         }
@@ -160,8 +160,8 @@ const SHIFT = 8.4;
 const orchestra = {
   many: AGENTS * (6 + 2 + 4) + 1 + 2 + 3, still: 3.9, taps: true,
   make() {
-    const lean = [spring(0, 90, 11), spring(0, 90, 11)];
-    const pulls = Array.from({ length: AGENTS }, () => [spring(0, 90, 11), spring(0, 90, 11)]);
+    const lean = [spring(0, 90), spring(0, 90)];
+    const pulls = Array.from({ length: AGENTS }, () => [spring(0, 90), spring(0, 90)]);
     let from = 0;
     let last = 0;
     return {
@@ -169,7 +169,7 @@ const orchestra = {
         const { stands, long, wide, way } = along({ w, h });
         if (tap && tap !== last) { last = tap; if (mod(t - from, SHIFT) > 2) from = t; }
         const now = mod(t - from, SHIFT);
-        const grown = part(t, 0, 0.6, back);
+        const grown = part(t, 0, 0.6, brake);
         const scale = Math.min(wide / 42, 1.25);
         const [big, small] = [12 * scale, 8 * scale];
         const [rx, ry] = [Math.min(long - 15, stands ? 40 : 46), wide - small - 2.4];
@@ -177,12 +177,12 @@ const orchestra = {
         const middle = pull([0, 0], lean, 0.12);
         const seats = Array.from({ length: AGENTS }, (_, i) => { const a = ((i + 0.5) / AGENTS) * TAU + Math.sin(t * 0.5) * 0.05; return way(Math.cos(a) * rx * 0.94, Math.sin(a) * ry * 1.06 * (Math.abs(Math.sin(a)) > 0.9 ? 0.94 : 1.35 * 0.86)); });
         const [enters, sends] = [part(now, 0, 0.75, both), part(now, 7.05, 7.9, (v) => clamp(v) ** 2)];
-        const swell = part(now, 0.7, 0.95, back) * (1 - part(now, 1.2, 1.9));
+        const swell = part(now, 0.7, 0.95, brake) * (1 - part(now, 1.2, 1.9));
         // Each agent leaves, works at its own pace and comes back when it has finished.
         const team = seats.map((seat, i) => {
           const starts = 1.15 + i * 0.09;
           const ends = [4.3, 4.9, 4.55, 5.15, 4.7, 5][i];
-          const out = part(now, starts, starts + 0.85, (v) => back(v, 0.9)) * (1 - part(now, 5.45 + i * 0.05, 6.15 + i * 0.05, both));
+          const out = part(now, starts, starts + 0.85, (v) => brake(v)) * (1 - part(now, 5.45 + i * 0.05, 6.15 + i * 0.05, both));
           const [ox, oy] = pull(seat, pulls[i], 0.2);
           const busy = clamp((now - starts - 0.85) / (ends - starts - 0.85));
           const buzz = busy > 0 && busy < 1 ? 1 : 0;
@@ -223,7 +223,7 @@ const orchestra = {
           const cell = way(((i % 3) - 1) * 4.7 * scale, (Math.floor(i / 3) - 0.5) * 4.7 * scale);
           const held = now < 0.95 ? [ix, iy] : [x, y];
           const k = clamp(out);
-          const done = part(now, ends, ends + 0.3, back) * (1 - part(now, 6.1, 6.35));
+          const done = part(now, ends, ends + 0.3, brake) * (1 - part(now, 6.1, 6.35));
           const size = lerp(1.95, 3.7 + done * 0.9, k) * scale * grown * (1 - part(now, 6.1, 6.35));
           const flash = left(now, ends, 0.6);
           pen.ring(x, y, small + 1.4 + (1 - flash) * 8, 1.6 * flash, 'paper', flash);
@@ -235,7 +235,7 @@ const orchestra = {
           pen.shape(i, held[0] + cell[0] * (1 - k), held[1] + cell[1] * (1 - k), size * beats, 'paper', 1, spins);
         });
         // And what goes out is one thing, and it is done.
-        const whole = part(now, 6.25, 6.6, back) * (1 - part(now, 7.9, 7.95));
+        const whole = part(now, 6.25, 6.6, brake) * (1 - part(now, 7.9, 7.95));
         const [ox, oy] = way(lerp(0, long + 14, sends), 0);
         const [sx, sy] = sends > 0 ? [ox, oy] : middle;
         pen.disc(sx, sy, 8.4 * scale * whole, 'ink');
@@ -252,13 +252,13 @@ const limits = {
   many: SKIN * 2 + 1 + COMERS * 2 + 1, still: 4.2,
   make() {
     const skin = Array.from({ length: SKIN }, () => ({ off: 0, pace: 0, lit: 0 }));
-    const heart = [spring(0, 70, 11), spring(0, 70, 11)];
+    const heart = [spring(0, 70), spring(0, 70)];
     const comers = Array.from({ length: COMERS }, (_, i) => ({ ok: i % 3 === 0, x: null, y: 0, vx: 0, vy: 0, in: false, since: 0, turn: 0, wait: i * 0.17 }));
     let many = 0;
     return {
       draw(pen, { t, dt, w, h, at, near: counts }) {
         const R = Math.min(h * 0.62, w * 0.56);
-        const grown = part(t, 0, 0.6, back);
+        const grown = part(t, 0, 0.6, brake);
         const [px, py] = at;
         const [hx, hy] = heart.map((axis) => axis.at);
         // Who presses the skin only bends it; if they insist, it moves away.
@@ -330,7 +330,7 @@ const limits = {
         spots.forEach(([x, y], i) => { const [nx, ny] = spots[(i + 1) % SKIN]; const lit = skin[i].lit; pen.line(x, y, nx, ny, 1.7 + lit * 0.5, pen.heat(lit)); });
         comers.forEach((one, i) => {
           if (one.x === null) { pen.none(2); return; }
-          const seen = back(clamp(one.since / 0.35 + (one.in ? 1 : 0))) * (one.in ? 1 - part(one.since, 6.4, 7) : 1);
+          const seen = brake(clamp(one.since / 0.35 + (one.in ? 1 : 0))) * (one.in ? 1 - part(one.since, 6.4, 7) : 1);
           pen.shape(one.ok ? 0 : [1, 2, 4][i % 3], one.x, one.y, (one.ok ? 3 : 3.2) * seen, one.ok ? 'paper' : 'ink', 1, one.turn);
           pen.disc(one.x, one.y, one.ok && one.in ? 1.3 * seen : 0, 'own');
         });

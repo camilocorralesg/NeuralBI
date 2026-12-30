@@ -1,11 +1,11 @@
 import React, { useId } from 'react';
-import { ArrowUpFromLine, CircleDashed, PackageCheck, Ruler, Scale } from 'lucide-react';
+import { Box, CircleDashed, FromLine, Ruler, Scale } from '../../icons';
 import { Chip, Head, Panel, Phone, Pointer, Press, Product, Row, Rows, Tablet, Tick, useAfter, useCount, useHand, useStory } from '../kit';
 import { Preform, Pump, Sample } from './Drawings';
 import s from './Inspect.module.css';
 
 const BEATS = [{ id: 'look', ms: 1900 }, { id: 'measures', ms: 2100 }, { id: 'finds', ms: 2400 }, { id: 'asks', ms: 2400 }, { id: 'sends', ms: 2700 }, { id: 'rest', ms: 2500 }];
-const ICONS = [Ruler, ArrowUpFromLine, Scale, CircleDashed];
+const ICONS = [Ruler, FromLine, Scale, CircleDashed];
 /** The mould has 32 places, and the plastic gets to its corners last. */
 const PLACES = Array.from({ length: 32 }, (_, i) => [10 + (i % 8) * 16 + (i % 8 > 3 ? 8 : 0), 7 + Math.floor(i / 8) * 13]);
 
@@ -77,7 +77,7 @@ export default function Inspect({ live, words: w, onEnd }) {
             <svg viewBox="0 0 160 76"><Pump /></svg>
             <p><strong>{w.job[0]}</strong><small>{w.job[1]}</small></p>
           </Panel>
-          <Rows className={s.parts}>{w.parts.map(([part, where]) => <Row key={part} icon={PackageCheck} tone="quiet" title={part} says={where}><Tick done /></Row>)}</Rows>
+          <Rows className={s.parts}>{w.parts.map(([part, where]) => <Row key={part} icon={Box} tone="quiet" title={part} says={where}><Tick done /></Row>)}</Rows>
           <div className={s.photo} data-on={sent || undefined}>
             <svg viewBox="-38 -8 76 76">{sent && <Preform short />}</svg>
             <p><strong>{w.photo[sent ? 1 : 0]}</strong><small>{w.photo[sent ? 2 : 3]}</small></p>

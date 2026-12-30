@@ -1,7 +1,7 @@
 import { clamp, createClock, lerp, smooth } from '../../../base/clock';
 import { PIECES } from '../../../base/mark';
 import { createPen, inksOf } from '../../services/fields/pen';
-import { back, both, dice, near, spring } from '../../services/fields/scenes/move';
+import { brake, both, dice, near, spring } from '../../services/fields/scenes/move';
 import { blocks } from '../../symbol';
 import { put } from '../../paper/sheet';
 import { SYSTEMS } from '../channel/flow';
@@ -23,7 +23,8 @@ const HURRY = 2.8;
 const LINE = 1;
 /** Pixels in a second, and between one datum and the next one of the same system. */
 const [PACE, APART] = [96, 92];
-const CORNER = [16, 24];
+/** The corners of a system, that is pressed; of what is made, that is read; and of the device between them. */
+const CORNER = { system: 16, end: 6, device: 24 };
 const ink = (hex) => [...rgb(hex), 0];
 const [DRY, INK, BRAND, WARM, HOT, EMERALD, WHITE, SILVER] = ['#e9ece2', '#0c110d', VOLT.own, '#e2ff8c', '#fbffe6', '#12915a', '#ffffff', '#d6dcd6'].map(ink);
 const mixInk = (a, b, k) => { const t = clamp(k); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0]; };
@@ -52,9 +53,9 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
   const sheets = [...panel.querySelectorAll('[data-art] > svg')];
   const story = storyOf(way);
   const after = panel.nextElementSibling;
-  const shares = Array.from({ length: SYSTEMS }, () => spring(1 / SYSTEMS, 110, 20));
+  const shares = Array.from({ length: SYSTEMS }, () => spring(1 / SYSTEMS, 110));
   const lit = Array.from({ length: SYSTEMS }, () => 0);
-  const bumps = Array.from({ length: SYSTEMS }, () => spring(0, 210, 15));
+  const bumps = Array.from({ length: SYSTEMS }, () => spring(0, 210));
   const look = LOOK;
   const wire = { own: look.line, deep: look.line, pale: look.line };
   let plan = null;
@@ -193,7 +194,7 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
       });
     }
     plan.systems.forEach((box, i) => {
-      const k = done(at, story.PLUGS, i * 0.05, (v) => back(v, 1.2));
+      const k = done(at, story.PLUGS, i * 0.05, (v) => brake(v));
       if (k <= 0) return;
       const [x, y, w, h] = box;
       const more = bumps[i].at * 10;
@@ -203,7 +204,7 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
       const melt = clamp((stands ? ww : hh) / 2 - lane, 0, Math.min(12, out));
       const place = stands ? [x + w / 2 - ww / 2, y + h - Math.min(hh, h + 2), ww, Math.min(hh, h + 2)] : [x + w - Math.min(ww, w + 2), y + h / 2 - hh / 2, Math.min(ww, w + 2), hh];
       const within = 18;
-      paint.mouth({ box: place, lane: stands ? [x + w / 2 - lane, y + h - within, lane * 2, out + within] : [x + w - within, y + h / 2 - lane, out + within, lane * 2], corner: CORNER[0], melt: at >= story.FLOWS[0] ? melt : 0, tone: mixedTone(look.card, SYSTEM_TONES[i], lit[i]), seed: 0.17 * i + 2 });
+      paint.mouth({ box: place, lane: stands ? [x + w / 2 - lane, y + h - within, lane * 2, out + within] : [x + w - within, y + h / 2 - lane, out + within, lane * 2], corner: CORNER.system, melt: at >= story.FLOWS[0] ? melt : 0, tone: mixedTone(look.card, SYSTEM_TONES[i], lit[i]), seed: 0.17 * i + 2 });
     });
   }
 
@@ -215,13 +216,13 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
     if (laid > 0) plan.outs.forEach(({ way: path, long }, k) => paint.band({ way: path, ends: [laid >= 1 && opens ? -40 : 0, laid >= 1 ? long + 40 : long * laid], half: (s) => outHalf(k, s), tone: opens ? look.card : wire, seed: 2 }));
     plan.outs.forEach(({ way: path, long }, k) => {
       const [x, y, w, h] = plan.ends[k];
-      const grows = done(at, story.CARDS, k * 0.07, (v) => back(v, 0.7));
+      const grows = done(at, story.CARDS, k * 0.07, (v) => brake(v));
       if (grows > 0) {
         const [ww, hh] = stands ? [w * Math.min(grows, 1), h * grows] : [w * grows, h * Math.min(grows, 1)];
         const box = stands ? [x + (w - ww) / 2, y, ww, Math.min(hh, h)] : [x, y + (h - hh) / 2, Math.min(ww, w), hh];
         const half = outHalf(k, long);
         const out = Math.min(path.straight[1], 18);
-        paint.mouth({ box, lane: opens && laid > 0 ? (stands ? [x + w / 2 - half, y - out, half * 2, out + 6] : [x - out, y + h / 2 - half, out + 6, half * 2]) : undefined, corner: CORNER[1], melt: Math.max(out, 6), tone: look.card, seed: 0.4 * k });
+        paint.mouth({ box, lane: opens && laid > 0 ? (stands ? [x + w / 2 - half, y - out, half * 2, out + 6] : [x - out, y + h / 2 - half, out + 6, half * 2]) : undefined, corner: stands ? 18 : CORNER.end, melt: Math.max(out, 6), tone: look.card, seed: 0.4 * k });
       }
       // The colour of who is told goes on through the symbol, in the middle of the way, and is plugged in to what is made.
       const follows = done(at, story.FOLLOWS, k * 0.05);
@@ -256,7 +257,7 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
     const { stands, sun, neck, deep } = plan;
     const comes = done(at, story.BLOCKS, 0, (v) => v);
     if (comes <= 0) return;
-    const opens = back(comes * 1.6, 0.8);
+    const opens = brake(comes * 1.6);
     const [ww, hh] = [neck[2] * opens, neck[3] * opens];
     const pulse = nucleusPulse();
     const shock = returnShock();
@@ -264,13 +265,13 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
     const readyFlow = at >= story.FLOWS[0];
     const breath = readyFlow ? 0.5 + 0.5 * Math.sin(now * 2.2) : 0;
 
-    paint.mouth({ box: [sun[0] - ww / 2, sun[1] - hh / 2, ww, hh], corner: CORNER[1], tone: look.chip, seed: 3 });
+    paint.mouth({ box: [sun[0] - ww / 2, sun[1] - hh / 2, ww, hh], corner: CORNER.device, tone: look.chip, seed: 3 });
     pen.begin([0, 0], 1, tones);
 
     // Subtle interior instrument hairline reacting to intake & return shock
     const rimAlpha = readyFlow ? 0.16 + (shock >= 0 ? 0.34 : 0) + clamp(1 - pulse * 2.4) * 0.16 : 0.08;
     const rimColor = shock >= 0 ? BRAND : mixInk(DRY, activeTone, readyFlow ? 0.55 * clamp(1 - pulse * 2.2) : 0);
-    pen.frame(sun[0], sun[1], Math.max(ww - 8, 2), Math.max(hh - 8, 2), Math.max(CORNER[1] - 4, 2), 1.1, rimColor, rimAlpha);
+    pen.frame(sun[0], sun[1], Math.max(ww - 8, 2), Math.max(hh - 8, 2), CORNER.device - 4, 1.1, rimColor, rimAlpha);
 
     // Active entry port on the plate border (absorbs incoming system packets)
     if (readyFlow && plan.lanes[told]) {
@@ -323,7 +324,7 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
       const x = baseX + (stands ? 0 : nudge);
       const y = baseY + (stands ? nudge : 0);
       const sizeScale = 0.88 + ripple * 0.07 + breath * 0.03 + crest * 0.15 + intake * 0.09 + rev * 0.16 + hover * 0.11;
-      const block = cell * Math.min(sizeScale, 1.16) * back(k, 1.6);
+      const block = cell * Math.min(sizeScale, 1.16) * brake(k);
 
       let tone = DRY;
       if (wet > 0) {
@@ -475,7 +476,7 @@ export function createCalm({ panel, host, way, spill, joint, said: words, onTell
       changed ||= Math.abs(one.at - before) > 1e-5;
       lit[i] = near(lit[i], i === told && at >= story.FLOWS[0] ? 1 : 0, goes ? dt : 0, 9);
       const comes = BACK.some((_, k) => goes && i === told && returns(k) >= 1 && returns(k) - dt / RETURNS < 1);
-      if (comes) bumps[i].push(11.5);
+      if (comes) bumps[i].push(17);
       bumps[i].go(0, goes ? dt : 0);
     });
     if (changed) layOut();

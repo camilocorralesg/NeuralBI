@@ -10,7 +10,7 @@
 .floor { fill: var(--g2); }
 .wood { fill: var(--lead); }
 .sack { fill: var(--g3); stroke: var(--g2); stroke-width: 1.6; }
-.label { display: grid; position: absolute; top: 50%; left: 50%; gap: .28em; width: 13.6em; padding: .85em 1em .8em; border-radius: .5em; background: #ffffff; color: #0a0b08; transform: translate(-50%, -58%); }
+.label { display: grid; position: absolute; top: 50%; left: 50%; gap: .28em; width: 13.6em; padding: .85em 1em .8em; border-radius: .2em; background: #ffffff; color: #0a0b08; transform: translate(-50%, -58%); }
 .label[data-new] { animation: comes .3s var(--ease-out); }
 @keyframes comes { from { opacity: 0; transform: translate(-32%, -58%); } }
 .label strong { font-size: max(1em, 11px); font-weight: 600; }
@@ -18,7 +18,7 @@
 .label b { font-size: max(.9em, 11px); font-weight: 600; }
 .label small { font-size: var(--small); white-space: nowrap; }
 .corners { position: absolute; inset: 14% 13% 24%; }
-.corners i { position: absolute; width: 1.9em; height: 1.9em; border: .24em solid var(--ink); border-radius: .7em 0 0; border-right: 0; border-bottom: 0; }
+.corners i { position: absolute; width: 1.9em; height: 1.9em; border: .24em solid var(--ink); border-radius: .3em 0 0; border-right: 0; border-bottom: 0; }
 .corners i:nth-child(1) { top: 0; left: 0; }
 .corners i:nth-child(2) { top: 0; right: 0; transform: scaleX(-1); }
 .corners i:nth-child(3) { bottom: 0; left: 0; transform: scaleY(-1); }
@@ -42,8 +42,8 @@
 .key i { width: .8em; height: .8em; border-radius: .25em; background: var(--told); }
 .key i[data-is='kept'] { margin-left: .8em; background: var(--ink); }
 .lorry { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) 6.4em; align-items: stretch; min-height: 0; }
-.lorry ol { display: grid; grid-template: 1fr 1fr / repeat(12, minmax(0, 1fr)); gap: .4em; margin: 0; padding: .55em; border: .2em solid var(--g3); border-radius: .7em; list-style: none; }
-.lorry li { display: grid; place-items: center; border-radius: .5em; background: var(--g1); color: var(--lead); font-size: max(.85em, var(--small)); font-weight: 500; transition: background-color .32s var(--ease-out), color .32s var(--ease-out); }
+.lorry ol { display: grid; grid-template: 1fr 1fr / repeat(12, minmax(0, 1fr)); gap: .4em; margin: 0; padding: .55em; border: .2em solid var(--g3); border-radius: .3em; list-style: none; }
+.lorry li { display: grid; place-items: center; border-radius: .2em; background: var(--g1); color: var(--lead); font-size: max(.85em, var(--small)); font-weight: 500; transition: background-color .32s var(--ease-out), color .32s var(--ease-out); }
 .lorry li[data-is='sent'] { background: var(--told); color: #0a0b08; }
 .lorry li[data-is='kept'] { background: var(--ink); color: var(--card); }
 .lorry > svg { width: 100%; height: 100%; }
@@ -53,7 +53,7 @@
 
 /* The driver's phone: where it goes, what has been checked, and the button that waits for all of it. */
 .trip { display: flex; flex: 1; flex-direction: column; gap: .9em; min-height: 0; padding: .1em .95em 1.1em; }
-.map { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 1.1em; background: var(--screen); }
+.map { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: .3em; background: var(--screen); }
 .land { --wide: 30em; top: 1em; left: -7.4em; }
 .way, .goes { fill: none; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 .way { stroke: var(--ink); stroke-dasharray: .1 8; }
@@ -62,15 +62,15 @@
 .stop { fill: var(--card); stroke: var(--ink); stroke-width: 3.6; }
 .city { position: absolute; font-size: var(--small); font-weight: 600; line-height: 1; white-space: nowrap; transform: translate(.9em, -50%); }
 .city[data-end='1'] { transform: translate(-50%, .9em); }
-.when { display: grid; position: absolute; bottom: .8em; left: .8em; gap: .05em; padding: .5em .8em .55em; border-radius: .8em; background: var(--card); }
+.when { display: grid; position: absolute; bottom: .8em; left: .8em; gap: .05em; padding: .5em .8em .55em; border-radius: .3em; background: var(--card); }
 .when small { color: var(--lead); font-size: var(--small); }
 .when strong { font-size: max(1.05em, 11px); font-weight: 600; }
-.next { padding: .6em .8em .6em .65em; border-radius: .9em; background: var(--screen); }
+.next { padding: .6em .8em .6em .65em; border-radius: .3em; background: var(--screen); }
 .next > li { padding: 0; }
-.checks { display: grid; gap: .55em; margin: 0; padding: 0; list-style: none; }
-.checks li { display: flex; align-items: center; gap: .65em; font-size: max(.92em, 11px); }
+.checks { display: grid; margin: 0; padding: 0; list-style: none; }
+.checks li { padding: .3em 0; border-top: 1px solid var(--g1); font-size: max(.92em, 11px); }
 .checks b { font-weight: 600; }
-.sign { display: grid; position: relative; height: 4.6em; border-radius: .9em; background: var(--screen); }
+.sign { display: grid; position: relative; height: 4.6em; border-radius: .3em; background: var(--screen); }
 .sign small { position: absolute; top: .7em; left: .95em; color: var(--lead); font-size: var(--small); }
 .sign svg { place-self: end center; width: 11em; margin-bottom: .55em; }
 .sign path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }

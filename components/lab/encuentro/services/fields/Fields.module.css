@@ -85,7 +85,7 @@
 @keyframes comes { from { opacity: 0; transform: translateY(12px); } }
 @keyframes leads { from { opacity: 0; transform: translateY(16px); } }
 @keyframes waits { from { opacity: 0; } }
-.promise, .field[data-state='shut'] .zones, .field:not([data-state='open']) .tool { animation: comes .6s var(--ease-out) .2s backwards; }
+[data-open] .field:not([data-state='open']) .tool { animation: comes .6s var(--ease-out) .2s backwards; }
 .body { animation: waits .6s var(--ease-out) .5s backwards; }
 .field[data-state='open'] [data-slot='0'] .says { animation: leads .65s var(--ease-out) .5s backwards; }
 .field[data-state='open'] li:not([data-slot='0']) .says { animation: waits .5s var(--ease-out) .7s backwards; }

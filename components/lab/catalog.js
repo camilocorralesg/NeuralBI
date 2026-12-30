@@ -9,8 +9,8 @@ export const SITE_COPY = COPY;
 export const VARIATIONS = { why: WHY, phases: PHASES, services: SERVICES, integrations: INTEGRATIONS, industries: INDUSTRIES, instead: INSTEAD, results: RESULTS, questions: QUESTIONS, closing: CLOSING };
 export const SECTIONS = Object.keys(VARIATIONS);
 
-/** The variation that was chosen for a section, and the one that is recommended while nobody has chosen. The ones that were not chosen are gone. The blueprint, that was proposed in the place of the results, is on no page and is kept. */
-export const PICK = { why: 1, phases: 1, services: 1, integrations: 1, industries: 1, results: 1, questions: 1, closing: 1 };
+/** The variation that was chosen for a section, and the one that is recommended while nobody has chosen. The ones that were not chosen are gone. The blueprint, that was proposed in the place of the results, and the questions, that are now answered where they come up, are on no page and are kept. */
+export const PICK = { why: 1, phases: 1, services: 1, integrations: 1, industries: 1, results: 1, closing: 1 };
 export const BEST = {};
 
 /** The order of the index: what is newest goes first, and what is on no page, last. */

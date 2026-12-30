@@ -476,25 +476,23 @@ export function rollOf([x, y], share) {
 }
 
 /**
- * Something with weight for each block: it goes to where it is wanted by a spring, goes past it and settles. `k` is how hard
- * it pulls and `c` how much holds it back. Without time (a pause, a still picture) it is already there.
+ * Something with weight for each block: it goes to where it is wanted, brakes softly and stays there, without going past it. `k` is how
+ * hard it is pulled. Without time (a pause, a still picture) it is already there.
  */
-export function createWeights(count, k = 190, c = 15) {
+export function createWeights(count, k = 190) {
   const at = new Float32Array(count);
   const pace = new Float32Array(count);
-  // Where a spring is after a while is known without going there step by step: it does the same on a slow screen as on a fast one.
-  const [calms, swings] = [c / 2, Math.sqrt(Math.max(k - (c * c) / 4, 1e-4))];
-  let [last, cos, sin] = [-1, 1, 0];
+  // Where it is after a while is known without going there step by step: it does the same on a slow screen as on a fast one.
+  const brakes = Math.sqrt(k);
   return {
     at,
     pace,
     go(i, goal, dt) {
       if (!dt) { at[i] = goal; pace[i] = 0; return goal; }
-      if (dt !== last) { const rest = Math.exp(-calms * dt); [last, cos, sin] = [dt, rest * Math.cos(swings * dt), rest * Math.sin(swings * dt)]; }
       const off = at[i] - goal;
-      const push = (pace[i] + calms * off) / swings;
-      at[i] = goal + off * cos + push * sin;
-      pace[i] = (push * swings - calms * off) * cos - (off * swings + calms * push) * sin;
+      const [push, rest] = [pace[i] + brakes * off, Math.exp(-brakes * dt)];
+      at[i] = goal + (off + push * dt) * rest;
+      pace[i] = (pace[i] - brakes * push * dt) * rest;
       return at[i];
     },
   };

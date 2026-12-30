@@ -20,7 +20,7 @@
 .says i:last-child { width: 62%; }
 .sources { opacity: 0; transition: opacity .4s var(--ease-out); }
 .sources[data-on] { opacity: 1; }
-.ask { display: flex; align-items: center; gap: 1.2em; min-height: 5.8em; padding: .9em 1.2em; border-radius: 1.05em; background: var(--screen); }
+.ask { display: flex; align-items: center; gap: 1.2em; min-height: 5.8em; padding: .9em 1.2em; border-radius: .3em; background: var(--screen); }
 .ask { transition: background-color .6s var(--ease-out); }
 .ask[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
 .ask > p { flex: 1; font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; }
@@ -52,7 +52,7 @@
 .accounts b { font-weight: 600; text-align: right; }
 .accounts small { color: var(--lead); font-size: var(--small); }
 .accounts li[data-held] small { color: var(--ink); font-weight: 600; }
-.same svg { width: 1.1em; height: 1.1em; stroke-width: 1.9; }
+.same svg { width: 1.1em; height: 1.1em; }
 .ways { position: relative; margin: 0 -3.1em 0 .8em; }
 .ways > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ways path { fill: none; stroke: var(--g2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
@@ -65,7 +65,7 @@
 .hub small { color: var(--lead); font-size: var(--small); white-space: nowrap; }
 .hub[data-frozen] small { color: var(--ink); font-weight: 600; }
 .shared { display: flex; position: absolute; right: 0; bottom: .2em; align-items: center; gap: .5em; margin: 0; color: var(--lead); font-size: var(--small); line-height: 1.25; }
-.shared svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.9; color: var(--ink); }
+.shared svg { flex: none; width: 1.3em; height: 1.3em; color: var(--ink); }
 
 .ready { display: grid; grid-template-columns: repeat(3, auto); align-items: center; justify-content: space-between; padding-block: 0; }
 .ready > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .7em; opacity: .55; transition: opacity .32s var(--ease-out); }

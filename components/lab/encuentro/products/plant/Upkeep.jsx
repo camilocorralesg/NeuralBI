@@ -1,10 +1,10 @@
 import React from 'react';
-import { CalendarCheck, ClipboardList, PackageCheck, ShoppingCart, UserSearch, Vibrate, Wrench } from 'lucide-react';
+import { Box, CalendarSet, Cart, Clipboard, UserSeek, Vibrate, Wrench } from '../../icons';
 import { Chip, Node, Panel, Pointer, Press, Product, Tick, useAfter, useCount, useHand, useStory, Window, Wires } from '../kit';
 import s from './Upkeep.module.css';
 
 const BEATS = [{ id: 'starts', ms: 1700 }, { id: 'lists', ms: 1600 }, { id: 'branches', ms: 3000 }, { id: 'asks', ms: 2400 }, { id: 'solves', ms: 2600 }, { id: 'rest', ms: 2700 }];
-const ICONS = [Vibrate, ClipboardList, PackageCheck, ShoppingCart, UserSearch, CalendarCheck, Wrench];
+const ICONS = [Vibrate, Clipboard, Box, Cart, UserSeek, CalendarSet, Wrench];
 /** Where each step is, in em of the graph: its left, its top and its width. The first two and the last one are in the middle; between them, two branches. */
 const [WIDE, TALL] = [45.6, 31.4];
 const PLACES = [[7.3, 1.2, 31], [10.3, 6.8, 25], [1.2, 14, 20.8], [1.2, 20.4, 20.8], [23.6, 14, 20.8], [23.6, 20.4, 20.8], [9.3, 26.5, 27]];

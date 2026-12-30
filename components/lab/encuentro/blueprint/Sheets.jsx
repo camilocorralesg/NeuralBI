@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Database, FileSpreadsheet, Minus, Server, ShieldCheck, Users } from 'lucide-react';
+import { Check, Database, Minus, Server, Sheet as Table, Shield, Users } from '../icons';
 import { PRODUCTS } from '../../base/products';
 import { whole } from '../../base/whole';
 import s from './Sheets.module.css';
@@ -19,7 +19,7 @@ function Today({ systems, middle, reports, head, rows }) {
           {wires.map(([a, z], i) => <path key={i} className={s.wire} data-hand={i === 2 || undefined} style={at(i)} pathLength={i === 2 ? undefined : 1} d={bend(112, a, 150, z)} />)}
           {out.map(([a, z], i) => <path key={i} className={s.wire} data-hand={i === 2 || undefined} style={at(i + 3)} pathLength={i === 2 ? undefined : 1} d={bend(250, a, 290, z)} />)}
         </svg>
-        {systems.map((name, i) => { const Icon = [Server, Users, FileSpreadsheet][i]; return <span key={name} className={s.node} style={{ left: 0, width: '28%', top: `${(from[i] / 244) * 100}%` }}><Icon />{name}</span>; })}
+        {systems.map((name, i) => { const Icon = [Server, Users, Table][i]; return <span key={name} className={s.node} style={{ left: 0, width: '28%', top: `${(from[i] / 244) * 100}%` }}><Icon />{name}</span>; })}
         {middle.map((name, i) => <span key={name} className={s.node} data-hand={i === 1 || undefined} style={{ left: '37.5%', width: '25%', top: `${(by[i] / 244) * 100}%` }}>{name}</span>)}
         {reports.map((name, i) => <span key={name} className={s.node} data-report="" style={{ left: '72.5%', width: '27.5%', top: `${(to[i] / 244) * 100}%` }}><i /><i /><i />{name}</span>)}
       </div>
@@ -53,8 +53,8 @@ function Build({ systems, fabric, model, makes, guard }) {
       <span className={s.rise} style={at(3)}><i /></span>
       <div className={s.layer} style={at(2)}><img src="/NeuralBI/assets/integrations/fabric.svg" alt="" width="26" height="26" /><strong>{fabric[0]}</strong><span>{fabric[1]}</span></div>
       <span className={s.rise} style={at(1)}><i /><i /><i /></span>
-      <div className={s.base} style={at(0)}><Server /><Users /><FileSpreadsheet /><Database /><span>{systems}</span></div>
-      <p className={s.guard}><ShieldCheck />{guard}</p>
+      <div className={s.base} style={at(0)}><Server /><Users /><Table /><Database /><span>{systems}</span></div>
+      <p className={s.guard}><Shield />{guard}</p>
     </div>
   );
 }

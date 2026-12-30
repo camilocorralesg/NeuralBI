@@ -10,7 +10,7 @@
 .graph [data-node] { position: absolute; z-index: 1; height: 4em; }
 .graph [data-node] b { font-weight: 600; }
 .three { position: absolute; top: 0; bottom: 0; }
-.slip { display: flex; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; flex-direction: column; justify-content: space-between; padding: .85em 1em 1em; border-radius: 1em; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--g1); }
+.slip { display: flex; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; flex-direction: column; justify-content: space-between; padding: .85em 1em 1em; border-radius: .3em; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--g1); }
 .slip header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .7em; }
 .slip header > div { display: grid; gap: .1em; white-space: nowrap; }
 .slip header strong { font-size: max(.9em, 11px); font-weight: 600; letter-spacing: -.01em; }
@@ -22,7 +22,7 @@
 .slip dd { margin: 0; font-size: max(.85em, var(--small)); font-weight: 500; }
 
 /* The risk goes down its meter, and past the limit it comes out by the other way. */
-.risk { display: grid; position: absolute; z-index: 1; top: 0; bottom: 0; grid-template-columns: minmax(0, 1fr) 1.5em; gap: .6em; padding: 1em; border-radius: 1em; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--g1); opacity: .5; transition: opacity .32s var(--ease-out); }
+.risk { display: grid; position: absolute; z-index: 1; top: 0; bottom: 0; grid-template-columns: minmax(0, 1fr) 1.5em; gap: .6em; padding: 1em; border-radius: .3em; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--g1); opacity: .5; transition: opacity .32s var(--ease-out); }
 .risk[data-on] { opacity: 1; }
 .risk > div { display: flex; flex-direction: column; }
 .risk strong { font-size: max(.9em, 11px); font-weight: 600; }
@@ -46,10 +46,10 @@
 .compare { position: relative; }
 .compare td:last-child { font-weight: 600; }
 .compare :is(th, td):nth-child(3) { padding-left: 1.7em; }
-.odd { position: absolute; top: 2.8em; right: .5em; bottom: .7em; width: 6.9em; border-radius: .9em; background: color-mix(in srgb, var(--told) 22%, var(--card)); opacity: 0; transition: opacity .5s var(--ease-out); }
+.odd { position: absolute; top: 2.8em; right: .5em; bottom: .7em; width: 6.9em; border-radius: .3em; background: color-mix(in srgb, var(--told) 22%, var(--card)); opacity: 0; transition: opacity .5s var(--ease-out); }
 .odd[data-on] { opacity: 1; }
 
-.case { display: flex; flex-direction: column; justify-content: space-between; gap: .8em; min-width: 0; padding: 1.1em 1.2em 1.2em; border-radius: 1.05em; background: var(--screen); }
+.case { display: flex; flex-direction: column; justify-content: space-between; gap: .8em; min-width: 0; padding: 1.1em 1.2em 1.2em; border-radius: .3em; background: var(--screen); }
 .case { transition: background-color .6s var(--ease-out); }
 .case[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
 .case > strong { font-size: max(.95em, 11px); font-weight: 600; }

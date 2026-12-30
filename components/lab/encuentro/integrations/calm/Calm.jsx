@@ -45,7 +45,6 @@ function Panel({ spill, joint, reduced, paused }) {
       <div ref={host} className={s.picture} aria-hidden="true" />
       <header className={s.header}>
         <h2 id="integrations-title" className={b.sectionTitle}>{whole(c.title)}</h2>
-        <p className={b.sectionLead}>{whole(c.lead)}</p>
       </header>
       <ul className={s.systems} role="list">
         {c.systems.map(([name, brings], i) => (
@@ -59,6 +58,7 @@ function Panel({ spill, joint, reduced, paused }) {
         ))}
       </ul>
       <div className={s.neck} data-neck="" role="img" aria-label="NeuralBI" />
+      <p className={s.inside}>{whole(c.inside).split(/(?<=\.) /).map((one) => <React.Fragment key={one}><span>{one}</span>{' '}</React.Fragment>)}</p>
       <ul className={s.ends} role="list" onPointerLeave={() => setFocusedEnd(-1)}>
         {ENDS.map(({ id, logo }, k) => (
           <li key={id} data-end="" data-shown={shown === k || undefined} style={{ '--k': k }} data-focused={focusedEnd === k || undefined} onPointerEnter={(event) => { if (event.pointerType === 'mouse') setFocusedEnd(k); }}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Fingerprint, TriangleAlert } from 'lucide-react';
+import { Alert, Fingerprint } from '../../icons';
 import { Chip, Head, Icon, Panel, Phone, Pointer, Press, Product, Tick, useAfter, useCount, useHand, useStory, Who, Window } from '../kit';
 import kit from '../kit.module.css';
 import s from './Credit.module.css';
@@ -58,7 +58,7 @@ export default function Credit({ live, words: w, onEnd }) {
         <div className={s.screen} data-ready={voted || undefined}>
           <div className={s.asked}><span>{w.who}</span><strong>{w.amount}</strong><span>{w.term}</span></div>
           <ul className={s.small}>{w.small.map(([name, value], i) => <li key={name}><span>{name}</span><strong>{i || rated ? value : '…'}</strong></li>)}</ul>
-          <div className={s.odd} data-on={rated || undefined}><Icon of={TriangleAlert} tone="ink" /><div><strong>{w.odd[0]}</strong><small>{w.odd[1]}</small></div></div>
+          <div className={s.odd} data-on={rated || undefined}><Icon of={Alert} tone="ink" /><div><strong>{w.odd[0]}</strong><small>{w.odd[1]}</small></div></div>
           <ul className={s.said}>{w.said.map(([name, vote]) => <li key={name}><Tick done={voted} /><strong>{name}</strong><small>{voted ? vote : w.waits}</small></li>)}</ul>
           <div className={s.lock}><Fingerprint /><span>{w.lock[approved ? 2 : voted ? 1 : 0]}</span></div>
           <Press to={target} press={press} done={approved} says={w.press} />

@@ -27,7 +27,7 @@
 .aloud i { width: .2em; border-radius: 99em; background: var(--g3); }
 
 /* Where one speaks, until the agent asks for something: then it is where one answers. */
-.ask { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 4.4em; padding: .8em .9em .8em 1.2em; border-radius: 1.3em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out); }
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 4.4em; padding: .8em .9em .8em 1.2em; border-radius: .3em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out); }
 .ask[data-on] { background: color-mix(in srgb, var(--told) 26%, var(--card)); color: var(--ink); }
 .ask > p { display: flex; align-items: center; gap: .7em; font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; text-wrap: balance; animation: comes .5s var(--ease-out); }
 .ask svg { width: 1.2em; height: 1.2em; }
@@ -58,7 +58,7 @@
 
 .quiet > :not(header) { opacity: var(--on); transition: opacity .5s var(--ease-out); }
 .steps { display: grid; flex: 1; align-content: space-between; margin: 0 -.6em; padding: 0; list-style: none; }
-.steps li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); align-items: center; gap: .8em; padding: .42em .6em; border-radius: .8em; transition: background-color .4s var(--ease-out); }
+.steps li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); align-items: center; gap: .8em; padding: .42em .6em; border-radius: .3em; transition: background-color .4s var(--ease-out); }
 .steps li[data-now] { background: color-mix(in srgb, var(--told) 28%, transparent); }
 .steps b { display: grid; place-items: center; width: 1.875em; height: 1.875em; border-radius: 50%; background: var(--g1); font-size: var(--small); font-weight: 600; }
 .steps li[data-now] b { background: var(--ink); color: var(--card); }
@@ -71,7 +71,7 @@
 .past small { color: var(--lead); font-size: var(--small); line-height: 1.3; }
 .past strong { font-size: max(.9em, 11px); font-weight: 600; }
 .past li > span { justify-self: start; color: var(--lead); font-size: var(--small); line-height: 1.35; }
-.past li[data-own] > span { padding: .3em .7em; margin: .15em 0 0 -.5em; border-radius: .6em; background: color-mix(in srgb, var(--told) 32%, var(--card)); color: var(--ink); font-weight: 500; }
+.past li[data-own] > span { padding: .3em .7em; margin: .15em 0 0 -.5em; border-radius: .3em; background: color-mix(in srgb, var(--told) 32%, var(--card)); color: var(--ink); font-weight: 500; }
 
 @container product (max-width: 960px) {
   .body { grid-template: 11.3em minmax(0, 1fr) / minmax(0, 1fr); }

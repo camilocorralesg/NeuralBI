@@ -4,7 +4,7 @@ import { FLIES, leavesAt, OPENS, TILES, tileOf, WHOLE } from './meeting';
 import { createPaint } from './paint';
 import { between, createPen, inksOf, MOST, STRIDE } from './pen';
 import { SCENES } from './scenes/index';
-import { back, dice, near, soft, spring } from './scenes/move';
+import { brake, dice, near, soft, spring } from './scenes/move';
 
 /** How long a piece takes to get from one place to another, and how much later than the first the last one leaves, in seconds. */
 const [TRIP, LAST] = [0.72, 0.34];
@@ -28,7 +28,7 @@ export function createFields({ row, host, meeting, spill, language, onCover }) {
   const flying = new Float32Array(MOST * STRIDE);
   const fields = [...row.querySelectorAll('[data-field]')].map((element, i) => ({
     element, i,
-    box: [0, 1, 2, 3].map(() => spring(0, 150, 21)),
+    box: [0, 1, 2, 3].map(() => spring(0, 150)),
     goal: [0, 0, 1, 1], round: 28, lamp: null, waves: [], inks: inksOf(COLOURS[i].own), covers: 2.6 * i + 3.4, plates: [0, 0, 0, 0].map(() => ({ box: null, much: 0 })),
     acts: SCENES[i].map((scene) => ({ scene, play: null, t: 0, here: false, goes: false, fresh: true, sprouts: false, was: new Float32Array(scene.many * STRIDE), from: new Float32Array(scene.many * STRIDE), kept: null, since: -9, trip: 1, place: null, near: 0, at: [0, 0], tap: 0 })),
   }));
@@ -196,7 +196,7 @@ export function createFields({ row, host, meeting, spill, language, onCover }) {
     for (let n = 0; n < TILES; n += 1) {
       const [x, y, w, h] = tileOf(n, [0, 0, box[2], box[3]]);
       const v = (meeting.at - leavesAt(field.i, n, stands) - FLIES * 0.94) / OPENS;
-      const k = v <= 0 ? 0 : lerp(0.36, 1, back(v, 1.1));
+      const k = v <= 0 ? 0 : lerp(0.36, 1, brake(v));
       const least = Math.min(w, h) * 0.36;
       pen.box(x + w / 2, y + h / 2, v <= 0 ? 0 : lerp(least, w + 0.8, (k - 0.36) / 0.64), v <= 0 ? 0 : lerp(least, h + 0.8, (k - 0.36) / 0.64), lerp(6, 0, clamp(v)), v < 0.5 ? 'pale' : 'ground');
     }

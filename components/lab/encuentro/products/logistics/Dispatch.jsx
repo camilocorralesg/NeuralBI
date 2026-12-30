@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Truck, X } from 'lucide-react';
+import { ArrowUp, Truck, X } from '../../icons';
 import { Agent, Answer, Asks, Chip, Panel, Pointer, Press, Product, Sources, Thread, Tools, useAfter, useCount, useHand, useLands, useStory, Window } from '../kit';
 import Land from './Land';
 import { PLACES, WAYS, where } from './map';
@@ -31,8 +31,8 @@ export default function Dispatch({ live, words: w, onEnd }) {
             over={(
               <>
                 {w.places.map(([id, name]) => <span key={id} className={s.name} data-place={id} data-lit={(moved && (id === 'manzanillo' || id === 'buenaventura')) || undefined} style={where(PLACES[id])}>{name}</span>)}
-                <span className={s.shut} style={where(PLACES.veracruz)}><i><X strokeWidth={3} /></i><em>{w.shut}</em></span>
-                <span className={s.van} style={where(PLACES.sanLuis)}><Truck strokeWidth={2} /></span>
+                <span className={s.shut} style={where(PLACES.veracruz)}><i><X /></i><em>{w.shut}</em></span>
+                <span className={s.van} style={where(PLACES.sanLuis)}><Truck /></span>
               </>
             )}
           >
@@ -55,7 +55,7 @@ export default function Dispatch({ live, words: w, onEnd }) {
             </Agent>
             {stage > 1 && <div className={s.ask}><p>{w.ask[moved ? 1 : 0]}</p><Press to={target} press={press} done={moved} says={w.press} /></div>}
           </div>
-          <div className={s.write} data-extra="">{w.write}<span><ArrowUp strokeWidth={2.4} /></span></div>
+          <div className={s.write} data-extra="">{w.write}<span><ArrowUp /></span></div>
         </Thread>
         <Panel area="plan" title={w.plan} side={w.week} extra className={s.plan}>
           <div className={s.grid}>

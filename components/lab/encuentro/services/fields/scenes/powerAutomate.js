@@ -1,4 +1,4 @@
-import { along, back, both, clamp, dice, left, lerp, mod, near, part, soft, spring, TAU } from './move';
+import { along, brake, both, clamp, dice, left, lerp, mod, near, part, soft, spring, TAU } from './move';
 
 /** Power Automate is made of tracks: something goes along them and never waits for anybody. What a drawing is given is said in `powerBi.js`. */
 
@@ -43,7 +43,7 @@ const flows = {
         }
         for (let i = 0; i < TRACKS; i += 1) {
           const [x, y] = spot(i, grown);
-          const done = now > 1.66 ? back(clamp((now - 1.66) / 0.4), 2.2) * (1 - rests) : 0;
+          const done = now > 1.66 ? brake(clamp((now - 1.66) / 0.4)) * (1 - rests) : 0;
           const r = Math.min(1.9, open * 0.46);
           pen.disc(x, y, r * grown, 'ink');
           pen.disc(x, y, r * 0.98 * done, 'paper');
@@ -58,8 +58,8 @@ const flows = {
         const [lx, ly] = way(-long - 2, 0);
         pen.line(lx, ly, nx, ny, 2.2, 'deep');
         pen.ring(nx, ny, 10 + (1 - hit) * 26, 2.4 * hit, 'paper', hit);
-        pen.disc(nx, ny, 9.6 * part(t, 0, 0.5, back) * (1 + hit * 0.14), 'ink');
-        pen.ring(nx, ny, 6.4 * part(t, 0.1, 0.6, back), 1, 'own', 1);
+        pen.disc(nx, ny, 9.6 * part(t, 0, 0.5, brake) * (1 + hit * 0.14), 'ink');
+        pen.ring(nx, ny, 6.4 * part(t, 0.1, 0.6, brake), 1, 'own', 1);
         pen.disc(nx, ny, 5 * hit, 'paper');
         pen.disc(ex, ey, now < 0.5 ? 4.6 : 0, 'paper');
       },
@@ -83,7 +83,7 @@ const robot = {
     const far = part(now, JOB - 0.25, JOB + 0.75, both) * (1 - part(now, JOB * 4 - 0.7, JOB * 4, both));
     const close = Math.min((2 * w) / (fw + 8), (2 * h) / (fh + 7));
     const wide = Math.max((2 * w) / (columns * (fw + 5)), (2 * h) / (lines * (fh + 5)));
-    const zoom = Math.exp(lerp(Math.log(close), Math.log(wide), far)) * Math.max(part(t, 0, 0.5, back), 1e-3);
+    const zoom = Math.exp(lerp(Math.log(close), Math.log(wide), far)) * Math.max(part(t, 0, 0.5, brake), 1e-3);
     for (let i = 0; i < FORMS; i += 1) {
       const [c, r] = [(i % columns) - (columns - 1) / 2, Math.floor(i / columns) - (lines - 1) / 2];
       const [x, y] = [c * (fw + 5) * zoom, r * (fh + 5) * zoom];
@@ -125,8 +125,8 @@ const jam = {
   many: GRAINS + LANES + 6, still: 3.5,
   make() {
     const grains = Array.from({ length: GRAINS }, (_, i) => ({ lane: Math.floor(dice(i) * LANES), x: null, passed: false, pace: 0 }));
-    const lens = [spring(0, 60, 13), spring(0, 60, 13)];
-    const wide = spring(0, 120, 16);
+    const lens = [spring(0, 60), spring(0, 60)];
+    const wide = spring(0, 120);
     let sent = 0;
     let owed = 0;
     let found = 0;
@@ -144,7 +144,7 @@ const jam = {
         const k = both((now - looks[n][0]) / (looks[n + 1][0] - looks[n][0]));
         const goal = mine ? hand : [lerp(looks[n][1], looks[n + 1][1], k), lerp(looks[n][2], looks[n + 1][2], k)];
         const glass = lens.map((axis, i) => axis.go(goal[i], dt));
-        const r = Math.min(side * 0.42, 17) * part(t, 0.2, 0.7, back);
+        const r = Math.min(side * 0.42, 17) * part(t, 0.2, 0.7, brake);
         const there = mine ? Math.hypot(glass[0] - gate + 8, glass[1]) < r * 0.9 : now > 3.75 && now < 7.4;
         found = near(found, there ? 1 : 0, dt, there ? 6 : 2.2);
         const opens = wide.go(there ? 1 : 0, dt);
@@ -190,7 +190,7 @@ const jam = {
         pen.ring(gx, gy, r + (1 - ping) * 20, 2 * ping, 'paper', ping);
         pen.ring(gx, gy, r * (1 + found * 0.06), 2.8, pen.heat(found));
         const [ux, uy] = [Math.SQRT1_2, Math.SQRT1_2];
-        pen.line(gx + ux * (r + 2), gy + uy * (r + 2), gx + ux * (r + 13), gy + uy * (r + 13), 5 * part(t, 0.2, 0.7, back), 'ink');
+        pen.line(gx + ux * (r + 2), gy + uy * (r + 2), gx + ux * (r + 13), gy + uy * (r + 13), 5 * part(t, 0.2, 0.7, brake), 'ink');
       },
     };
   },
@@ -202,7 +202,7 @@ const retry = {
   many: RAILS * (4 + TRAIL) + 7, still: 3.05,
   make() {
     let [path, tries, struck, opened] = [0, 0, -9, -9];
-    const door = spring(0, 260, 17);
+    const door = spring(0, 260);
     return {
       draw(pen, { t, dt, w, h, at, near: counts }) {
         const scale = Math.min(h / 42, (w * 0.98) / 50);

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Shield } from '../icons';
 import { useLanguage } from '../../../../context/LanguageContext';
 import b from '../../base/Base.module.css';
 import { whole } from '../../base/whole';
@@ -49,7 +49,7 @@ export default function Blueprint({ reduced, paused }) {
             <button key={name} ref={(one) => { names.current[i] = one; }} type="button" aria-pressed={told === i} onClick={() => pick(i)}><strong>{name}</strong><span>{whole(says)}</span></button>
           ))}
         </div>
-        <div className={s.go}><PillButton arrow href="#contact" className={s.call}>{t.nav.bookCall}</PillButton><p><ShieldCheck aria-hidden="true" />{whole(c.nda)}</p></div>
+        <div className={s.go}><PillButton href="#contact" className={s.call}>{t.nav.bookCall}</PillButton><p><Shield aria-hidden="true" />{whole(c.nda)}</p></div>
       </div>
       <div className={s.table} data-stage="" aria-hidden="true" style={{ '--told-page': told }}
         onPointerDown={(event) => { if (event.pointerType !== 'mouse') finger.current = event.clientX; }}

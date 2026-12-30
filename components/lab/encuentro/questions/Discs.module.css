@@ -19,7 +19,6 @@
 
 .stage { position: relative; height: clamp(440px, calc(100svh - 300px), 720px); margin-top: clamp(24px, 4.4svh, 48px); }
 /* They come down in front of the title. */
-.stage[data-falls] { z-index: 5; pointer-events: none; }
 .disc { position: absolute; top: 0; left: 0; width: 0; height: 0; color: #0a0b08; }
 .face { position: absolute; top: -100px; left: -100px; width: 200px; height: 200px; border-radius: 50%; background: #ffffff; }
 .disc[data-disc='0'] { color: #f4f6f1; }
@@ -29,7 +28,7 @@
 .disc > button { display: grid; position: absolute; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; font-stretch: inherit; cursor: pointer; }
 .disc > button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .disc > button > span { width: calc(var(--rest) * 1.55); font-size: max(calc(var(--rest) * .124), 14px); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; text-align: center; text-wrap: balance; }
-.disc > button svg { display: block; width: 1.3em; height: 1.3em; margin: .7em auto 0; stroke-width: 1.75; }
+.disc > button svg { display: block; width: 1.3em; height: 1.3em; margin: .7em auto 0; }
 .word { position: absolute; width: calc(var(--low) * 1.6); margin-left: calc(var(--low) * -.8); font-size: max(calc(var(--low) * .16), 12.5px); font-weight: 500; line-height: 1.2; text-align: center; opacity: 0; transform: translateY(-50%); pointer-events: none; }
 .answer { position: absolute; width: calc(var(--big) * 1.52); margin-left: calc(var(--big) * -.76); text-align: center; opacity: 0; visibility: hidden; transform: translateY(-50%); pointer-events: none; }
 .disc[data-open] .answer { pointer-events: none; user-select: text; }

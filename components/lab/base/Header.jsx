@@ -12,11 +12,12 @@ import s from './Lab.module.css';
 const SECTIONS = ['protocol', 'arsenal', 'integrations', 'verticals'];
 
 /**
- * The header: the logo, the home's own sections and the one action (`action`, the site's button). `here` are the sections
- * that are on this very page, and `home`, where the logo leads. On a phone the links fold behind a menu button; nothing is dropped.
- * Past the first screen it comes back, on a ground of its own and with the action also on a phone, when the page goes up (`comesBack.js`).
+ * The header: the home's own sections on the left, as plain words, the logo on the axis of the page and the language on the right.
+ * `here` are the sections that are on this very page, and `home`, where the logo leads. On a phone the links fold behind a menu button;
+ * nothing is dropped. Past the first screen it comes back, on a ground of its own, when the page goes up (`comesBack.js`): then it brings
+ * the one action (`action`, the site's button). At the top of a page it is there only where nothing else on the first screen asks for it (`asks`).
  */
-export default function Header({ action, here = [], home = '/' }) {
+export default function Header({ action, asks = false, here = [], home = '/' }) {
   const { language, setLanguage } = useLanguage();
   const c = UI_WORDS[language];
   const [open, setOpen] = useState(false);
@@ -35,24 +36,26 @@ export default function Header({ action, here = [], home = '/' }) {
 
   return (
     <header ref={header} className={s.header} data-open={open || undefined}>
-      <Link href={home} className={s.logo} aria-label={c.home}>
-        <img src="/NeuralBI/assets/Neuralbi logo.svg" alt="NeuralBI" width="810" height="170" />
-      </Link>
-      <nav id={panel} className={s.nav} aria-label={c.nav}>
-        {SECTIONS.map((id) => <Link key={id} href={here.includes(id) ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)}><Both>{(t) => t.nav[id]}</Both></Link>)}
-      </nav>
-      <button
-        type="button"
-        className={s.language}
-        onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
-        aria-label={c.language}
-      >
-        <Both>{(_, one) => (one === 'es' ? 'EN' : 'ES')}</Both>
-      </button>
-      {action && <span className={s.call}>{action}</span>}
       <button type="button" className={s.menu} aria-expanded={open} aria-controls={panel} onClick={() => setOpen((value) => !value)}>
         <Both>{(_, one) => UI_WORDS[one][open ? 'close' : 'menu']}</Both>
       </button>
+      <nav id={panel} className={s.nav} aria-label={c.nav}>
+        {SECTIONS.map((id) => <Link key={id} href={here.includes(id) ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)}><Both>{(t) => t.nav[id]}</Both></Link>)}
+      </nav>
+      <Link href={home} className={s.logo} aria-label={c.home}>
+        <img src="/NeuralBI/assets/Neuralbi logo.svg" alt="NeuralBI" width="810" height="170" />
+      </Link>
+      <div className={s.end}>
+        <button
+          type="button"
+          className={s.language}
+          onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
+          aria-label={c.language}
+        >
+          <Both>{(_, one) => (one === 'es' ? 'EN' : 'ES')}</Both>
+        </button>
+        {action && <span className={s.call} data-asks={asks ? '' : undefined}>{action}</span>}
+      </div>
     </header>
   );
 }

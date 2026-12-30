@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { Arrow, ArrowUp } from '../../icons';
 import { Agent, Answer, Asks, Chip, Panel, Pointer, Press, Product, Sources, Thread, Tools, useAfter, useCount, useHand, useLands, useStory, Window } from '../kit';
 import { Garment } from './Garment';
 import s from './Buying.module.css';
@@ -53,7 +53,7 @@ export default function Buying({ live, words: w, onEnd }) {
               </React.Fragment>
             ))}
           </div>
-          <dl className={s.ends}>{w.ends.map(([what, was, then]) => <div key={what}><dt>{what}</dt><dd>{cuts && then ? <><small>{was}</small><ArrowRight />{then}</> : was}</dd></div>)}</dl>
+          <dl className={s.ends}>{w.ends.map(([what, was, then]) => <div key={what}><dt>{what}</dt><dd>{cuts && then ? <><small>{was}</small><Arrow />{then}</> : was}</dd></div>)}</dl>
         </Panel>
         <Panel area="deal" title={w.deal} className={s.deal}>
           <span className={s.state}><Chip tone={signed ? 'told' : terms ? 'ink' : 'card'}>{w.state[signed ? 2 : terms ? 1 : 0]}</Chip></span>

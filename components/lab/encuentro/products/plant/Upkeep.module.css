@@ -14,7 +14,7 @@
 .why small { display: block; font-size: var(--small); }
 .why[data-on] { opacity: 1; }
 
-.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.4em; padding: 1em 1.4em; border-radius: 1.05em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.4em; padding: 1em 1.4em; border-radius: .3em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
 .ask[data-on] { background: color-mix(in srgb, var(--told) 24%, var(--card)); color: var(--ink); }
 .ask > p { font-size: max(1em, 11px); font-weight: 500; line-height: 1.35; text-wrap: balance; animation: comes .5s var(--ease-out); }
 .ask:not([data-on]) > span { opacity: 0; }
@@ -31,7 +31,7 @@
 .rack::before, .rack::after { content: ''; position: absolute; top: 0; bottom: 0; left: 9.9em; width: .5em; background: var(--g3); }
 .rack::after { right: 0; left: auto; }
 .rack > li:last-child { padding-bottom: .5em; }
-.rack ol > li { display: grid; position: relative; gap: .15em; justify-items: center; align-content: center; height: 3.9em; border-radius: .4em; background: var(--g2); transition: background-color .5s var(--ease-out), opacity .5s var(--ease-out); }
+.rack ol > li { display: grid; position: relative; gap: .15em; justify-items: center; align-content: center; height: 3.9em; border-radius: .2em; background: var(--g2); transition: background-color .5s var(--ease-out), opacity .5s var(--ease-out); }
 .rack svg { width: 1.75em; height: 1.75em; fill: none; stroke: var(--lead); stroke-width: 1.7; }
 .rack svg [data-ball] { fill: var(--lead); stroke: none; }
 .rack b { font-size: var(--small); font-weight: 600; line-height: 1; }
@@ -53,8 +53,8 @@
 .team li > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .15em .5em; }
 .team strong { font-size: max(.9em, 11px); font-weight: 600; }
 .team small { grid-column: 1 / -1; text-wrap: balance; color: var(--lead); font-size: var(--small); line-height: 1.2; }
-.day { position: relative; height: 100%; overflow: hidden; border-radius: .5em; background: var(--g1); }
-.day i, .day b { position: absolute; top: 22%; bottom: 22%; border-radius: .4em; background: var(--g3); }
+.day { position: relative; height: 100%; overflow: hidden; border-radius: .2em; background: var(--g1); }
+.day i, .day b { position: absolute; top: 22%; bottom: 22%; border-radius: .2em; background: var(--g3); }
 .day .stop { top: 0; bottom: 0; border-radius: 0; background: color-mix(in srgb, var(--told) 26%, transparent); }
 .day b { display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--told); font-size: var(--small); font-weight: 600; opacity: 0; transition: opacity .4s var(--ease-out), background-color .4s var(--ease-out); }
 .day b[data-on] { opacity: 1; }

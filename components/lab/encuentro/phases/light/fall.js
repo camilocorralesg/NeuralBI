@@ -28,8 +28,8 @@ const LIES = { wide: [[-0.34, 1.02], [0.68, 0.57], 1], tall: [[-0.16, 1.02], [0.
  * of the way, and only then move the other way: the teeth of the break would go through one another.
  */
 const [OPENS, CLEAR] = [[[-1.3, 0.16, 0.03], [0.04, -0.16, -0.02], [1.3, 0.14, 0.03]], 0.78];
-/** The blow: how far its head comes up again, how long that takes and the light that goes over it. */
-const [BOUNCE, CALMS, BLOW] = [0.05, 6.5, { push: 0.55, light: 0.32, pace: 1250 }];
+/** The blow: the light that goes over it. The board stays where it falls. */
+const BLOW = { push: 0.55, light: 0.32, pace: 1250 };
 
 /** How far up it stands, from upright (1) to on its back (0): as whatever falls, slowly at first and faster and faster. */
 export const standsAt = (share) => 1 - clamp((share - FALLS) / (LANDS - FALLS)) ** 2.3;
@@ -66,9 +66,8 @@ const WITH = SPOTS.map(({ at: [x, y] }, i) => [[-1, 0], [1, 0], [0, -1], [0, 1]]
 
 /** The board of the panel while the phases take it, as the engine asks for it. `rings` are the blows that go over the blocks. */
 export function createFall({ placed }, rings) {
-  const opens = createWeights(1, 150, 13);
+  const opens = createWeights(1, 150);
   let was = null;                                   // how far the page had it in the last picture
-  let since = null;                                 // since when it is on the floor
   let now = null;
   return {
     PLACE: BROKEN,
@@ -82,13 +81,10 @@ export function createFall({ placed }, rings) {
     set({ time, dt, still, width, height, at: pointer, near }, share, panel) {
       const lands = share >= LANDS;
       const fell = !still && dt && was !== null && was < LANDS && lands;
-      if (!lands) since = null;
-      else if (since === null) since = fell ? time : -99;
       was = share;
-      const age = lands && !still ? time - since : 99;
       const lean = still ? [0, 0] : [(pointer.y - 0.5) * -0.04 * near, (pointer.x - 0.5) * 0.05 * near];
       const lies = floorOf({ width, height }, panel.cell, lean);
-      const stands = lands ? Math.abs(Math.sin(age * 12)) * Math.exp(-age * CALMS) * BOUNCE : standsAt(share);
+      const stands = lands ? 0 : standsAt(share);
       const { floor, board } = boardAt(panel, lies, share, stands);
       if (fell) rings.add({ at: board.at, born: time, ...BLOW });
       // It is whole for as long as it stands, however fast the page goes back.

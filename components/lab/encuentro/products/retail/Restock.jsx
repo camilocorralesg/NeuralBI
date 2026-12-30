@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarClock, Calculator, Clock3, CloudRain, CloudSun, PackageMinus } from 'lucide-react';
+import { BoxLess, Calculator, CalendarClock, Clock, CloudRain, CloudSun } from '../../icons';
 import { Chip, Node, Panel, Pointer, Press, Product, useAfter, useHand, useStory, Window, Wires } from '../kit';
 import { Garment } from './Garment';
 import s from './Restock.module.css';
@@ -10,7 +10,7 @@ const TOP = 56;
 const GOODS = [['raincoat', 11, 8, 20, 36], ['raincoat', 19, 6, 14], ['umbrella', 14, 10, 24, 40], ['boots', 9, 5, 12, 18], ['sweater', 22, 10, 10], ['jeans', 17, 8, 8], ['sneakers', 9, 6, 6], ['shirt', 31, 12, 12], ['cap', 14, 6, 6], ['socks', 26, 10, 10]];
 const RAIN = [40, 70, 90, 80, 60, 45, 30];
 const LIST = ['raincoat', 'boots', 'umbrella'];
-const ICONS = [CalendarClock, CloudRain, PackageMinus, Calculator];
+const ICONS = [CalendarClock, CloudRain, BoxLess, Calculator];
 /** Where the steps are, in em of the flow, that is 75.4 by 21.3, and the wires between them. */
 const STEPS = [0, 5.8, 11.6, 17.4];
 const DOWN = STEPS.slice(1).map((y) => `M8.1 ${(y - 1.9).toFixed(1)}V${y}`);
@@ -75,7 +75,7 @@ export default function Restock({ live, words: w, onEnd }) {
                   </article>
                   <div className={s.notes} data-extra={i ? '' : undefined}>
                     <p data-on={sends || undefined}>{order.says}<small>{sends ? w.sent : w.draft}</small></p>
-                    <p data-back="" data-on={answers || undefined}>{answers ? order.back : <span><Clock3 />{w.waits}</span>}{answers && <small>{w.sure}</small>}</p>
+                    <p data-back="" data-on={answers || undefined}>{answers ? order.back : <span><Clock />{w.waits}</span>}{answers && <small>{w.sure}</small>}</p>
                   </div>
                 </React.Fragment>
               ))}

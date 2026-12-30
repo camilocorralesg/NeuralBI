@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Lock, MailCheck, OctagonPause, ScrollText, Smartphone, UserRoundSearch } from 'lucide-react';
+import { File, Handset, Lock, MailSet, Scroll, Stop, UserSeek } from '../../icons';
 import { Agent, Answer, Asks, Chip, Comes, Drawing, Icon, Label, Panel, Plot, Pointer, Press, Product, Sources, Thread, Tools, useAfter, useCount, useHand, useLands, useStory, Window } from '../kit';
 import s from './Fraud.module.css';
 
@@ -62,22 +62,22 @@ export default function Fraud({ live, words: w, onEnd }) {
         <Panel area="net" title={w.net} side={linked && w.sum}>
           <div className={s.net}>
             <ul className={s.accounts} data-on={linked}>
-              {w.accounts.map(([account, times, much], i) => <li key={account}><span className={s.same}>{SAME.includes(i) && <Smartphone />}</span><strong>{account}</strong><small>{times}</small><b>{much}</b></li>)}
-              <li data-held=""><span className={s.same}><OctagonPause /></span><strong>{w.held[0]}</strong><small>{w.held[1]}</small><b>{w.held[2]}</b></li>
+              {w.accounts.map(([account, times, much], i) => <li key={account}><span className={s.same}>{SAME.includes(i) && <Handset />}</span><strong>{account}</strong><small>{times}</small><b>{much}</b></li>)}
+              <li data-held=""><span className={s.same}><Stop /></span><strong>{w.held[0]}</strong><small>{w.held[1]}</small><b>{w.held[2]}</b></li>
             </ul>
             <div className={s.ways}>
               <Drawing>{w.accounts.map(([account], i) => <path key={account} d={way(i)} />)}<path d={way(6)} className={s.stopped} /></Drawing>
               <Comes shown={linked}>{w.accounts.map(([account], i) => <path key={account} d={way(i)} className={s.sends} />)}</Comes>
             </div>
             <div className={s.hub} style={{ top: `${HUB}%` }} data-frozen={frozen || undefined}>
-              <Icon of={frozen ? Lock : UserRoundSearch} tone={frozen ? 'ink' : 'told'} />
+              <Icon of={frozen ? Lock : UserSeek} tone={frozen ? 'ink' : 'told'} />
               <strong>{w.to[0]}</strong><small>{w.to[frozen ? 2 : 1]}</small>
             </div>
-            <p className={s.shared} data-extra=""><Smartphone />{w.shared}</p>
+            <p className={s.shared} data-extra=""><Handset />{w.shared}</p>
           </div>
         </Panel>
         <Panel area="ready" extra className={s.ready}>
-          {w.ready.map(([what, state, then], i) => <div key={what} data-on={asks || undefined}><Icon of={[FileText, ScrollText, MailCheck][i]} /><p><strong>{what}</strong><small>{frozen && then ? then : asks ? state : w.making}</small></p></div>)}
+          {w.ready.map(([what, state, then], i) => <div key={what} data-on={asks || undefined}><Icon of={[File, Scroll, MailSet][i]} /><p><strong>{what}</strong><small>{frozen && then ? then : asks ? state : w.making}</small></p></div>)}
         </Panel>
       </Window>
       <Pointer press={press} />

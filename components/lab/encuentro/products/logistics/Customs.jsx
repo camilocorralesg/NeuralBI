@@ -1,5 +1,5 @@
 import React from 'react';
-import { Archive, ArrowRight, BellRing, CircleCheck, FilePenLine, GitCompareArrows, Mail, ScanText, UserCheck } from 'lucide-react';
+import { Archive, Arrow, Bell, CircleCheck, Compare, FilePen, Mail, Scan, UserCheck } from '../../icons';
 import { Chip, Icon, Node, Panel, Pointer, Press, Product, Tick, useAfter, useCount, useHand, useStory, Window, Wires } from '../kit';
 import k from '../kit.module.css';
 import { Declaration, Invoice, Waybill } from './Papers';
@@ -12,7 +12,7 @@ const bend = (x, y, mid, to, end) => { const r = to > x ? 0.8 : -0.8; return to 
 const [READS, MID, [YES, NO]] = [[6.3, 17.3, 28.3], 17.3, [9.05, 25.55]];
 const [ROW, TALL] = [[1.3, 7.2, 13.1, 21, 26.6, 33.9], 3.7];
 const box = (x, y, width) => ({ left: `${x - width / 2}em`, top: `${y}em`, width: `${width}em` });
-const SHORT = [Mail, ScanText, GitCompareArrows, UserCheck, Archive];
+const SHORT = [Mail, Scan, Compare, UserCheck, Archive];
 
 /** Power Automate: three papers of the same order come in a message. It reads them, compares them, stops at the value that does not match, asks, corrects it and records it. */
 export default function Customs({ live, words: w, onEnd }) {
@@ -41,14 +41,14 @@ export default function Customs({ live, words: w, onEnd }) {
             ]} />
             <Node icon={Mail} title={w.steps[0][0]} says={w.steps[0][1]} state={state('arrives', 'reads')} style={box(MID, ROW[0], 22)} />
             {w.reads.map(([name, no], i) => <div key={name} className={s.read} data-state={papers > i ? 'done' : at === 'reads' && papers === i ? 'run' : 'wait'} style={box(READS[i], ROW[1], 10.4)}><span><strong>{name}</strong><small>{no}</small></span>{at === 'reads' && papers === i ? <i className={k.spin} /> : <Tick done={papers > i} />}</div>)}
-            <Node icon={GitCompareArrows} title={w.steps[1][0]} says={w.steps[1][1]} side={found ? w.gap : undefined} state={found ? 'done' : state('compares', 'asks')} style={box(MID, ROW[2], 22)} />
+            <Node icon={Compare} title={w.steps[1][0]} says={w.steps[1][1]} side={found ? w.gap : undefined} state={found ? 'done' : state('compares', 'asks')} style={box(MID, ROW[2], 22)} />
             <span className={s.fork} style={{ left: `${YES}em` }}><Chip>{w.forks[0]}</Chip></span>
             <span className={s.fork} style={{ left: `${NO}em` }}><Chip tone={found ? 'ink' : undefined}>{w.forks[1]}</Chip></span>
             <Node icon={CircleCheck} title={w.pass[0]} says={w.pass[1]} state={found ? 'skip' : 'wait'} style={box(YES, 23.8, 15.7)} />
             <Node icon={UserCheck} title={w.steps[2][0]} says={w.steps[2][fixed ? 2 : 1]} state={fixed ? 'done' : is('asks') ? 'ask' : 'wait'} style={box(NO, ROW[3], 15.7)} />
-            <Node icon={FilePenLine} title={w.steps[3][0]} says={w.steps[3][1]} state={state('corrects', 'rest')} style={box(NO, ROW[4], 15.7)} />
+            <Node icon={FilePen} title={w.steps[3][0]} says={w.steps[3][1]} state={state('corrects', 'rest')} style={box(NO, ROW[4], 15.7)} />
             <Node icon={Archive} title={w.steps[4][0]} says={w.steps[4][1]} state={ended ? 'done' : 'wait'} style={box(YES, ROW[5], 15.7)} />
-            <Node icon={BellRing} title={w.steps[5][0]} says={w.steps[5][1]} state={ended ? 'done' : 'wait'} style={box(NO, ROW[5], 15.7)} />
+            <Node icon={Bell} title={w.steps[5][0]} says={w.steps[5][1]} state={ended ? 'done' : 'wait'} style={box(NO, ROW[5], 15.7)} />
           </div>
         </Panel>
         <ol className={s.strip}>{w.short.map((name, i) => <li key={name}><Icon of={SHORT[i]} tone={done[i] ? 'told' : i === 3 && at === 'asks' ? 'ink' : 'quiet'} />{name}</li>)}</ol>
@@ -70,7 +70,7 @@ export default function Customs({ live, words: w, onEnd }) {
             </tbody>
           </table>
         </Panel>
-        <div data-area="ask" className={s.ask} data-on={says > 0 || undefined}><p>{w.ask[says]}</p><span className={s.change}>{w.papers[1].has[5]}<ArrowRight />{w.papers[1].has[6]}</span><Press to={target} press={press} done={fixed} says={w.press} /></div>
+        <div data-area="ask" className={s.ask} data-on={says > 0 || undefined}><p>{w.ask[says]}</p><span className={s.change}>{w.papers[1].has[5]}<Arrow />{w.papers[1].has[6]}</span><Press to={target} press={press} done={fixed} says={w.press} /></div>
       </Window>
       <Pointer press={press} />
     </Product>

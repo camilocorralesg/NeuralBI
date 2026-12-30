@@ -1,6 +1,6 @@
 import React from 'react';
-import { Check, CloudCheck, CloudOff, CloudUpload, Ship, Wifi, WifiOff } from 'lucide-react';
-import { Chip, Head, Panel, Phone, Pointer, Press, Product, Row, Rows, Tablet, Tick, Track, useAfter, useCount, useHand, useStory, Who } from '../kit';
+import { Box, Check, CloudCheck, CloudOff, CloudUp, Ship, Wifi, WifiOff } from '../../icons';
+import { Chip, Head, Panel, Phone, Pointer, Press, Product, Row, Rows, Tablet, Track, useAfter, useCount, useHand, useStory, Who } from '../kit';
 import Land from './Land';
 import { PLACES, WAYS, where } from './map';
 import { Barcode } from './Papers';
@@ -30,7 +30,7 @@ export default function Dock({ live, words: w, onEnd }) {
   const goes = useCount(3, { running: at === 'sends', done: is('asks'), every: 450 });
   const [count, sent] = [18 + first + alone, 18 + first + goes];
   const [off, all, left] = [at === 'drops', sent === ALL, is('leaves')];
-  const [Net, tone] = off ? [WifiOff, 'ink'] : at === 'sends' && !all ? [CloudUpload] : is('sends') ? [CloudCheck, 'told'] : [Wifi];
+  const [Net, tone] = off ? [WifiOff, 'ink'] : at === 'sends' && !all ? [CloudUp] : is('sends') ? [CloudCheck, 'told'] : [Wifi];
   return (
     <Product name="dock" canvas={canvas} className={s.place}>
       <Tablet>
@@ -51,7 +51,7 @@ export default function Dock({ live, words: w, onEnd }) {
             <div className={s.count}><strong>{count}</strong><span>{w.total}</span>{count > sent ? <Chip tone="ink">{count - sent} {w.waits}</Chip> : <em>{count}{w.weight}</em>}</div>
             <Track part={count / ALL} />
             <Rows className={s.rows}>
-              {[0, 1, 2, 3, 4].map((i) => { const n = count - i; const kept = n > sent; return <Row key={n} icon={kept ? CloudOff : CloudCheck} tone={kept ? 'ink' : i ? undefined : 'told'} title={`${w.pallet} ${n}`} says={kept ? w.states[1] : w.states[0]}><b>{w.row} {row(n)}</b></Row>; })}
+              {[0, 1, 2, 3, 4].map((i) => { const n = count - i; const kept = n > sent; return <Row key={n} icon={kept ? CloudOff : Box} tone={kept ? 'ink' : i ? undefined : 'told'} title={`${w.pallet} ${n}`} says={kept ? w.states[1] : w.states[0]}><b>{w.row} {row(n)}</b></Row>; })}
             </Rows>
           </Panel>
           <Panel area="truck" title={w.truck} className={s.truck}>
@@ -75,9 +75,9 @@ export default function Dock({ live, words: w, onEnd }) {
           </div>
           <Rows className={s.next}><Row icon={Ship} title={w.next[1]} says={w.next[0]}><b>{w.next[2]}</b></Row></Rows>
           <ul className={s.checks}>
-            <li><Tick done={all} /><span><b>{sent}</b> {w.checks[0]}</span></li>
-            <li><Tick done /><span>{w.checks[1]}</span></li>
-            <li><Tick done /><span>{w.checks[2]}</span></li>
+            <li><b>{sent}</b> {w.checks[0]}</li>
+            <li>{w.checks[1]}</li>
+            <li>{w.checks[2]}</li>
           </ul>
           <div className={s.sign} data-on={is('asks') || undefined}><small>{w.sign}</small><svg viewBox="0 0 150 34"><path pathLength="1" d="M4 24C14 6 20 2 22 8S12 32 16 30 32 12 35 13 30 25 35 24 44 13 47 14 44 25 50 23 58 8 63 5 60 27 68 24 78 14 82 15 80 24 88 22 104 14 146 17" /></svg></div>
           <span className={s.leave} data-on={is('asks') || undefined}><Press to={target} press={press} done={left} says={w.press} /></span>

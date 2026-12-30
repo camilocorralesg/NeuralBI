@@ -108,7 +108,7 @@ export const FIELD_WORDS = {
 };
 
 /** What goes under the title of the four fields: one line, on any screen. The home keeps its own, that is longer. */
-export const FIELDS_LEAD = { es: 'Cuatro productos, a su medida.', en: 'Four products, made to measure.' };
+export const FIELDS_LEAD = { es: 'Cuatro productos, los mismos datos.', en: 'Four products, the same data.' };
 
 /**
  * The integrations with one colour at a time: what each thing that is made does, in a line, and what is read in the three drawings. They tell
@@ -193,13 +193,13 @@ export const CALM_WORDS = {
 export const CHANNEL_WORDS = {
   es: {
     title: 'Integraciones con sus sistemas',
-    lead: 'Conectamos SAP, Salesforce, Oracle, Azure SQL, HubSpot y Microsoft Fabric con reportes, aplicaciones de negocio y agentes de IA, dentro de su tenant.',
+    inside: 'Todo corre dentro de su tenant de Microsoft. Sus datos no se comparten con modelos públicos de IA.',
     systems: [['SAP', 'Inventario, compras y libros'], ['Oracle', 'Libros contables y tablas'], ['Salesforce', 'Embudos, cuentas y contactos'], ['HubSpot', 'Campañas y prospectos'], ['Azure SQL', 'Bases de datos relacionales'], ['Fabric', 'Lakehouses y almacenes']],
     ends: ['Reportes', 'Aplicaciones', 'Agentes de IA'],
   },
   en: {
     title: 'Integrations with your systems',
-    lead: 'We connect SAP, Salesforce, Oracle, Azure SQL, HubSpot and Microsoft Fabric to reports, business apps and AI agents, inside your tenant.',
+    inside: 'Everything runs inside your Microsoft tenant. Your data is not shared with public AI models.',
     systems: [['SAP', 'Inventory, purchases and ledgers'], ['Oracle', 'Ledgers and tables'], ['Salesforce', 'Pipelines, accounts and contacts'], ['HubSpot', 'Campaigns and leads'], ['Azure SQL', 'Relational databases'], ['Fabric', 'Lakehouses and warehouses']],
     ends: ['Reports', 'Apps', 'AI agents'],
   },

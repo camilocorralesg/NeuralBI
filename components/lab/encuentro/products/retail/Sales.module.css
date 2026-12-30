@@ -16,9 +16,9 @@
 .sides [data-side='1']::before { background: var(--g3); }
 .plot { margin-top: .5em; }
 .line { position: absolute; right: 0; left: 4%; height: 1px; background: var(--g1); }
-.rain { position: absolute; top: 0; right: 0; bottom: 0; border-radius: .5em .5em 0 0; background: var(--g1); opacity: .75; }
+.rain { position: absolute; top: 0; right: 0; bottom: 0; border-radius: .2em .2em 0 0; background: var(--g1); opacity: .75; }
 .rain span { display: flex; position: absolute; top: .55em; left: .7em; align-items: center; gap: .5em; color: var(--ink); font-size: var(--small); font-weight: 500; line-height: 1; white-space: nowrap; }
-.rain svg { width: 1.3em; height: 1.3em; stroke-width: 2; }
+.rain svg { width: 1.3em; height: 1.3em; }
 .hours { display: grid; position: absolute; inset: 0 0 0 4%; grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .hours > span { display: grid; grid-template-columns: 1.15em 1.15em; gap: .2em; align-items: end; justify-content: center; }
 .hours i { border-radius: .3em .3em 0 0; background: var(--told); }
@@ -56,7 +56,7 @@
 .worth > small { align-self: center; color: var(--lead); font-size: var(--small); line-height: 1; text-align: center; white-space: nowrap; }
 .worth > small:first-child { text-align: left; }
 .worth > span { grid-column: 1; align-self: center; font-size: max(.85em, 11px); line-height: 1; white-space: nowrap; }
-.worth > i { display: grid; place-items: center; border-radius: .4em; background: color-mix(in srgb, var(--g2) calc(var(--deep) * 1.7 + 14%), var(--card)); font-size: max(.85em, 11px); font-style: normal; line-height: 1; transition: background-color .6s var(--ease-out); }
+.worth > i { display: grid; place-items: center; border-radius: .2em; background: color-mix(in srgb, var(--g2) calc(var(--deep) * 1.7 + 14%), var(--card)); font-size: max(.85em, 11px); font-style: normal; line-height: 1; transition: background-color .6s var(--ease-out); }
 .worth[data-both] > i { background: color-mix(in srgb, var(--told) var(--deep), var(--card)); }
 .worth > p { display: grid; position: absolute; right: 0; bottom: 0; grid-template-columns: auto auto; gap: .25em .6em; align-items: baseline; justify-content: end; justify-items: end; }
 .worth > p > :first-child { grid-column: 1 / -1; }
@@ -64,7 +64,7 @@
 .worth > p small { color: var(--lead); font-size: var(--small); line-height: 1; white-space: nowrap; }
 
 .goods { display: grid; flex: 1; grid-template-rows: 1.4em repeat(5, minmax(0, 1fr)); margin: 0 -.5em; list-style: none; }
-.goods li { display: grid; grid-template-columns: minmax(0, 1fr) 4.2em 3em 3.4em; align-items: center; gap: .3em; min-width: 0; padding: 0 .5em; border-radius: .7em; transition: background-color .4s var(--ease-out); }
+.goods li { display: grid; grid-template-columns: minmax(0, 1fr) 4.2em 3em 3.4em; align-items: center; gap: .3em; min-width: 0; padding: 0 .5em; border-radius: .3em; transition: background-color .4s var(--ease-out); }
 .goods li[data-lit] { background: color-mix(in srgb, var(--told) 28%, transparent); }
 .goods small { color: var(--lead); font-size: var(--small); line-height: 1; text-align: right; }
 .goods li > span { display: flex; align-items: center; gap: .6em; min-width: 0; font-size: max(.9em, 11px); white-space: nowrap; }

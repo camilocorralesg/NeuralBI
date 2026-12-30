@@ -17,16 +17,12 @@ beforeEach(() => { vi.stubGlobal('IntersectionObserver', class { observe() {} un
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('The site audit of 2026-11-08', () => {
-  it('sends the footer to its own legal pages through the base path, and to Microsoft docs in a new tab', () => {
+  it('sends the footer to its own legal pages through the base path, in the same tab', () => {
     render(<LanguageProvider><Foot /></LanguageProvider>);
     // next/link carries the /NeuralBI base path; a bare <a href="/privacy"> did not.
     expect(read('components/lab/encuentro/foot/Foot.jsx')).toMatch(/href\.startsWith\('\/'\)\s*\?\s*<Link href=\{href\}/);
-    expect(screen.getByRole('link', { name: 'Privacy Policy' })).not.toHaveAttribute('target');
-    expect(screen.getByRole('link', { name: 'Terms of Service' })).not.toHaveAttribute('target');
-    screen.getAllByRole('link', { name: 'Official Documentation' }).forEach((link) => {
-      expect(link.getAttribute('href')).toMatch(/^https:\/\/learn\.microsoft\.com\//);
-      expect(link).toHaveAttribute('target', '_blank');
-    });
+    expect(screen.getByRole('link', { name: 'Privacy' })).not.toHaveAttribute('target');
+    expect(screen.getByRole('link', { name: 'Terms' })).not.toHaveAttribute('target');
   });
 
   it('waits on the NeuralBI logo forming, never on a "neural pipeline" text', () => {
@@ -93,9 +89,9 @@ describe('The site audit of 2026-11-08', () => {
     expect(statSync(resolve(root, 'public/assets/fonts/AbsolutMedium-signature.woff2')).size).toBeLessThan(4096);
   });
 
-  it('gives the footer\'s logos lazy loading and their size', () => {
+  it('gives the footer\'s logo lazy loading and its size', () => {
     const logos = read('components/lab/encuentro/foot/Foot.jsx').match(/<img [^>]*>/g);
-    expect(logos.length).toBeGreaterThan(1);
+    expect(logos).toHaveLength(1);
     logos.forEach((logo) => { expect(logo).toContain('loading="lazy"'); expect(logo).toMatch(/width="\d+" height="\d+"/); });
   });
 

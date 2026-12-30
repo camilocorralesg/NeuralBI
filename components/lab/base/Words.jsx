@@ -28,7 +28,7 @@ export function Actions({ Button, engine, second, last = false, className = '' }
     <div className={`${s.actions} ${className}`}>
       {last && other}
       <span className={s.action} data-cta="" onPointerEnter={call(true)} onPointerLeave={call(false)} onFocus={call(true)} onBlur={call(false)}>
-        <Button arrow href={contact}><Both>{(t) => t.hero.cta}</Both></Button>
+        <Button href={contact}><Both>{(t) => t.hero.cta}</Both></Button>
       </span>
       {!last && other}
     </div>
