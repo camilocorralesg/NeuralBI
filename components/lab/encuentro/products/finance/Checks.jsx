@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, FolderOpen, IdCard, Landmark, ListChecks, NotebookPen, OctagonPause, Send } from 'lucide-react';
+import { Arrow, Bank, Check, Folder, IdCard, List, Note, Send, Stop } from '../../icons';
 import { Chip, Icon, Node, Panel, Pointer, Press, Product, Tick, useAfter, useCount, useHand, useStory, Window, Wires } from '../kit';
 import kit from '../kit.module.css';
 import s from './Checks.module.css';
@@ -11,7 +11,7 @@ const [X, ROWS] = [[0, 13, 15.3, 32.1, 34.4, 45.9, 48.2, 60, 62.3, 75.4], [2, 8,
 const LIMIT = 60;
 const place = (column, row) => ({ left: `${X[column * 2]}em`, top: `${ROWS[row] - 2}em`, width: `${X[column * 2 + 1] - X[column * 2]}em` });
 const bend = (row) => (row === 1 ? `M${X[1]} 8H${X[2]}` : `M${X[1]} 8C${X[1] + 1.6} 8 ${X[2] - 1.6} ${ROWS[row]} ${X[2]} ${ROWS[row]}`);
-const ICONS = [IdCard, ListChecks, Landmark];
+const ICONS = [IdCard, List, Bank];
 
 /** Power Automate: what is checked in each payment. Three checks at once and one risk; what goes over the limit is held, and a person takes the case. */
 export default function Checks({ live, words: w, onEnd }) {
@@ -43,10 +43,10 @@ export default function Checks({ live, words: w, onEnd }) {
               <div><strong>{w.risk[0]}</strong><small>{w.risk[1]}</small><b>{risk}</b><small>{w.risk[2]}</small></div>
               <span className={s.meter}><i style={{ clipPath: `inset(0 0 ${100 - risk}% 0 round .5em)` }} /><em style={{ top: `${LIMIT}%` }}>{w.cut}</em></span>
             </div>
-            <Node icon={ArrowRight} title={w.ends[0][0]} says={w.ends[0][1]} state={held ? 'skip' : 'wait'} style={place(3, 0)} extra />
-            <Node icon={OctagonPause} title={w.ends[1][0]} says={w.ends[1][1]} state={held ? 'stop' : 'wait'} style={place(3, 2)} />
-            <Node icon={FolderOpen} title={w.ends[2][0]} says={w.ends[2][1]} state={taken ? 'done' : held ? 'run' : 'wait'} style={place(4, 2)} extra />
-            <Node icon={NotebookPen} title={w.ends[3][0]} says={w.ends[3][1]} state={taken ? 'done' : 'wait'} style={place(4, 0)} extra />
+            <Node icon={Arrow} title={w.ends[0][0]} says={w.ends[0][1]} state={held ? 'skip' : 'wait'} style={place(3, 0)} extra />
+            <Node icon={Stop} title={w.ends[1][0]} says={w.ends[1][1]} state={held ? 'stop' : 'wait'} style={place(3, 2)} />
+            <Node icon={Folder} title={w.ends[2][0]} says={w.ends[2][1]} state={taken ? 'done' : held ? 'run' : 'wait'} style={place(4, 2)} extra />
+            <Node icon={Note} title={w.ends[3][0]} says={w.ends[3][1]} state={taken ? 'done' : 'wait'} style={place(4, 0)} extra />
           </div>
         </Panel>
         <Panel area="passing" title={w.passing} extra>

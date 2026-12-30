@@ -10,7 +10,7 @@
 .turn[data-says] .says { opacity: 1; }
 .more { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: .5em .5em .5em 1.2em; border-radius: 99em; background: var(--screen); color: var(--lead); font-size: max(.9em, 11px); }
 .more span { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--ink); color: var(--card); }
-.more svg { width: 1.2em; height: 1.2em; stroke-width: 2.2; }
+.more svg { width: 1.2em; height: 1.2em; }
 
 /* The raincoat and what goes with it: the more often, the thicker the line. */
 .ties { position: relative; flex: 1; min-height: 9.6em; }
@@ -44,8 +44,8 @@
 .cuts > p span { display: grid; font-size: max(.9em, 11px); font-weight: 600; line-height: 1.15; }
 .cuts > p small { font-size: max(.89em, 11px); font-weight: 500; }
 .cuts > i { display: flex; position: relative; align-items: flex-end; padding: .28em .55em; font-style: normal; line-height: 1; }
-.cuts > [data-rail] { grid-column: 2 / -1; border-radius: .5em; background: var(--g1); opacity: .6; }
-.cuts > i:not([data-rail])::before { content: ''; position: absolute; inset: 0; border-radius: .5em; background: var(--g2); clip-path: inset(var(--off) 0 0 0 round .5em); transition: clip-path .8s var(--ease-in-out), background-color .5s var(--ease-out); }
+.cuts > [data-rail] { grid-column: 2 / -1; border-radius: .2em; background: var(--g1); opacity: .6; }
+.cuts > i:not([data-rail])::before { content: ''; position: absolute; inset: 0; border-radius: .2em; background: var(--g2); clip-path: inset(var(--off) 0 0 0 round .5em); transition: clip-path .8s var(--ease-in-out), background-color .5s var(--ease-out); }
 .cuts[data-on] > i:not([data-rail], [data-off='0'])::before { background: color-mix(in srgb, var(--told) 48%, var(--card)); }
 .cuts[data-on] > i:is([data-off='35'], [data-off='40'])::before { background: color-mix(in srgb, var(--told) 74%, var(--card)); }
 .cuts[data-on] > i[data-off='50']::before { background: var(--told); }
@@ -58,7 +58,7 @@
 
 /* The page. What changes is crossed out and written again, and the signature is somebody's. */
 .state { display: flex; position: absolute; top: .85em; right: 1.1em; }
-.page { display: flex; flex: 1; flex-direction: column; gap: 1.1em; min-height: 0; padding: 1.6em 1.5em 1.3em; border-radius: .5em; background: #ffffff; color: #0a0b08; box-shadow: 0 0 0 1px var(--g1); }
+.page { display: flex; flex: 1; flex-direction: column; gap: 1.1em; min-height: 0; padding: 1.6em 1.5em 1.3em; border-radius: .2em; background: #ffffff; color: #0a0b08; box-shadow: 0 0 0 1px var(--g1); }
 .page header { display: grid; gap: .45em; padding-bottom: 1em; border-bottom: 1.5px solid #0a0b08; }
 .page header strong { font-size: 1.4em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
 .page header p { display: flex; justify-content: space-between; color: #4a5047; font-size: var(--small); white-space: nowrap; }

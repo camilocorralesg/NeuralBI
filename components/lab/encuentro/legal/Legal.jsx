@@ -17,7 +17,7 @@ export default function Legal({ title, date, children }) {
   return (
     <>
       <SmoothScroll />
-      <Header action={<PillButton small href="/#contact"><CallLabel /></PillButton>} />
+      <Header action={<PillButton small href="/#contact"><CallLabel /></PillButton>} asks />
       <div className={s.page}>
         <main className={s.text}>
           <Both words={UI_WORDS}>{({ onlyEnglish }, language) => language === 'es' && <span className={s.only}>{onlyEnglish}</span>}</Both>

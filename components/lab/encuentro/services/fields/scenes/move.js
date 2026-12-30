@@ -6,8 +6,8 @@ export const TAU = Math.PI * 2;
 export const soft = (v) => { const x = clamp(v); return x * x * (3 - 2 * x); };
 export const quick = (v) => 1 - (1 - clamp(v)) ** 4;
 export const both = (v) => { const x = clamp(v); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
-/** It gets there, goes a little past and comes back: what a thing with weight does as it fits. */
-export const back = (v, past = 1.4) => { const x = clamp(v) - 1; return 1 + (past + 1) * x ** 3 + past * x ** 2; };
+/** It sets off at once and brakes softly: it gets there without going past, and nothing on the page bounces. */
+export const brake = (v) => 1 - (1 - clamp(v)) ** 3;
 /** How much of what goes from `a` to `b` is done at `t`. */
 export const part = (t, a, b, how = soft) => how((t - a) / (b - a));
 /** What is left, from 1 to 0, of something that happened at `at` and lasts `long`. */
@@ -18,8 +18,9 @@ export const dice = (n) => { let v = Math.imul(Math.floor(n) ^ 0x2c1b3c6d, 0x297
 /** A part of the way each time, the same at any number of pictures a second. With no time gone by it is already there. */
 export const near = (at, to, dt, rate = 10) => (dt ? at + (to - at) * (1 - Math.exp(-dt * rate)) : to);
 
-/** Something with weight that goes after a place. */
-export function spring(at = 0, stiff = 170, slow = 22) {
+/** Something with weight that goes after a place. What holds it back is just enough for it not to go past: it arrives, and that is all. */
+export function spring(at = 0, stiff = 170) {
+  const slow = 2 * Math.sqrt(stiff);
   let pace = 0;
   return {
     get at() { return at; },

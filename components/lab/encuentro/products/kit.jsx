@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { BatteryFull, Check, Hand, Signal, Wifi, WifiOff, X } from 'lucide-react';
+import { Battery, Check, Hand, Signal, Wifi, WifiOff, X } from '../icons';
 import k from './kit.module.css';
 import { Told } from '../sectors/show/told';
 
@@ -94,7 +94,7 @@ export const Figure = ({ label, value, was, by, bars }) => (
     {bars && <span className={k.spark}>{bars.map((bar, i) => <i key={i} style={{ height: `${bar}%` }} />)}</span>}
   </div>
 );
-export const Chip = ({ icon: Icon, tone, children }) => <span className={k.chip} data-tone={tone}>{Icon && <Icon strokeWidth={2.2} />}{children}</span>;
+export const Chip = ({ icon: Icon, tone, children }) => <span className={k.chip} data-tone={tone}>{Icon && <Icon />}{children}</span>;
 export const Icon = ({ of: Of, tone }) => <span className={k.icon} data-tone={tone}><Of /></span>;
 export const Tick = ({ done, wrong, asks }) => <span className={k.tick} data-on={wrong || asks ? 'wrong' : on(done)}>{wrong ? <X /> : asks ? <Hand /> : <Check />}</span>;
 export const Rows = ({ className = '', children }) => <ul className={`${k.rows} ${className}`}>{children}</ul>;
@@ -119,7 +119,7 @@ export function Pointer({ press, touch }) {
 /** A phone. Its bar has the signal on one side and the battery on the other, and says no time. */
 export function Phone({ offline, className = '', style, children }) {
   const Net = offline ? WifiOff : Wifi;
-  return <div className={`${k.phone} ${className}`} style={style} data-device=""><div className={k.status}><span><Signal strokeWidth={2.4} /><Net strokeWidth={2.4} /></span><i /><span><BatteryFull strokeWidth={2.2} /></span></div>{children}</div>;
+  return <div className={`${k.phone} ${className}`} style={style} data-device=""><div className={k.status}><span><Signal /><Net /></span><i /><span><Battery /></span></div>{children}</div>;
 }
 export const Tablet = ({ className = '', style, children }) => <div className={`${k.tablet} ${className}`} style={style} data-device="">{children}</div>;
 /** The head of an app: the symbol, where it is, and what goes on its right. */

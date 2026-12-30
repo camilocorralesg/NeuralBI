@@ -2,16 +2,14 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowOut } from '../icons';
 import { useLanguage } from '../../../../context/LanguageContext';
 import { SYMBOL } from '../../../intro/logoGeometry';
 import NeuralMark from '../../../NeuralMark';
-import { PRODUCTS } from '../../base/products';
 import { createField } from './field';
-import { COLUMNS, LINKEDIN } from './links';
+import { LINKEDIN, LINKS } from './links';
 import s from './Foot.module.css';
 
-const LOGO = Object.fromEntries(PRODUCTS.map(({ id, logo }) => [id, logo]));
 /** The hill the page ends on: the same curve of the footer before this one. */
 const HILL = 'M0 140 C 360 140 520 1 720 1 C 920 1 1080 140 1440 140';
 
@@ -41,11 +39,11 @@ function useSeen(place, share, still) {
 /**
  * The footer of «Encuentro»: the one of the home before it, with its hill, its living mark on the top and its word at the end. Here the hill
  * rises over what the closing has at its foot, and both, the hill and the word, are printed in blocks (`field.js`): each time the mark is
- * whole, its light goes down the hill and through the letters.
+ * whole, its light goes down the hill and through the letters. What there is to say and where to go is one line: the page has no more pages.
  */
 export default function Foot({ reduced = false, paused = false }) {
   const { t } = useLanguage();
-  const { columns, links, copyright, trademarks } = t.footer;
+  const { links, copyright, trademarks } = t.footer;
   const [foot, sheet, hill, seat, word, letters] = [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)];
   const field = useRef(null);
   const rises = useSeen(hill, 0.6, reduced);
@@ -84,28 +82,13 @@ export default function Foot({ reduced = false, paused = false }) {
       <canvas ref={sheet} className={s.field} aria-hidden="true" />
 
       <div className={s.inside}>
-        <div className={s.columns}>
-          {COLUMNS.map(({ id, links: list }) => (
-            <div key={id} className={s.column}>
-              <h2>{LOGO[id] && <img src={LOGO[id]} alt="" width="22" height="22" loading="lazy" />}{columns[id]}</h2>
-              <ul role="list">
-                {list.map(([name, href]) => (
-                  <li key={name}>
-                    {href.startsWith('/') ? <Link href={href}>{links[name]}</Link>
-                      : href.startsWith('mailto:') ? <a href={href}>{links[name]}</a>
-                        : <a href={href} target="_blank" rel="noopener noreferrer">{links[name]}<ArrowUpRight aria-hidden="true" /></a>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className={s.last}>
-          <img src="/NeuralBI/assets/Neuralbi logo.svg" alt="NeuralBI" width="810" height="170" loading="lazy" decoding="async" />
-          <p>{copyright}</p>
-          <p>{trademarks}</p>
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight aria-hidden="true" /></a>
-        </div>
+        <img src="/NeuralBI/assets/Neuralbi logo.svg" alt="NeuralBI" width="810" height="170" loading="lazy" decoding="async" />
+        <p>{copyright}</p>
+        <p>{trademarks}</p>
+        <ul role="list">
+          {LINKS.map(([name, href]) => <li key={name}>{href.startsWith('/') ? <Link href={href}>{links[name]}</Link> : <a href={href}>{links[name]}</a>}</li>)}
+          <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn<ArrowOut aria-hidden="true" /></a></li>
+        </ul>
       </div>
 
       <div ref={word} className={s.word} data-traced={traced} aria-hidden="true">

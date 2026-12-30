@@ -1,4 +1,4 @@
-import { back, both, clamp, lerp, part, soft } from '../services/fields/scenes/move';
+import { brake, both, clamp, lerp, part, soft } from '../services/fields/scenes/move';
 import { circle, drawn, fillPath, flat, frame, group, icon, logo, mark, pane, rect, ring, round, strokePath, word } from './sheet';
 import { fit, lines, wide } from './type';
 
@@ -7,13 +7,13 @@ import { fit, lines, wide } from './type';
  * What is measured by `v` or `k` goes from 0 to 1: how much of it there is, or how much of it has happened.
  */
 
-/** How a thing comes: it grows a little past its size as it is seen. */
-export const comes = (list, cx, cy, v, from = 0.9) => group(list, { ox: cx, oy: cy, k: lerp(from, 1, back(v, 1.3)), alpha: clamp(v * 2.4) });
+/** How a thing comes: it grows to its size as it is seen, and brakes softly. */
+export const comes = (list, cx, cy, v, from = 0.9) => group(list, { ox: cx, oy: cy, k: lerp(from, 1, brake(v)), alpha: clamp(v * 2.4) });
 /** The same, from a little below and with no growing: what has words in it. */
 export const rises = (list, v, by = 8) => group(list, { y: (1 - both(v)) * by, alpha: soft(v * 1.4) });
 
 /** A card, with its name if it has one. */
-export function tile(x, y, w, h, { title, tone = 'card', r = 14, size = 13, alpha = 1, edge } = {}) {
+export function tile(x, y, w, h, { title, tone = 'card', r = 4, size = 13, alpha = 1, edge } = {}) {
   return [rect(x, y, w, h, r, tone, alpha), edge && frame(x, y, w, h, r, edge, 1.5, alpha), title && word(title, x + 14, y + 12 + size * 0.72, fit(title, size, w - 28), 'lead', alpha)];
 }
 
@@ -46,7 +46,7 @@ export function button(x, y, w, h, [before, after], { done = 0, press = 0, alpha
   return group([
     done < 1 && rect(x, y, w, h, h / 2, 'ink'),
     done > 0 && rect(cx - (w / 2) * both(done), y, w * both(done), h, h / 2, 'volt', soft(done * 3)),
-    has && mark('tick', cx - long / 2 + fits * 0.4, cy, (fits / 13) * back((done - 0.5) * 2), 'onVolt'),
+    has && mark('tick', cx - long / 2 + fits * 0.4, cy, (fits / 13) * brake((done - 0.5) * 2), 'onVolt'),
     word(text, cx - long / 2 + (has ? fits * 1.35 : 0), cy + fits * 0.36, fits, done > 0.5 ? 'onVolt' : 'onInk'),
   ], { ox: cx, oy: cy, k: 1 - press * 0.05, alpha });
 }
@@ -63,7 +63,7 @@ export function travels(t, stops, long = 0.8) {
 }
 
 /** A tick on its disc. */
-export const tick = (x, y, r, v = 1, tone = 'told') => group([circle(x, y, r, tone), mark('tick', x, y, r / 9.5, on(tone))], { ox: x, oy: y, k: back(v, 1.8), alpha: clamp(v * 3) });
+export const tick = (x, y, r, v = 1, tone = 'told') => group([circle(x, y, r, tone), mark('tick', x, y, r / 9.5, on(tone))], { ox: x, oy: y, k: brake(v), alpha: clamp(v * 3) });
 /** Something that is being done: three points that take turns. */
 export const busy = (x, y, t, alpha = 1, tone = 'g3') => [0, 1, 2].map((i) => circle(x + i * 7 - 7, y, 1.7 + 1.1 * Math.max(Math.sin(t * 7 - i * 0.9), 0), tone, alpha));
 /** How much there is of something. */
@@ -71,9 +71,9 @@ export const level = (x, y, w, h, v, tone = 'told', ground = 'g1') => [rect(x, y
 /** A line of words that nobody has to read. */
 export const says = (x, y, w, tone = 'g2', tall = 6, alpha = 1) => rect(x, y - tall / 2, w, tall, tall / 2, tone, alpha);
 /** An icon on its own little ground. */
-export const badge = (name, x, y, size, { tone = 'chip', ink, alpha = 1, k = 1 } = {}) => group([rect(x - size / 2, y - size / 2, size, size, size * 0.3, tone), icon(name, x, y, size * 0.58, ink ?? on(tone))], { ox: x, oy: y, k, alpha });
+export const badge = (name, x, y, size, { tone = 'chip', ink, alpha = 1, k = 1 } = {}) => group([rect(x - size / 2, y - size / 2, size, size, 3, tone), icon(name, x, y, size * 0.58, ink ?? on(tone))], { ox: x, oy: y, k, alpha });
 /** The logo of a system or a product on its own little ground. */
-export const brand = (href, x, y, size, { tone = 'paper', alpha = 1, k = 1, edge } = {}) => group([rect(x - size / 2, y - size / 2, size, size, size * 0.29, tone), edge && frame(x - size / 2, y - size / 2, size, size, size * 0.29, edge, 1.5), logo(href, x, y, size * 0.62)], { ox: x, oy: y, k, alpha });
+export const brand = (href, x, y, size, { tone = 'paper', alpha = 1, k = 1, edge } = {}) => group([rect(x - size / 2, y - size / 2, size, size, 3, tone), edge && frame(x - size / 2, y - size / 2, size, size, 3, edge, 1.5), logo(href, x, y, size * 0.62)], { ox: x, oy: y, k, alpha });
 export const person = (x, y, r, letters, { tone = 'ink', alpha = 1, k = 1 } = {}) => group([circle(x, y, r, tone), word(letters, x, y + r * 0.3, r * 0.82, on(tone), 1, 'middle')], { ox: x, oy: y, k, alpha });
 /** Something that is on or off. */
 export const toggle = (x, y, w, v) => { const h = w * 0.58; return [rect(x, y - h / 2, w, h, h / 2, 'g2'), rect(x, y - h / 2, w, h, h / 2, 'told', soft(v)), circle(lerp(x + h / 2, x + w - h / 2, both(v)), y, h * 0.36, 'paper')]; };
@@ -83,11 +83,11 @@ export function field(x, y, w, h, label, value, { v = 1, active = 0, t = 0, size
   const top = label ? size * 1.45 : 0;
   return [
     label && word(label, x, y + size * 0.86, size * 0.92, 'lead'),
-    rect(x, y + top, w, h - top, 9, tone),
-    active > 0 && frame(x, y + top, w, h - top, 9, 'ink', 1.5, active),
+    rect(x, y + top, w, h - top, 3, tone),
+    active > 0 && frame(x, y + top, w, h - top, 3, 'ink', 1.5, active),
     word(shown, x + 11, y + top + (h - top) / 2 + size * 0.36, size, 'ink'),
     active > 0.5 && v < 1 && rect(x + 12 + wide(shown, size), y + top + (h - top) / 2 - size * 0.62, 1.6, size * 1.24, 1, 'ink', Math.sin(t * 9) > -0.2 ? 1 : 0),
-    done > 0 && mark('tick', x + w - 15, y + top + (h - top) / 2, back(done) * 0.86, 'ink'),
+    done > 0 && mark('tick', x + w - 15, y + top + (h - top) / 2, brake(done) * 0.86, 'ink'),
   ];
 }
 /** What somebody says, on the right, or what is answered, on the left. */
@@ -100,7 +100,7 @@ export function bubble(x, y, room, text, { size = 13, mine = false, tone = mine 
   return Object.assign([group([
     rect(left, y, w, h, Math.min(h / 2, 15), tone),
     all.map((one, i) => { const has = one.slice(0, Math.max(rest, 0)); rest -= one.length + 1; return word(has, left + pad, y + pad * 0.68 + size * 0.98 + i * size * 1.34, size, on(tone)); }),
-  ], { ox: mine ? left + w : left, oy: y + h, k: lerp(0.8, 1, back(v, 1.1)), alpha: clamp(v * 2.4) })], { w, h, x: left });
+  ], { ox: mine ? left + w : left, oy: y + h, k: lerp(0.8, 1, brake(v)), alpha: clamp(v * 2.4) })], { w, h, x: left });
 }
 
 /** A line from one place to another, that leaves and gets there level (`h`) or upright (`v`): its path, and where one is along it. */
@@ -121,14 +121,14 @@ export function node(x, y, w, h, { has, text, sub, live = 0, v = 0, alpha = 1, k
   const from = x + 6 + s + 9;
   const room = w - (from - x) - (v > 0 || live > 0 ? 30 : 10);
   return group([
-    rect(x, y, w, h, Math.min(h * 0.32, 13), tone),
-    (live > 0 || v > 0) && frame(x, y, w, h, Math.min(h * 0.32, 13), 'told', 2, live),
-    rect(x + 6, y + h / 2 - s / 2, s, s, s * 0.3, 'chip'), rect(x + 6, y + h / 2 - s / 2, s, s, s * 0.3, 'told', Math.max(live, v)),
+    rect(x, y, w, h, 4, tone),
+    (live > 0 || v > 0) && frame(x, y, w, h, 4, 'told', 2, live),
+    rect(x + 6, y + h / 2 - s / 2, s, s, 3, 'chip'), rect(x + 6, y + h / 2 - s / 2, s, s, 3, 'told', Math.max(live, v)),
     has && icon(has, x + 6 + s / 2, y + h / 2, s * 0.58, 'ink'),
     word(text, from, y + h / 2 + (sub ? -1.5 : size * 0.36), fit(text, size, room), 'ink'),
     sub && word(sub, from, y + h / 2 + size * 0.98, fit(sub, 11, room), 'lead'),
     live > 0 && v <= 0 && busy(x + w - 18, y + h / 2, t, live),
-    v > 0 && mark('tick', x + w - 17, y + h / 2, 0.86 * back(v), 'ink'),
+    v > 0 && mark('tick', x + w - 17, y + h / 2, 0.86 * brake(v), 'ink'),
   ], { ox: x + w / 2, oy: y + h / 2, k, alpha });
 }
 
@@ -152,4 +152,4 @@ export const barcode = (x, y, w, h, tone = 'ink') => { const list = []; let at =
 /** The corners that a camera frames something with. */
 export const sight = (x, y, w, h, tone = 'told', width = 3, arm = Math.min(w, h) * 0.24) => strokePath([[x, y, 1, 1], [x + w, y, -1, 1], [x + w, y + h, -1, -1], [x, y + h, 1, -1]].map(([cx, cy, sx, sy]) => `M${round(cx + arm * sx)} ${round(cy)}H${round(cx + 6 * sx)}Q${round(cx)} ${round(cy)} ${round(cx)} ${round(cy + 6 * sy)}V${round(cy + arm * sy)}`).join(''), tone, width);
 
-export { back, both, clamp, flat, lerp, part, soft };
+export { brake, both, clamp, flat, lerp, part, soft };

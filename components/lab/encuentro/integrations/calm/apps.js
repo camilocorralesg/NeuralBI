@@ -1,4 +1,4 @@
-import { back, both, button, chip, clamp, comes, cursor, finger, lerp, part, phone, rises, sight, soft, tick, tile, toggle, travels, barcode, goes, link } from '../../paper/parts';
+import { brake, both, button, chip, clamp, comes, cursor, finger, lerp, part, phone, rises, sight, soft, tick, tile, toggle, travels, barcode, goes, link } from '../../paper/parts';
 import { circle, frame, group, icon, pane, rect, word } from '../../paper/sheet';
 import { fit, wide } from '../../paper/type';
 import { APP } from './turn';
@@ -37,7 +37,7 @@ function counts({ w, h, t, c }) {
     scaffold([
       tile(0, 0, sw, h, { tone: 'screen' }),
       rect(8, board, sw - 16, 6, 3, 'g3'),
-      boxes.map(([x, y, bw, high], n) => { const [lx, ly, lw, lh] = at[n]; return [rect(x, y, bw, high, 6, 'g2'), rect(x + bw / 2 - 6, y, 12, high * 0.24, 1, 'g3'), rect(lx - 5, ly - 4, lw + 10, lh + 8, 4, 'paper'), barcode(lx, ly, lw, lh), read[n] > 0 && tick(x + bw - 4, y + 4, 9, read[n])]; }),
+      boxes.map(([x, y, bw, high], n) => { const [lx, ly, lw, lh] = at[n]; return [rect(x, y, bw, high, 6, 'g2'), rect(x + bw / 2 - 6, y, 12, high * 0.24, 1, 'g3'), rect(lx - 5, ly - 4, lw + 10, lh + 8, 4, 'paper'), barcode(lx, ly, lw, lh), read[n] > 0 && frame(lx - 5, ly - 4, lw + 10, lh + 8, 4, 'told', 3, read[n])]; }),
       sees > 0 && group([sight(see[0] - 13, see[1] - 13, see[2] + 26, see[3] + 26, 'ink', 3), line > 0 && rect(see[0] - 8, see[1] + see[3] * Math.sin(line * Math.PI) - 1.5, see[2] + 16, 3, 1.5, 'told')], { alpha: sees }),
     ], t),
     pane(0, 0, w, h, scaffold(phone(px, 2, pw, pw * 2.05, (ww, hh) => {
@@ -46,7 +46,7 @@ function counts({ w, h, t, c }) {
       const step = Math.min((free - bh - 32) / 3, 34);
       return [
         rect(0, 0, ww, hh, 0, 'screen'), word(c[0], 12, 17, SIZE, 'lead'),
-        [0, 1, 2].map((n) => { const y = 26 + n * step; const v = read[n]; return [rect(8, y, ww - 16, step - 4, 8, 'card'), v > 0 && rect(8, y, (ww - 16) * both(v), step - 4, 8, 'toldSoft'), icon('box', 22, y + step / 2 - 2, 14, 'ink'), word(c[1 + n], 34, y + step / 2 + 2.6, fit(c[1 + n], SIZE, ww - 66, LEAST), 'ink'), v > 0 && tick(ww - 20, y + step / 2 - 2, 7, v)]; }),
+        [0, 1, 2].map((n) => { const y = 26 + n * step; const v = read[n]; return [rect(8, y, ww - 16, step - 4, 3, 'card'), v > 0 && rect(8, y, (ww - 16) * both(v), step - 4, 3, 'toldSoft'), icon('box', 22, y + step / 2 - 2, 14, 'ink'), word(c[1 + n], 34, y + step / 2 + 2.6, fit(c[1 + n], SIZE, ww - 66, LEAST), 'ink'), v > 0 && tick(ww - 20, y + step / 2 - 2, 7, v)]; }),
         save(8, free - bh, ww - 16, bh, c, t),
         finger(...travels(t, [[0, ww * 0.8, free + 30], [SAVES - 0.1, ww / 2 + 14, free - bh / 2 + 4]], 1), (t - SAVES) / 0.5, part(t, COMES, COMES + 0.4) * (1 - part(t, SAVES + 0.9, SAVES + 1.3))),
       ];
@@ -67,7 +67,7 @@ function matches({ w, h, t, c }) {
   const pulls = both((t - 2.75) / 0.8);
   const ways = right.map((to, i) => link([cw, y(i) + tall / 2], [w - cw, y(to) + tall / 2]));
   const [hx, hy] = [lerp(cw, w - cw, pulls), y(2) + tall / 2];
-  const line = (x, i, name, has, joined) => [rect(x, y(i), cw, tall, 10, 'screen'), joined > 0 && rect(x, y(i), cw, tall, 10, 'toldSoft', soft(joined)), icon(has, x + 19, y(i) + tall / 2, 16, 'ink'), word(name, x + 35, y(i) + tall / 2 + 4.7, fit(name, SIZE, cw - 60, LEAST), 'ink')];
+  const line = (x, i, name, has, joined) => [rect(x, y(i), cw, tall, 3, 'screen'), joined > 0 && rect(x, y(i), cw, tall, 3, 'toldSoft', soft(joined)), icon(has, x + 19, y(i) + tall / 2, 16, 'ink'), word(name, x + 35, y(i) + tall / 2 + 4.7, fit(name, SIZE, cw - 60, LEAST), 'ink')];
   const joined = joins.map((when) => part(t, when, when + 0.45));
   const bw = Math.min(w * 0.34, 150);
   return [
@@ -97,12 +97,12 @@ function moves({ w, h, t, c }) {
   const lifts = part(t, does[0] + 0.15, does[0] + 0.4) * (1 - part(t, does[2] - 0.15, does[2] + 0.1));
   const v = both((t - does[0] - 0.4) / 1.35);
   const [cx, cy] = [lerp(from[0], to[0], v), lerp(from[1], to[1], v) - 12 * Math.sin(v * Math.PI) - 4 * lifts];
-  const card = (px, py, name, has, lifted = 0) => group([lifted > 0 && rect(px + 2, py + 5, cw - 18, tall, 9, 'g2', lifted), rect(px, py, cw - 14, tall, 9, 'card'), lifted > 0 && frame(px, py, cw - 14, tall, 9, 'told', 2, lifted), ...(cw < 112 ? [] : [rect(px + 6, py + tall / 2 - 10, 20, 20, 6, 'chip'), icon(has, px + 16, py + tall / 2, 13, 'ink')]), word(name, px + (cw < 112 ? 11 : 33), py + tall / 2 + 4.6, fit(name, SIZE, cw - (cw < 112 ? 28 : 54), LEAST), 'ink')], { ox: px + cw / 2, oy: py + tall / 2, turn: 3.5 * lifted * Math.sin(v * Math.PI) });
+  const card = (px, py, name, has, lifted = 0) => group([lifted > 0 && rect(px + 2, py + 5, cw - 18, tall, 3, 'g2', lifted), rect(px, py, cw - 14, tall, 3, 'card'), lifted > 0 && frame(px, py, cw - 14, tall, 3, 'told', 2, lifted), ...(cw < 112 ? [] : [rect(px + 6, py + tall / 2 - 10, 20, 20, 6, 'chip'), icon(has, px + 16, py + tall / 2, 13, 'ink')]), word(name, px + (cw < 112 ? 11 : 33), py + tall / 2 + 4.6, fit(name, SIZE, cw - (cw < 112 ? 28 : 54), LEAST), 'ink')], { ox: px + cw / 2, oy: py + tall / 2, turn: 3.5 * lifted * Math.sin(v * Math.PI) });
   const lands = part(t, does[2], does[2] + 0.4);
   const opens = part(t, does[0] + 0.7, does[0] + 1.1) * (1 - part(t, does[2], does[2] + 0.2));
   return [
-    scaffold([0, 1, 2].map((i) => [rect(x(i), 0, cw, h, 14, 'screen'), word(c[i], x(i) + 13, 20.5, fit(c[i], SIZE, cw - 24, LEAST), 'lead')]), t),
-    opens > 0 && frame(to[0], to[1], cw - 14, tall, 9, 'g3', 1.6, opens, '4 5'),
+    scaffold([0, 1, 2].map((i) => [rect(x(i), 0, cw, h, 4, 'screen'), word(c[i], x(i) + 13, 20.5, fit(c[i], SIZE, cw - 24, LEAST), 'lead')]), t),
+    opens > 0 && frame(to[0], to[1], cw - 14, tall, 3, 'g3', 1.6, opens, '4 5'),
     scaffold([card(x(0) + 7, top, c[3], 'store'), card(x(0) + 7, top + step, c[4], 'building'), card(x(1) + 7, top, c[5], 'factory'), card(x(2) + 7, top, c[7], 'umbrella')], t, 0.05),
     scaffold(card(cx, cy, c[6], 'book', lifts), t, 0.05),
     lands > 0 && tick(to[0] + cw - 16, to[1] + 2, 8, lands),
@@ -120,7 +120,7 @@ function plans({ w, h, t, c }) {
   const x = (i) => i * cw + 3;
   const v = both((t - does[0] - 0.35) / 1.5);
   const lifts = part(t, does[0] + 0.1, does[0] + 0.35) * (1 - part(t, does[2] - 0.2, does[2]));
-  const block = (px, r, long, name, has, tone, lifted = 0) => { const [py, tall, bw] = [top + r * row + 3, row - 6, long * cw - 6]; const small = bw < wide(name, SIZE) + 40; return group([lifted > 0 && rect(px + 2, py + 5, bw - 4, tall, 9, 'g2', lifted), rect(px, py, bw, tall, 9, tone), !small && icon(has, px + 17, py + tall / 2, 15, 'ink'), word(name, small ? px + bw / 2 : px + 30, py + tall / 2 + 4.6, fit(name, SIZE, bw - 8, LEAST), 'ink', 1, small ? 'middle' : 'start')], { y: -5 * lifted }); };
+  const block = (px, r, long, name, has, tone, lifted = 0) => { const [py, tall, bw] = [top + r * row + 3, row - 6, long * cw - 6]; const small = bw < wide(name, SIZE) + 40; return group([lifted > 0 && rect(px + 2, py + 5, bw - 4, tall, 3, 'g2', lifted), rect(px, py, bw, tall, 3, tone), !small && icon(has, px + 17, py + tall / 2, 15, 'ink'), word(name, small ? px + bw / 2 : px + 30, py + tall / 2 + 4.6, fit(name, SIZE, bw - 8, LEAST), 'ink', 1, small ? 'middle' : 'start')], { y: -5 * lifted }); };
   const px = lerp(x(0), x(3), v);
   const best = part(t, does[0] + 0.5, does[0] + 1);
   const lands = part(t, does[2], does[2] + 0.35);
@@ -128,7 +128,7 @@ function plans({ w, h, t, c }) {
   const at = [px + cw * 0.55, top + row * 0.62];
   return [
     scaffold([
-      [0, 1, 2, 3, 4].map((i) => [rect(x(i) - 1, 0, cw - 4, h - foot, 10, 'screen'), i === 3 && best > 0 && rect(x(i) - 1, 0, cw - 4, h - foot, 10, 'toldSoft', best), word(c[i], x(i) + (cw - 6) / 2, 18, SIZE, i === 3 && best > 0.5 ? 'ink' : 'lead', 1, 'middle')]),
+      [0, 1, 2, 3, 4].map((i) => [rect(x(i) - 1, 0, cw - 4, h - foot, 3, 'screen'), i === 3 && best > 0 && rect(x(i) - 1, 0, cw - 4, h - foot, 3, 'toldSoft', best), word(c[i], x(i) + (cw - 6) / 2, 18, SIZE, i === 3 && best > 0.5 ? 'ink' : 'lead', 1, 'middle')]),
       block(x(1), 1, 2, c[6], 'megaphone', 'toldMid'), block(x(3), 2, 2, c[7], 'users', 'g2'),
     ], t),
     scaffold(block(px, 0, 1, c[5], 'mail', 'told', lifts), t, 0.05),
@@ -156,17 +156,17 @@ function edits({ w, h, t, c }) {
   return [
     scaffold([
       icon('database', 9, 16, 17, 'ink'), word(c[0], 24, 20.8, SIZE, 'ink', 1, 'start', true),
-      rect(0, top, w, h - top, 13, 'screen'),
+      rect(0, top, w, h - top, 4, 'screen'),
       [1, 2, 3].map((i) => word(c[i], cols[i - 1], top + 17, SIZE, 'lead')),
       [0, 1, 2].map((i) => [
         rect(8, y(i), w - 16, 1, 0, 'g1'),
-        i === 0 && rect(4, y(0) + 2, w - 8, step - 4, 8, 'toldSoft', Math.max(chosen, saved)),
+        i === 0 && rect(4, y(0) + 2, w - 8, step - 4, 3, 'toldSoft', Math.max(chosen, saved)),
         word(names[i], cols[0], y(i) + step / 2 + 4.7, SIZE, 'ink'), word(c[7 + i], cols[1], y(i) + step / 2 + 4.7, fit(c[7 + i], SIZE, w * 0.24, LEAST), 'ink'),
         i > 0 && chip(cols[2], y(i) + step / 2, c[11], { size: SIZE, tall: 23, tone: 'chip' }),
       ]),
-      chosen > 0 ? chip(cols[2], y(0) + step / 2, c[12], { size: SIZE, tall: 23, tone: 'told', k: lerp(0.86, 1, back(chosen)) }) : [rect(cols[2] - 4, y(0) + 4, w - cols[2] - 6, step - 8, 8, 'card'), frame(cols[2] - 4, y(0) + 4, w - cols[2] - 6, step - 8, 8, t > does[0] ? 'ink' : 'g3', 1.5), word(c[10], cols[2] + 6, y(0) + step / 2 + 4.7, fit(c[10], SIZE, w - cols[2] - 42, LEAST), 'lead'), icon('down', w - 22, y(0) + step / 2, 14, 'ink')],
+      chosen > 0 ? chip(cols[2], y(0) + step / 2, c[12], { size: SIZE, tall: 23, tone: 'told', k: lerp(0.86, 1, brake(chosen)) }) : [rect(cols[2] - 4, y(0) + 4, w - cols[2] - 6, step - 8, 3, 'card'), frame(cols[2] - 4, y(0) + 4, w - cols[2] - 6, step - 8, 3, t > does[0] ? 'ink' : 'g3', 1.5), word(c[10], cols[2] + 6, y(0) + step / 2 + 4.7, fit(c[10], SIZE, w - cols[2] - 42, LEAST), 'lead'), icon('down', w - 22, y(0) + step / 2, 14, 'ink')],
     ], t),
-    opens > 0 && group([rect(dx, dy, dw - 4, each * 3 + 6, 11, 'card'), frame(dx, dy, dw - 4, each * 3 + 6, 11, 'g2', 1.5), rect(dx + 4, dy + 3 + clamp(over, 0, 2) * each, dw - 12, each, 8, 'toldSoft', part(t, does[1] - 0.4, does[1])), [0, 1, 2].map((i) => word(c[11 + i], dx + 13, dy + 3 + each * (i + 0.5) + 4.7, SIZE, 'ink'))], { ox: dx + dw / 2, oy: dy, k: lerp(0.94, 1, opens), alpha: opens }),
+    opens > 0 && group([rect(dx, dy, dw - 4, each * 3 + 6, 3, 'card'), frame(dx, dy, dw - 4, each * 3 + 6, 3, 'g2', 1.5), rect(dx + 4, dy + 3 + clamp(over, 0, 2) * each, dw - 12, each, 3, 'toldSoft', part(t, does[1] - 0.4, does[1])), [0, 1, 2].map((i) => word(c[11 + i], dx + 13, dy + 3 + each * (i + 0.5) + 4.7, SIZE, 'ink'))], { ox: dx + dw / 2, oy: dy, k: lerp(0.94, 1, opens), alpha: opens }),
     scaffold(save(w - bw, 0, bw, 31, c, t), t, 0.05),
     hand(t, [[0, w * 0.55, h - 14], [does[0], cols[2] + (w - cols[2]) * 0.6, y(0) + step * 0.6], [does[1] + 0.3, dx + dw * 0.5, dy + 3 + each * 1.6], [SAVES - 0.1, w - bw * 0.4, 19]], [does[0], does[2], SAVES]),
   ];
@@ -192,14 +192,14 @@ function shares({ w, h, t, c }) {
   const people = [0, 1, 2].map((i) => part(t, SAVES + 0.1 + i * 0.14, SAVES + 0.5 + i * 0.14));
   return [
     scaffold([
-      rect(0, 0, lw, h, 14, 'screen'), rect(6, 6 + row * each + 1, lw - 12, each - 2, 9, 'told'),
+      rect(0, 0, lw, h, 4, 'screen'), rect(6, 6 + row * each + 1, lw - 12, each - 2, 3, 'told'),
       [0, 1, 2, 3].map((i) => [lw > 114 && icon(icons[i], 23, 6 + each * (i + 0.5), 16, 'ink'), word(c[i], lw > 114 ? 39 : 14, 6 + each * (i + 0.5) + 4.7, fit(c[i], SIZE, lw - (lw > 114 ? 50 : 24), LEAST), 'ink')]),
-      rect(dx, 0, dw, h, 14, 'screen'),
+      rect(dx, 0, dw, h, 4, 'screen'),
     ], t),
     group([
       word(c[1], dx + 14, 24, SIZE + 1.5, 'ink', 1, 'start', true), sure > 0 && tick(dx + 14 + wide(c[1], SIZE + 1.5) + 15, 19, 8, sure),
       [0, 1].map((i) => goes(link([spots[i][0] + 17, ly], [spots[i + 1][0] - 17, ly]), { v: clamp(runs * 2 - i), runs: clamp(runs * 2 - i), width: 2 })),
-      spots.map(([x, y], i) => { const lit = i === 0 ? 1 : soft((runs * 2 - i) * 4 + 0.6); return [rect(x - 17, y - 17, 34, 34, 11, 'card'), rect(x - 17, y - 17, 34, 34, 11, 'told', lit), icon(['database', 'layers', 'gauge'][i], x, y, 18, 'ink')]; }),
+      spots.map(([x, y], i) => { const lit = i === 0 ? 1 : soft((runs * 2 - i) * 4 + 0.6); return [rect(x - 17, y - 17, 34, 34, 3, 'card'), rect(x - 17, y - 17, 34, 34, 3, 'told', lit), icon(['database', 'layers', 'gauge'][i], x, y, 18, 'ink')]; }),
       word(c[4], dx + 14, ty + 4.7, SIZE, 'ink'), toggle(dx + dw - 14 - 36, ty, 36, part(t, does[2], does[2] + 0.3, (v) => v)),
       people.map((v, i) => comes([circle(dx + 27 + i * 21, by + 17, 14, 'screen'), circle(dx + 27 + i * 21, by + 17, 12, i ? 'g2' : 'ink'), icon('user', dx + 27 + i * 21, by + 17, 14, i ? 'ink' : 'onInk')], dx + 27 + i * 21, by + 17, i ? people[i - 1] && v : 1, 0.4)),
       save(dx + dw - bw - 12, by + 1, bw, 32, c, t),

@@ -1,4 +1,4 @@
-import { ICONS } from './icons';
+import { ICONS } from '../icons/paths';
 
 /**
  * What the products of the site are drawn with, on paper: a list of rects, circles, paths, icons, logos and words, in pixels, and of
@@ -27,7 +27,7 @@ export const drawn = (d, v, tone, width = 2, alpha = 1) => ({ tag: 'path', tone,
 export const fillPath = (d, tone, alpha = 1) => ({ tag: 'path', tone, kind: 'fill', d, opacity: round(alpha) });
 export const mark = (name, x, y, k, tone, alpha = 1) => ({ tag: 'path', tone, kind: name, d: MARKS[name], transform: `translate(${round(x)} ${round(y)}) scale(${round(Math.max(k, 0))})`, opacity: round(alpha) });
 /** An icon, said from its middle. */
-export const icon = (name, x, y, size, tone, alpha = 1) => ({ tag: 'path', tone, kind: 'icon', d: ICONS[name], transform: `translate(${round(x - size / 2)} ${round(y - size / 2)}) scale(${round(size / 24)})`, opacity: round(alpha) });
+export const icon = (name, x, y, size, tone, alpha = 1) => ({ tag: 'path', tone, kind: 'icon', d: ICONS[name], 'fill-rule': 'evenodd', transform: `translate(${round(x - size / 2)} ${round(y - size / 2)}) scale(${round(size / 24)})`, opacity: round(alpha) });
 export const logo = (href, x, y, size, alpha = 1) => ({ tag: 'image', href, x: round(x - size / 2), y: round(y - size / 2), width: round(size), height: round(size), opacity: round(alpha) });
 export const word = (text, x, y, size, tone, alpha = 1, anchor = 'start', heavy = false) => ({ tag: 'text', tone, text, x: round(x), y: round(y), 'font-size': round(size), 'text-anchor': anchor, ...(heavy ? { heavy: '' } : {}), opacity: round(alpha) });
 

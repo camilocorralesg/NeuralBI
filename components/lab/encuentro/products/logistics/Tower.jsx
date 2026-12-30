@@ -1,5 +1,5 @@
 import React from 'react';
-import { PackageCheck, PackageX, Truck } from 'lucide-react';
+import { Box, BoxGone, Truck } from '../../icons';
 import { along, Chip, Comes, curve, Drawing, Figure, Label, Panel, Plot, Pointer, Press, Product, Row, Rows, Track, useAfter, useHand, useStory, Window } from '../kit';
 import s from './Tower.module.css';
 
@@ -54,7 +54,7 @@ export default function Tower({ live, words: w, onEnd }) {
         <Panel area="alerts" title={w.alerts} extra>
           <Rows>
             {w.news.map(([title, says, done], i) => (
-              <Row key={title} icon={i ? Truck : solved ? PackageCheck : PackageX} tone={i ? undefined : solved ? 'told' : sees ? 'ink' : undefined} title={title} says={says} style={i ? undefined : { opacity: sees ? 1 : 0.35 }}>
+              <Row key={title} icon={i ? Truck : solved ? Box : BoxGone} tone={i ? undefined : solved ? 'told' : sees ? 'ink' : undefined} title={title} says={says} style={i ? undefined : { opacity: sees ? 1 : 0.35 }}>
                 {i === 0 && solved ? <Chip tone="told">{done}</Chip> : <small>{w.found[i]}</small>}
               </Row>
             ))}

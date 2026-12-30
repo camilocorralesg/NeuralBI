@@ -64,7 +64,7 @@ export function createWorkEngine(places, sequels = []) {
       const crowd = film && createCrowd(world, COUNT);
       const lit = new Float32Array(COUNT);
       const high = createWeights(COUNT);            // how far each block stands off its board
-      const sway = createWeights(3, 120, 7);        // the block in the air swings, and the hand leans with it
+      const sway = createWeights(3, 120);           // the block in the air hangs behind, and the hand leans with it
       const job = createJob((block) => { high.at[block] = -1; high.pace[block] = 0; });
       const [tray, weeks, panel] = [trayOf(job, lit), weeksOf(), panelOf()];
       const boards = [tray, weeks, panel];

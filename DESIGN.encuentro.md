@@ -26,17 +26,17 @@ colors:
   button-lamp: "rgba(198, 255, 52, .85)"
   button-off: "#1b1d1b"
   button-off-ink: "#a3a8a0"
-  nav-ground: "rgba(22, 22, 22, .82)"
+  nav-ground: "#11130f"
   header-ground: "#11130f"
   drawing-ink: "#0c110d"
   field-bi: "#f2c811"
   field-bi-deep: "#ee9f0c"
   field-bi-pale: "#ffeb8a"
   field-apps: "#e879d9"
-  field-apps-deep: "#c869f2"
+  field-apps-deep: "#dd5fc0"
   field-apps-pale: "#ffc4ea"
   field-automate: "#5b93ff"
-  field-automate-deep: "#6f7dff"
+  field-automate-deep: "#4683f3"
   field-automate-pale: "#a9d4ff"
   field-copilot: "#38d6b5"
   field-copilot-deep: "#24b7c0"
@@ -143,6 +143,8 @@ components:
 >
 > **Status, 2026-12-29: it is the home.** That day the client asked for it (*«pon /encuentro como la home, borra las versiones que no fueron elegidas. El blueprint no lo borres»*). It is at `/`, and `/encuentro` leads there. Every section has one way of being told, the one that was chosen; the others were deleted, and where their copy is, in [BRIEF.md](components/lab/BRIEF.md), point 8. «El blueprint» is kept at `/lab/encuentro/blueprint/1`, on no page.
 >
+> **On 2026-12-30 it went live, and that same day seventeen habits of a template were taken out of it** (*«En mi web hay 17 problemas de diseño. Arréglalos uno por uno, sin tocar nada más»*). What was changed for each one, and the rule that is left of it, is in section 11.
+>
 > **It is the only site there is.** On 2026-12-24 the client asked to finish this one before starting another: *«Borra los otros prototipos. Primero desarrollemos bien esta opcion antes de pasar a la siguiente»*.
 >
 > **It is in three dimensions as far as the phases, and flat from there on.** On 2026-12-24, when every other site was asked to be drawn flat, the client set this one apart: *«para el primer estilo, las animaciones deben de mantenerse 3D (El bot y la mano)»*. On 2026-12-26 it was settled for the rest of the page: from «Servicios en Power Platform» on, *«seguiriamos en 2D o animaciones 3D mas sofisticadas sin depender tanto del scroll»*. Where a section is flat, The Flat Rule applies whole. The hands, the symbol, «Por qué NeuralBI» and the phases stay in space, and so do the hands of the closing.
@@ -153,7 +155,7 @@ components:
 
 A robot's hand and a person's reach for the same thing, and that thing is NeuralBI's symbol. It is the offer in one picture: agents, apps and reports take the manual work, and people keep the decision. The headline says the same in words: *Inteligencia artificial al alcance de su equipo.*
 
-The page is a day that begins at night. At first the ground is pure black, and the light has one source, the place where the two are about to touch. Two materials draw everything there: **dots** (the hands) and **blocks** (the symbol, and whatever gets built with it). When it is the turn of what NeuralBI builds with, the blocks open into **four fields of colour**, one for each product, and in them everything is drawn in ink. Under them it dawns: the client's systems, the industries, the results and the questions are **ink on paper**, with one strong colour at a time. Then night falls again, printed in dots, and the hands come back for the form. A visitor should be able to describe the site afterwards in one sentence: *the one where the hands touch and then build things.*
+The page is a day that begins at night. At first the ground is pure black, and the light has one source, the place where the two are about to touch. Two materials draw everything there: **dots** (the hands) and **blocks** (the symbol, and whatever gets built with it). When it is the turn of what NeuralBI builds with, the blocks open into **four fields of colour**, one for each product, and in them everything is drawn in ink. Under them it dawns: the client's systems, the industries and the results are **ink on paper**, with one strong colour at a time. Then night falls again, printed in dots, and the hands come back for the form. A visitor should be able to describe the site afterwards in one sentence: *the one where the hands touch and then build things.*
 
 | On the screen | What it stands for | How it behaves |
 | :--- | :--- | :--- |
@@ -165,11 +167,11 @@ The page is a day that begins at night. At first the ground is pure black, and t
 | The four fields | The products: Power BI, Power Apps, Power Automate, Copilot Studio | Each one opens and shows its four characteristics. A drawing answers the pointer and never waits for the scroll |
 | The lines (in the integrations) | The client's systems, and what each one brings | One is told at a time, in its colour, and that line grows as wide as its data |
 | The sixteen products (in the industries) | What NeuralBI builds for each industry | Whole windows, tablets and phones, in ink on paper, at work. One strong colour each |
-| The dot of ink (from the results to the closing) | What joins one section with the next | It prints a picture, falls to be a question, and grows until it is the night |
+| The dot of ink (from the results to the closing) | What joins one section with the next | It prints the pictures, fills the disc of the one somebody is on, and grows until it is the night |
 
 **Key characteristics**
 
-- **Black as far as the phases.** In the opening, 14 to 20 % of the screen has any green in it and bright Volt covers about 1 %. The highest share of bright Volt after that is the message drawn on the panel, with 82 blocks lit. A tenth of the screen is the limit, so no drawing of the panel lights more than that one, and on no screen is a block of the panel larger than that allows (`largest`, in `work/plan.js`). «Cuatro campos» is the other way round: its fields cover most of the screen, and none of them is Volt. From there to the questions Volt is only the symbol, on a plate of ink, and what a person has just approved, saved or pointed at.
+- **Black as far as the phases.** In the opening, 14 to 20 % of the screen has any green in it and bright Volt covers about 1 %. The highest share of bright Volt after that is the message drawn on the panel, with 82 blocks lit. A tenth of the screen is the limit, so no drawing of the panel lights more than that one, and on no screen is a block of the panel larger than that allows (`largest`, in `work/plan.js`). «Cuatro campos» is the other way round: its fields cover most of the screen, and none of them is Volt. From there to the results Volt is only the symbol, on a plate of ink, and what a person has just approved, saved or pointed at.
 - **One axis.** In the opening the words, the button, the symbol and the products stand on the same vertical line. The hands come in from the sides and point at it.
 - **Precision against warmth.** The robot is hard, stepped and lit on its edges; the person is soft, folded and always moving a little. Neither is ever drawn in the style of the other.
 - **A white button.** It is the one plain white surface of the site, so it is found at once.
@@ -182,7 +184,7 @@ The page is a day that begins at night. At first the ground is pure black, and t
 | Shader Button | The Pill Button replaces it everywhere in this site |
 | No arrivals on scroll | A pinned scene changes its words in place, as subtitles do (see Motion). Outside a pinned scene the rule stands, with one exception: a text waits for the blocks that fly across its place (The Words Wait Rule) |
 | The Could Be Used Rule (what NeuralBI builds is drawn as the thing itself) | While it is being built, a thing is made of the symbol's blocks: it is a model, and nobody can read it. What makes up for it is that it works: it does what its sentence says, and at the same moment (The Same Breath Rule). «Cuatro campos» and the integrations show how each thing works, with no finished screen of one company. In the industries the rule stands whole |
-| The True Black Foundation Rule, and no light grounds | It holds as far as the services. From the integrations to the questions the ground is `#eceee6`, because the client asked for light there (2026-12-25) and chose it after seeing both (2026-12-27) |
+| The True Black Foundation Rule, and no light grounds | It holds as far as the services. From the integrations to the results the ground is `#eceee6`, because the client asked for light there (2026-12-25) and chose it after seeing both (2026-12-27) |
 | Aurora, SectionAtmosphere, EdgeBeam, bento glass cards | Not used. Depth comes from light on hands and blocks |
 
 The 10 % Volt Rule, One Voice, Section Title, Sentence Case, Plain Names and One Action stand as written.
@@ -210,7 +212,7 @@ The symbol climbs this ramp as it lights up: `#06301f` off, `#12915a`, `#58c46a`
 
 **The Emerald Rule.** Little light is emerald. A lime that goes dark turns olive and then brown, so whatever gets less light loses its red before anything else: a block that goes out, what a lit one throws on its neighbours, what is seen in the floor. If a part of a picture looks olive or brown, it is wrong.
 
-**The Black Stays Black Rule.** Where it is night, the ground is `#000000` from edge to edge. No haze, no gradient behind the words, no panel lifted off the ground with a grey. «Servicios en Power Platform» comes out of it only inside its four fields (The Whole Field Rule): around them, and between one and the next, it is still `#000000`. It is left twice and no more: at dawn, over the edge of the integrations, and at nightfall, over the questions.
+**The Black Stays Black Rule.** Where it is night, the ground is `#000000` from edge to edge. No haze, no gradient behind the words, no panel lifted off the ground with a grey. «Servicios en Power Platform» comes out of it only inside its four fields (The Whole Field Rule): around them, and between one and the next, it is still `#000000`. It is left twice and no more: at dawn, over the edge of the integrations, and at nightfall, over the results.
 
 **The Borrowed Colours Rule.** The products' logos are the only thing with colours of their own, and the fields take theirs from them. At rest the logos are grey; they get their colour back while the light is on them, and they have it always in a field, on a square of ink.
 
@@ -220,8 +222,8 @@ Each product has the colour of its logo, taken up until ink reads on it. A field
 | | Its colour | Deep | Pale |
 | :--- | :--- | :--- | :--- |
 | **Power BI** | `#f2c811` | `#ee9f0c` | `#ffeb8a` |
-| **Power Apps** | `#e879d9` | `#c869f2` | `#ffc4ea` |
-| **Power Automate** | `#5b93ff` | `#6f7dff` | `#a9d4ff` |
+| **Power Apps** | `#e879d9` | `#dd5fc0` | `#ffc4ea` |
+| **Power Automate** | `#5b93ff` | `#4683f3` | `#a9d4ff` |
 | **Copilot Studio** | `#38d6b5` | `#24b7c0` | `#b4f7d2` |
 
 Words are `#0a0a0a`, and what is drawn is ink (`#0c110d`), paper (`#fffef8`) and mixtures of the ink with the field's own colour. Nothing else: no grey, no Volt, no colour of the field beside (`services/fields/colours.js`, `services/fields/pen.js`).
@@ -235,13 +237,13 @@ Each system has the colour of its logo, as the products do, taken up until ink r
 | **Oracle** | `#ff5f4a` | `#f5452f` | `#ffb3a3` |
 | **Salesforce** | `#31bdf7` | `#1aa3ea` | `#b0e8ff` |
 | **HubSpot** | `#ff8f5e` | `#fa7640` | `#ffcfb3` |
-| **Azure SQL** | `#7a9bff` | `#6484fb` | `#c3d2ff` |
+| **Azure SQL** | `#7a9bff` | `#4a86f5` | `#c3d2ff` |
 | **Fabric** | `#34cf96` | `#1eb98a` | `#aef3d0` |
 
 They stand in an order that keeps two blues, and two oranges, from being next to each other.
 
 ### Paper
-From the integrations to the questions (`integrations/calm/looks.js`; the page has the same tones, and a test compares them).
+From the integrations to the results (`integrations/calm/looks.js`; the page has the same tones, and a test compares them).
 
 | | |
 | :--- | :--- |
@@ -258,9 +260,11 @@ The greys lean to green, as everything of this site does, and none of them has m
 
 In «Soluciones por industria» the colour is the one of the Microsoft product that each solution is made with: amber for Power BI, pink for Power Apps, blue for Power Automate and teal for Copilot Studio, the four of the fields (`services/fields/colours.js`). They were learned two sections before, and here they say with what each thing is made. Never two at once. The wall that covers them is ink, three tones of it (`#11140f`, `#151913`, `#1a1e17`) so that the tiles can be told apart, with the industries drawn in the bone of the page, `#eceee6`; the one that is pointed at is in the colour of its product. Of the axis, the product that is told has its icon on its colour, and its sentence is ink; the others are in the colour of the lead.
 
-**The results go in one tone.** Ink, paper and one green grey, `#e4e7dc`, for the disc behind each picture, with Volt only on the disc of the card that has the pointer, and on each disc for the moment before it falls into the questions. *Why:* the first bentos had the six flat colours of the site at once (*«me parecen demasiado saturados de color, quiero algo cool y minimalista, con sensacion premium»*, 2026-12-28).
+**The results go in one tone.** Ink, paper and one green grey, `#e4e7dc`, for the disc behind each picture, with Volt only on the disc of the card that has the pointer. *Why:* the first bentos had the six flat colours of the site at once (*«me parecen demasiado saturados de color, quiero algo cool y minimalista, con sensacion premium»*, 2026-12-28).
 
-The four discs of the questions are ink `#0a0b08`, Volt, white and a green grey, `#c3ccba`: the same tones the symbol has, and Volt is the only strong one. The closing is `#000000` again: the day that began in the integrations ends there, and a block of its symbol goes from `#252d26`, not there yet, to `#a4ada2`, put, and to Volt or white when both hands touch it. The blocks the footer is printed with are `#59634f` at rest; the light turns them Volt, and `#f1f4ee` where it is strongest.
+The closing is `#000000` again: the day that began in the integrations ends there, and a block of its symbol goes from `#252d26`, not there yet, to `#a4ada2`, put, and to Volt or white when both hands touch it. The blocks the footer is printed with are `#59634f` at rest; the light turns them Volt, and `#f1f4ee` where it is strongest.
+
+**No violet.** Indigo is what a page gets when nobody chooses. The deep tones of Power Apps, Power Automate and Azure SQL leaned to it and were taken back to the hue of their logos, pink and blue (2026-12-30). No colour of the site is between 245 and 300 degrees.
 
 **The Whole Field Rule.** A colour that is not the site's fills a whole field, from edge to edge, or is not used. It is never a border, a glow, a word or a detail on black. *Why:* the client's reference for this were cards of one strong colour each; a little of it here and there is what they had already turned down.
 
@@ -312,11 +316,17 @@ In a column of less than 290 px the name goes under its logo, away from the butt
 
 **A product is never less than 1010 px wide on a computer.** At 960 px or less it keeps only the panels that tell it, that is how it is made for a phone, and on a computer that would throw away what was asked for (a test looks after it).
 
-**The results** are 900 px high at 1440×900, **the questions** 854, with the discs in all the width; under 760 px the open one takes the width and the other three go in a row under it. **The closing** is 948 and the footer 873. **The blueprint**, that is on no page, has its words in 36 rem at the left and the sheets on the table at the right, 828 px high.
+**The results** are 937 px high at 1440×900, with 24 px between the cards and the printed edge of the night, that goes over the end of the section. **The closing** is 1083 and the footer 617. **The blueprint**, that is on no page, has its words in 36 rem at the left and the sheets on the table at the right, 828 px high; and so are the questions, 854.
 
 **A page of one screen** (`alone/`: the one of thanks and the one of an address that does not exist) has the header, its words at the top, the two hands with the symbol between them, what can be done next under it, and the footer. **The two of the terms** (`legal/`) have the same header and footer, and the text in a column of 46 rem.
 
-**The whole home** is 17.3 screens at 1440×900: ten as far as the phases, and one for each section after them.
+**The whole home** is 16.1 screens at 1440×900: ten as far as the phases, and one for each section after them.
+
+**No two sections in a row are laid out alike.** The words beside a scene; the plans that come up from under them; four fields from side to side; a circuit with its title alone; a row of products over their axis; six cards of three sizes, each one with its picture; two hands with the form at their foot. No section begins with a small label over its title. The bento of the results is the only grid of cards there is.
+
+**The Title Belongs Below Rule.** Over a title there is always more air than between it and what it names. The headline of an industry has 26 to 40 px over it and 10 to 16 under it.
+
+**The Pressed Is Round Rule.** Corners say what a thing is for. What is pressed is round: a pill, a field, the card of a system, a tab. What is read is straight: the three things that are made in the integrations have 6 px, a window of the industries .5 em, a panel .3 em, and a step of a flow 4 px. A phone, a tablet and the plate of the symbol have the corners of the real thing, and the cards of the results are round because they answer to whoever is on them. *Why:* with the same 24 px on everything, nothing said what could be touched.
 
 ---
 
@@ -417,14 +427,14 @@ Every picture goes through the shared film (DESIGN.md, section 8) with this reci
 
 ### Pill Button (`components/lab/encuentro/PillButton.jsx`)
 
-A plain face, a light that follows the pointer across it, and an arrow that leaves by one side while another comes in by the other.
+A plain face and a light that follows the pointer across it. It has no arrow: the words already say where it goes, and an arrow on every button says nothing.
 
 | State | What it looks like |
 | :--- | :--- |
 | **Main** | `#f1f2ee` with `#0a0b08` text, 50 px tall, `1.625rem` at the sides, a 1 px white line on its upper edge |
 | **Quiet** | Dark glass, `rgba(10, 12, 13, .62)` with a 12 px blur, a 1 px rim at 17 % white |
 | **Small** | 44 px tall, `1.125rem` at the sides: the header's |
-| **Hover and focus** | A Volt light (`rgba(198, 255, 52, .85)`, white at 24 % on glass) under the pointer, in .35 s; the arrow goes on in .42 s |
+| **Hover and focus** | A Volt light (`rgba(198, 255, 52, .85)`, white at 24 % on glass) under the pointer, in .35 s |
 | **Press** | `scale(.97)` in .16 s |
 | **Working** | Three dots take turns every 1.05 s, like the ones the hands are made of, and `aria-busy` |
 | **Off** | `#1b1d1b` with `#a3a8a0` text, no light |
@@ -434,7 +444,7 @@ The focus ring is 2 px of Volt, 4 px away. It is a link when it leads somewhere 
 **The picture knows about the button.** While somebody is near the main action, the fingers close 30 % of the gap and the symbol turns once every 2.4 s and burns 70 % brighter. When they leave, it finishes the turn it is in.
 
 ### Header (`base/Header.jsx`)
-The logo at the left, the sections in a dark pill at the centre (`rgba(22, 22, 22, .82)`, one 7 % white line around it), the language and the small white button at the right. Below 861 px the sections fold behind «Menú», over an opaque black panel.
+The sections at the left, in plain letters with nothing around them; the logo on the axis of the page, where the hands and the symbol are; and at the right only the language. **There is no button at the top**: the one of the opening is in sight, and two that do the same take from each other. The button comes with the header when it comes back. A page with no opening of its own (the two of the terms) asks for it from the start (`asks`). At 940 px or less the sections fold behind «Menú», over an opaque black panel.
 
 **The It Comes Back Up Rule** (`base/comesBack.js`). The header leaves with the first screen, as any piece of the page, and comes back over the page when whoever reads goes up 56 px; 12 px down and it leaves again. Then it has a ground of its own, an ink pill (`#11130f`) that reads the same over black, colour and paper, and it carries the white button also on a phone, where the symbol stands for the logo. *Why:* the action was only on the first screen, and the form is some fifteen screens below (2026-12-29). A header that is always there takes 72 px from scenes that need all of them; whoever goes up is looking for something.
 
@@ -477,14 +487,15 @@ What the picture writes beside itself (*Sus bases internas*, *En producción: de
 
 ### Product of an industry (`products/`)
 - **A window, a tablet or a phone**, 80 em wide and 44 tall, with everything in it in em: it is as big as its place. In a place of 960 px or less it has another layout, 28 em wide, with only the panels that tell the story (`data-extra` marks what goes). In one of 300 px or less the letters go at 82 % of their width and stay at 11 px.
-- **From three to eight panels** on `--screen`, with 1.05 em corners, in a window of 1.5 em. The one that matters now is tinted with 22 % of its colour.
+- **From three to eight panels** on `--screen`, with .3 em corners, in a window of .5 em. The one that matters now is tinted with 22 % of its colour.
+- **A tick says that a task is done**, inside of an app, and is not put before a sentence as an ornament. Where eight of them repeated the same thing (the pallets of the truck, the list of the driver) they are the box itself, that takes the colour, and lines of text.
 - **What the person presses** is ink, and takes the colour of the product once it is done.
 - **At rest it is at its end**, with what was proposed already accepted.
 
 ### Sheet of the blueprint
 - White paper with a 6 px corner, a little turned while it is behind, with its name and its number. *Documento de ejemplo* is always in sight. The front one stays 5.2 s; whoever chooses one keeps it.
 
-### Disc (the questions)
+### Disc (the questions, on no page)
 - A round `button` with its state in `aria-expanded`. Shut, it has the question; when another one takes its room, a word (*Plazos*). Open, the question goes up and the answer is under it, on the disc's own colour.
 - It has weight (`questions/weight.js`): it falls, it can be thrown, and the one that grows pushes the others. No two are ever nearer than 3 px.
 - **The search is not a machine that answers.** It says which of the four has more to do with what was written (`questions/find.js`), and when none does, it says so and takes the question, already written, to the form.
@@ -493,7 +504,7 @@ What the picture writes beside itself (*Sus bases internas*, *En producción: de
 - The fields and the errors of the published form, that go to the same address (`closing/useLead.js`). If it fails, what was written stays, the blocks stay and it says what to do.
 
 ### Footer (`foot/`)
-- The one of the published page: the same hill, the same living mark at its top, the same links and the same word at the end. What changes is in section 8.
+- The one of the published page: the same hill, the same living mark at its top and the same word at the end. **What there is to say and where to go is one line**: the logo, the year, whose the trademarks are, Privacidad, Términos, Contacto and LinkedIn, the only one with an arrow, because it leaves the site. *Why:* it is a site of one page, and the four columns led to twelve articles of Microsoft Learn.
 - **It is printed with blocks** (`foot/field.js`), on one canvas under everything: thick under the mark, thinner down the hill until there are none, and as many as fit inside the letters of the word. They light up near the pointer, and a press sends a light from there.
 - **A line of Volt, 2 px, grows under a link** when the pointer is over it, as the one under the sentence that is told in the industries.
 
@@ -509,6 +520,9 @@ The page of thanks and the one of an address with no page. They have the hands o
 
 ### The terms (`legal/Legal.jsx`)
 The privacy policy and the terms of service, word for word as they were, on black, with the header and the footer of the site. The text is only in English, and says so to whoever reads in Spanish.
+
+### Icons (`icons/`)
+**The Own Icon Rule.** Every icon of the site is drawn for it (`icons/paths.js`): full and not in outline, with straight ends, on a sheet of 24, of one piece and of the colour of the letters beside it. They are cut as the blocks and the ink of the pictures are. `icons/index.jsx` has them as components, and the drawings on paper take them from the same place (`icon`, in `paper/sheet.js`). A new one is drawn there; a library of icons is not brought back, and a test looks after it. *Why:* the ones of before were the ones that come with every template.
 
 ### Notice (`notice/Notice.jsx`)
 One low sheet of ink at the bottom that says what is measured, with two buttons alike: to say no is as easy as to say yes. It is on every page of the site. On a low window (780 px or less) the closing brings its hands closer, so that the form and its button are in sight with it.
@@ -542,7 +556,7 @@ One low sheet of ink at the bottom that says what is measured, with two buttons 
 | **From the phases to the fields: the landing** | When the row gets to 74 % of the screen, the blocks of the three symbols leave by themselves. Each one flies in an arc, turns to the front and lands on its place of a field: 54 to a field, 216 in all | .78 s each, the last one leaves at .72 |
 | | Where it lands it opens into a tile, first pale and then its field's colour. With the last one the fields are whole and the drawings come out | .42 s; 1.9 s from the first block to the last tile |
 | | Going back up, when the row is under 86 % of the screen, it is undone | nearly twice as fast |
-| **A field opens** | It grows to take the row with a wave of light from where it was pressed, and the others close to strips. The pieces of its drawing go to the large place, and the other three come out of it | a spring, about .7 s; the pieces, .72 s each and .34 s between the first and the last |
+| **A field opens** | It grows to take the row with a wave of light from where it was pressed, and the others close to strips. The pieces of its drawing go to the large place, and the other three come out of it | a spring with no bounce, about .7 s; the pieces, .72 s each and .34 s between the first and the last |
 | **Its words** | They come in when the pieces have gone by | from .45 s to .7 s after the press |
 | **A shut field** | It goes from one of its four drawings to the next, the pieces of one becoming the other. It waits while the pointer is over it | every 7.5 s, and never two fields at once |
 | **A drawing at work** | It tells its characteristic and begins again | 3 to 11 s each |
@@ -554,10 +568,10 @@ One low sheet of ink at the bottom that says what is measured, with two buttons 
 | | From one industry to another the tiles cover the products (2300 px per second), show the new one and open again | .34 s covered |
 | **A rich product** | Something happens, it is worked out, there is a proposal, a hand accepts it and what comes of it is there | 12.5 to 14.8 s each. One case, four of them |
 | **The sheets of the blueprint** | They are dealt on the table and take turns at the front | 5.2 s each |
-| **The discs** | They fall, settle and the third one opens by itself | 1.7 s to fall; it opens at 2.1 |
+| **The discs** (on no page) | They fall, settle and the third one opens by itself | 1.7 s to fall; it opens at 2.1 |
 | **Night falls** | It grows out of the middle of the light ground, and both hands come in | as the closing gets to the screen |
 | **The symbol of the closing** | Each letter that is written puts blocks in it and brings the hands nearer. On sending they touch it and it lights up whole | as it is written; then 1.9 s, and on to the page of thanks |
-| **The hill of the footer** | It rises out of the night of the closing, with a small settle, and its blocks come out from the mark to both sides | once, when it is seen |
+| **The hill of the footer** | It rises out of the night of the closing and brakes softly, and its blocks come out from the mark to both sides | 1.1 s, once, when it is seen |
 | **The light of the mark** | Each time its animation makes it whole, a light goes down the hill, along its rim and through the letters of the word | at 1.6 s of every loop of 6; 640 px a second |
 | **The robot reads the plan** | It taps the five pieces of the symbol that lies down, one by one, and each one answers | as the page brings the phases |
 | **The robot builds** | It takes a piece from the plan, carries it and fits it, from the lowest one up | 1 s each; five in all |
@@ -571,19 +585,20 @@ One low sheet of ink at the bottom that says what is measured, with two buttons 
 - **The wrist leads.** From one pose to the next the wrist goes first and the fingers come after it, as in any arm that moves. All at once, a hand is a puppet.
 - **A hand leaves with the page.** If somebody goes on before the robot has finished, it goes out of the picture with whatever it had in its hand. It is never left over the next scene.
 - **What has weight gives the same answer on every screen.** A block that is pressed and a hand that swings are springs worked out exactly (`createWeights`, `blocks.js`), so they do the same at 30 pictures a second as at 144.
+- **It Brakes, It Never Bounces.** Everything gets to its place once and stays: the springs are at their critical point and what grows goes to its size and no further (`brake`, in `services/fields/scenes/move.js`). Something that goes past its place and comes back is a toy, and this is the work of a company. DESIGN.md already asked for it; since 2026-12-30 the code does it too.
+- **Nothing fades in because it has been scrolled to.** What comes is what tells something: a hand, a block that lands, ink that is printed, a wall that turns over, the night. A title, a list and a form are there from the start. The words over a pinned scene change in place, because it is their turn; the ones of the integrations wait for their card to be there.
 - **The blocks fly with luck.** Each has a number of its own that decides when it leaves and how high it goes, so a crowd of them never moves as one. In a straight line they looked as if they were dragged; in an arc they are thrown. They ease in and out, tumble once, and land flat. From the panel on they go in order, side by side (The No Crossing Rule). What the scroll moves goes with `smooth(0, 1, way)`. The base's `easeInOut` is steeper, four times as fast half way, and applied twice, or to a flight that the page moves, the blocks jump: no block goes over 4 % of the screen while the page goes on by .5 % of it.
 - **The words do not move.** They change in place or stand still.
 
 ### The way from one section to the next
-**The Handover Rule.** A section begins with what the last one left on the screen. The touch lets the blocks go, and the blocks become the next thing; the panel that was tapped falls, breaks in three and is three plans; the blocks of those three land and open into four fields; the light of day comes up from under the fields with their four colours; the discs of the results fall to be the questions. If the last picture has to fade out before the next one starts, the transition is not designed yet.
+**The Handover Rule.** A section begins with what the last one left on the screen. The touch lets the blocks go, and the blocks become the next thing; the panel that was tapped falls, breaks in three and is three plans; the blocks of those three land and open into four fields; the light of day comes up from under the fields with their four colours; the pictures of the results are printed over the paper of the industries, and with the same dots night falls. If the last picture has to fade out before the next one starts, the transition is not designed yet.
 
-**The One Dot Rule.** From the industries to the footer the thread is a dot of ink. It prints the results, it is what falls out of them to be the four questions, and it grows until it is the night of the closing. *Why:* on 2026-12-29 *«asegurate de que haya una buena animacion de transicion entre secciones»*. The first half of the page is joined by the blocks of the symbol, and the second had three light sections one under another with nothing between them. One thing that changes size says that it is the same page; three effects would have said the contrary.
+**The One Dot Rule.** From the industries to the footer the thread is a dot of ink. It prints the pictures of the results, it fills with Volt the disc of the one somebody is on, and it grows until it is the night of the closing. *Why:* on 2026-12-29 *«asegurate de que haya una buena animacion de transicion entre secciones»*. The first half of the page is joined by the blocks of the symbol, and the second had light sections one under another with nothing between them. One thing that changes size says that it is the same page; three effects would have said the contrary.
 
 | From, to | What happens | Values |
 | :--- | :--- | :--- |
-| **Industries, results** | The cards come up as blank sheets and each one is printed when it is seen: the dots grow from one side to the other until the picture is there | 1.25 s a card, 0.12 s between one and the next (`results/moving/reel.js`) |
-| **Results, questions** | The discs behind the four lowest pictures turn into the four colours of the questions, come off the paper and fall, in front of everything, to where the questions are. The words of each are said when it lands, and the results print their discs again | They wait 0.42 s, 0.09 s apart; a fall is of 0.78 s (`questions/weight.js`). They are handed over in `pass.js`: neither section knows the other. If the results are not in sight, or were not printed, the discs fall from above, as before |
-| **Questions, closing** | The night falls printed: black dots that grow from the middle of the edge outwards until there is no paper left. The edge stays printed, 76 to 116 px of it, over the light ground | 1.7 s (`closing/dusk.js`). The hands and the symbol come in while it falls, and the words 0.75 s after it begins |
+| **Industries, results** | The cards are there from the start, with their words, and each picture is printed when it is seen: the dots grow from one corner to the other until it is there | 1.25 s a card, 0.12 s between one and the next (`results/moving/reel.js`) |
+| **Results, closing** | The night falls printed: black dots that grow from the middle of the edge outwards until there is no paper left, and in them are the words. The edge stays printed, 76 to 116 px of it, over the light ground | 1.7 s (`closing/dusk.js`). The hands and the symbol come in while it falls; the words do not come: the night uncovers them |
 | **Closing, footer** | The hill rises out of that same night, and the light of the mark goes down it | As it was |
 
 **The Once Rule.** Each of these is played once, by time, when the section comes into the window, and never with the scroll. Going back up finds everything done. Whoever comes in by an address further down, goes by very fast or does not want motion finds the end of it, and nobody waits for a transition to read. When it is over it is not painted any more: the canvas of the night keeps only the strip of its edge, still (a test counts the pictures: at first it went on being painted for ever, and nobody would have seen it).
@@ -624,7 +639,7 @@ Over a phase, the light goes to it and it does its work again; a press on it, or
 | .15 | The board begins to fall. It goes as whatever falls: `1 − t^2.3` |
 | .42 | The finger lets it go. Until then it is on the block, about 3 mm into it at the most, as in any press |
 | .42 to .69 | The title comes on, where the words of the panel were. On a tall screen it waits until it is over the board |
-| .76 | It is on the floor. From here the clock takes it: the blow, a bounce of 5 % and the break |
+| .76 | It is on the floor. From here the clock takes it: the blow and the break. It does not bounce |
 
 - **It is rigid, and turns on its own foot.** In the first version it bent as paper does. A board of blocks is heavy, and a thing that bends has no weight. Whoever looks goes up a little and round it meanwhile, and that takes it from standing to lying in one move.
 - **It breaks by a crooked line** (`CRACK`, in `phases/light/plan.js`) into 68, 68 and 82 blocks, that is a symbol each and, for the last one, its base. The three come apart first and slide after, so that no tooth goes through another: there is never less than .02 of a block between them.
@@ -658,6 +673,8 @@ Measured at the nine sizes: nothing written is under 4.5:1 (5.9:1 at its weakest
 ### «Integraciones con sus sistemas»: «Horizonte»
 **1. Horizonte** (chosen) (`integrations/calm/`, and `ways/horizon.js` for the way in), at `/lab/encuentro/integraciones/1`. Chosen on 2026-12-27, in light, and approved on the 28th (*«Excelente como quedo integraciones, me gusta»*). It comes up as the edge of a planet: a hair of light with the four colours of the fields, that opens and gets straight until it is day (`#eceee6`). It goes at the pace of who looks: it waits with the circuit laid until the symbol is in sight, and who arrives by an address or by the menu finds it done.
 
+Over it there is only its title. What was said under it, the names of the systems and of what is made, is read in the drawing itself. In its place, under the plate of the symbol, where all the data go through, is the answer to what everyone asks there: *Todo corre dentro de su tenant de Microsoft. Sus datos no se comparten con modelos públicos de IA.*
+
 **What is made at the ends has to be understood.** Each system has its own three (*«que muestren tableros, distintas apps y distintos agentic flows de acuerdo a cada hover sobre cada sistema»*), and no two of the eighteen are laid out alike:
 
 | | The board (`boards.js`) | The app (`apps.js`) | The agent (`flows.js`) |
@@ -673,7 +690,7 @@ Measured at the nine sizes: nothing written is under 4.5:1 (5.9:1 at its weakest
 
 They tell one story at the same time (`turn.js`), and there is still nobody's figure in them (The Mechanism Rule): no scale, no amount and no month.
 
-**The paper kit** (`encuentro/paper/`) is what they are all drawn with: a drawing is a function of the second it is at that gives back a list of shapes (`sheet.js`), the letters are measured before they are written (`type.js`), and the parts are the same everywhere: icons of one stroke, white cards, chips, a pointer, a phone and a tablet (`parts.js`, `charts.js`, `icons.js`). Nothing written in them is under 11 px on any screen.
+**The paper kit** (`encuentro/paper/`) is what they are all drawn with: a drawing is a function of the second it is at that gives back a list of shapes (`sheet.js`), the letters are measured before they are written (`type.js`), and the parts are the same everywhere: the icons of the site, white cards, chips, a pointer, a phone and a tablet (`parts.js`, `charts.js`). Nothing written in them is under 11 px on any screen.
 
 **The symbol is a live 218-block nucleus (`integrations/calm/engine.js`).** On its dark ink plate (`#0e110c`), the 218 blocks no longer pulse uniformly: as each accelerated packet of the active system hits the calibrated entry port, the intake blocks briefly absorb the active system's colour, a directional processing wave sweeps from emerald through Volt (`#c6ff34`) to warm white (`#fbffe6`), and the three exit ports pulse Volt into Reports, Apps and Agents. When a saved or approved check races back along its luminous Volt trail, a reverse shockwave sweeps across the 218 blocks before landing on the originating system card. Going over any of the three cards at the right puts it before the other two; what can be pressed are the six systems.
 
@@ -705,9 +722,9 @@ The four headlines and their texts were approved on 2026-12-27. The sixteen sent
 **The board of ten ideas** (`/lab/encuentro/industrias`, `encuentro/industries/`) has the mockups of the home of before in ten frames. It is only of the lab, and it is there still. In it the mockups take these colours by **The Daylight Paper Stage Rule**: paper `#f1f3ee` and white cards, ink `#0c110d`, emerald `#0b7444` for what goes well, a graphite `#0e110c` edge on tablets and phones, and Volt on the one action of each screen.
 
 ### «Lo que cambia en su empresa»: «Tinta animada»
-**1. Tinta animada** (chosen) (`results/moving/`), at `/lab/encuentro/resultados/1`. On 2026-12-28 the figures went out because they were not real, and that same day the client asked for a bento in their place. Twelve were made in three rounds: five in full colour, that were *«demasiado saturados»*; five in one tone, of which two were kept; and those two again. On 2026-12-29: *«Me quedo con Tinta animada, borra los otros bentos»*. The other eleven were deleted; where their copy is, in [BRIEF.md](components/lab/BRIEF.md), point 6 quater.
+**1. Tinta animada** (chosen) (`results/moving/`), at `/lab/encuentro/resultados/1`. On 2026-12-28 the figures went out because they were not real, and that same day the client asked for a bento in their place. Twelve were made in three rounds: five in full colour, that were *«demasiado saturados»*; five in one tone, of which two were kept; and those two again. On 2026-12-29: *«Me quedo con Tinta animada, borra los otros bentos»*. The other eleven were deleted; where their copy is, in [BRIEF.md](components/lab/BRIEF.md), point 6 quater. On 2026-12-30 the bento was a list for a few hours, because a tool that looks for the habits of a template said so, and it came back the same day: *«sí quiero que lo mantengas, me parece un falso trigger de slop»*. It is not to be taken apart again.
 
-It says six things (`words/encuentro-results.js`), and each one was already said by the site: one figure for everyone, nobody copies data by hand, an agent that does the task, the team uses it from the first day, in production in 2 to 8 weeks, and the data stay in the tenant. Each has a scene of 2.8 s printed live in black dots, that does what its words say: a slab with a ball on it brings three bars to one height; sheets go by themselves from one pile to the other; the finger of the robot ticks the tasks that come; the hand of the person presses the button and it answers; a calendar goes from two weeks to eight; a ball tries to leave the padlock and cannot. The disc behind is filled with Volt, dot by dot, from where the pointer came in. It carries no sample data and no figure of anybody.
+It says six things (`words/encuentro-results.js`), and each one was already said by the site: one figure for everyone, nobody copies data by hand, an agent that does the task, the team uses it from the first day, in production in 2 to 8 weeks, and the data stay in the tenant. Each has a scene of 2.8 s printed live in black dots, that does what its words say: a slab with a ball on it brings three bars to one height; sheets go by themselves from one pile to the other; the finger of the robot ticks the tasks that come; the hand of the person presses the button and it answers; a calendar goes from two weeks to eight; a ball tries to leave the padlock and cannot. The disc behind is filled with Volt, dot by dot, from where the pointer came in. Each card says its advantage with an example (*Ventas y finanzas abren reportes distintos y ven la misma cifra.*), short enough to leave the picture its room at any width. It carries no sample data and no figure of anybody.
 
 **The Still Until Touched Rule.** Once they are printed, nothing in the results moves by itself. Every picture is finished; the one that has the pointer over it (or a finger, that taps it) plays its scene (`useHover.js`, `quiet.js`, that paints only while something changes). *Why:* *«las animaciones deberian de hacerse solo con el hover para no marear al usuario»*. It also means that whoever never touches it has lost nothing. The scenes begin and end in the same picture, so while the pointer stays on a card its scene waits 0.9 s and is played again. When the pointer leaves, it goes back to rest.
 
@@ -715,19 +732,30 @@ It says six things (`words/encuentro-results.js`), and each one was already said
 
 **The Printed Film Rule.** The scenes are worked out beforehand, in space, with the hands of the site, and kept as films in greys: above, the tone; below, what of it is solid. The dots are printed over them in the page (`reel.js`), at the size of the screen of whoever looks, so the ink is as sharp as the letters and never a video with dots in it. *Why:* a film with the dots already in it goes soft at any other size, and weighs several times more.
 
-Ink `#0a0b08` on `#ffffff`, the disc `#e4e7dc`. Dots at 45°, 3 px apart (2.5 on a phone), in step with the points of the screen so that they make no bands. Films of 448×896 at 30 pictures a second, 84 pictures, from 33 to 120 kB each, 315 kB in all, that are fetched when the section is near; at rest, `moving.webp` (92 kB). On a phone the first card is 448 px high and the others 208. The section is 900 px high at 1440×900, 1068 at 1920×1080 and 1794 on a phone of 390×844.
+Ink `#0a0b08` on `#ffffff`, the disc `#e4e7dc`. Dots at 45°, 3 px apart (2.5 on a phone), in step with the points of the screen so that they make no bands. A hand that comes in by an edge ends in dots that get smaller, never in a cut. Films of 448×896 at 30 pictures a second, 84 pictures, from 33 to 120 kB each, 315 kB in all, that are fetched when the section is near; at rest, `moving.webp` (92 kB). On a phone the first card is 448 px high and the others 208. From 1180 px down the pictures of the wide cards take 72 % of their height and not 86, because the words need more lines.
 
 **Nothing is painted behind the page.** The hands of the opening stay in one picture that is stuck behind all of it. They stopped only once the four fields were over them, and whoever came by an address further down, or by the menu, never made that happen: the scene went on being painted under everything. Since 2026-12-29 it also rests when the row of fields has gone up off the screen (`past`, in `services/fields/landing.js`), and going back up to it finds the fields finished.
 
 ### What was proposed before: «El blueprint»
 *«creo que va a ser mejor eliminarla, quiero que me sugieras una seccion de reemplazo […] ya que las cifras mostradas no son reales»* (2026-12-28). The section of the figures is not in this site, nor in its menu.
 
-**1. El blueprint** (`blueprint/`), at `/lab/encuentro/blueprint/1`. The first thing that whoever writes receives: the document that the site already promises in 5 business days. Its four sheets are on the table, *Su plataforma, hoy*, *Qué la frena*, *Qué construir* and *Alcance e hitos*, and each one can be read. The bento took its place, so it is on no page. It is kept until the client says whether to use it somewhere else or to delete it, and whether these are the sheets that are really handed over.
+**1. El blueprint** (`blueprint/`), at `/lab/encuentro/blueprint/1`. The first thing that whoever writes receives: the document that the site already promises in 5 business days. Its four sheets are on the table, *Su plataforma, hoy*, *Qué la frena*, *Qué construir* and *Alcance e hitos*, and each one can be read. «Tinta animada» took its place, so it is on no page. It is kept until the client says whether to use it somewhere else or to delete it, and whether these are the sheets that are really handed over.
 
 **The True Or Nothing Rule.** Nothing on this site says that something happened if it cannot be shown to whoever asks: no percentage, no number of clients, no testimony. In its place goes something that the visitor can check: what they get, when, and what it looks like. *Why:* the person who signs asks where a figure comes from, and one that has no answer takes away the trust that all the rest has earned. When there is a case with the client's name and permission, it goes here.
 
-### «Preguntas frecuentes»: «Cuatro discos»
-**1. Cuatro discos** (chosen) (`questions/`), at `/lab/encuentro/preguntas/1`. Chosen on 2026-12-28 among three prototypes (*«Para preguntas me quedo con discos»*). Each question is a disc with weight. They fall, out of the pictures of the results, and one opens by itself. The one that is open grows until its answer fits, and pushes the others away.
+### The questions, answered where they come up
+Since 2026-12-30 the page has no section of questions. Each of the four was asked because something was missing in the place where one thinks of it, and there it is said now:
+
+| The question | Where it is answered |
+| :--- | :--- |
+| What Power Platform is | Under the title of the services: *Cuatro productos, los mismos datos.* The four fields say the rest |
+| How NeuralBI is not like other firms | Under «Por qué NeuralBI» |
+| How long a project takes | Under «Cómo entregamos, en tres fases» |
+| Whether the data are safe | In the integrations, under the plate that all of them go through |
+
+**The Answered In Place Rule.** A doubt is answered where it comes up, in the sentence that is read there. If a list of questions seems to be needed, a section is not saying what it should.
+
+**1. Cuatro discos** (`questions/`), at `/lab/encuentro/preguntas/1`, on no page and kept. Chosen on 2026-12-28 among three prototypes (*«Para preguntas me quedo con discos»*). Each question is a disc with weight. They fall and one opens by itself. The one that is open grows until its answer fits, and pushes the others away.
 
 What is written in the search makes the disc that has more to do with it grow, and Enter opens it. If none does, *Escríbanosla* takes the question to the form of the closing, already written. The questions and answers are the published ones (`t.faq`); the short names and the words of the search are new (`words/encuentro-questions.js`).
 
@@ -735,6 +763,8 @@ What is written in the search makes the disc that has more to do with it grow, a
 
 ### «Cierre y formulario»: «Se tocan»
 **1. Se tocan** (chosen) (`closing/`), at `/lab/encuentro/cierre/1`. Chosen on 2026-12-28 (*«para el cierre y formulario me quedo con se tocan»*). It ends as it began. Night falls over the light ground, printed in dots, and the two hands of the opening come in with the symbol between them, with only its middle lit. What the visitor writes puts its blocks, from the middle out, and brings the hands nearer. On sending, both touch it and it lights up whole.
+
+Its words say what the opening does not: what whoever writes receives and when. *En 5 días hábiles tiene el blueprint de su proyecto.* The form stands on the black itself, with no box around it.
 
 **The Same Hands Rule.** The hands are the ones of the opening, alive: the same engine, skin, dots and light (`world.js`, `closing/meet.js`, `closing/fill.js`), and the light of the symbol falls on them as it fills up. *Why:* until 2026-12-28 they were two pictures that moved, and it showed: *«Mejora el look visual de los brazos en la parte del formulario, no se ven igual de bien que en el hero ni en la otra seccion»*. It is the one place after the phases with the scene in space, and it does not move with the scroll. The pictures are only for where there is no graphics card. The words, the fields and the errors are the published ones (`t.footerCta`), and it goes to the same address and to the same page of thanks.
 
@@ -747,7 +777,7 @@ What is written in the search makes the disc that has more to do with it grow, a
 | :--- | :--- | :--- |
 | **The hill** | Its curve | It rises over the ground of the closing itself, with no band between the two; it is printed with the blocks of the symbol, and has a rim of light that is strongest at its top |
 | **The living mark** | Its animation, at the top of the hill | It is larger and sits on the hill, and where it comes apart its shape stays there, quiet, so the top is never empty. Each time it is whole, its light goes down both sides |
-| **The columns** | Every link, to the same place (a test compares them) | Larger letters, with the logos of the products, and an arrow only on what leaves the site |
+| **Where to go** | Four columns: twelve guides of Microsoft, the legal pages, the mail and LinkedIn | One line: the legal pages, the mail and LinkedIn (2026-12-30) |
 | **The word at the end** | NeuralBI, from side to side | It is drawn by a line when it is seen, and is full of blocks: the light of the mark ends its way there, and the pointer lights the ones it goes over |
 
 ### The whole page
@@ -863,3 +893,28 @@ The vocabulary already built, to reuse before inventing: the poses (all of them 
 - **Don't** cross two lines, nor end one in an arrow: what joins two things comes out of one and gets into the other.
 - **Don't** put a word over a hand, or a hand over a word.
 - **Don't** write a result, a number of clients or a testimony that nobody can check.
+
+---
+
+## 11. The seventeen habits of a template
+
+*«En mi web hay 17 problemas de diseño. Arréglalos uno por uno, sin tocar nada más»* (2026-12-30). They are what a page has when nobody has decided it. None of them comes back without a reason written here.
+
+| | What there was | What there is |
+| :--- | :--- | :--- |
+| 1 | An arrow in every button | None. One only where a link leaves the site |
+| 2 | The same header over every section | No two in a row are laid out alike (section 4) |
+| 3 | A tick before a sentence | An example of what somebody does. In an app that is drawn, a tick is a task that is done |
+| 4, 11 | The results as a bento of six cards | **It stays**, because the client wants it: *«me parece un falso trigger de slop»*. It is the only grid of cards of the page |
+| 5 | A section of questions | Each answer is where the doubt comes up (The Answered In Place Rule) |
+| 6 | The same round corners in every box | The Pressed Is Round Rule |
+| 7 | A closing that repeated the opening, with its form in a box | What whoever writes receives, and when; the form on the black itself |
+| 8 | Logo, links in a pill, button | The links at the left, the logo on the axis, and no button while the one of the opening is in sight |
+| 9 | (It did not have it.) A colour is always the one of a product or a system | The same |
+| 10 | Springs that went past their place | It Brakes, It Never Bounces |
+| 12 | Icons of a library | The Own Icon Rule |
+| 13 | Words and lists that faded in | Only what tells something moves |
+| 14 | A headline nearer to what was over it | The Title Belongs Below Rule |
+| 15 | Three deep tones that leaned to violet | Pink and blue, the ones of their logos |
+| 16 | Four columns of links | One line |
+| 17 | Volt also where it said nothing | Volt is the colour of the logo and stays: the button, the symbol, what is alive. Another colour for the company is a decision of who owns it |

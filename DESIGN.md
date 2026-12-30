@@ -270,7 +270,7 @@ While they load, the text is drawn in a system face adjusted to take the same ro
 
 **The Section Title Rule.** Every section title is set at `--type-h2` (`clamp(2rem, 1.2rem + 2.2vw, 3rem)`), always a step under the hero's h1 (on the live site: 48px against 63px at 1440, 42 against 45 at 1024, 32 against 39 on a phone). A section title never outgrows the page's headline (the Arsenal's had reached 95px). Every one of them starts on the left line of the container; only a moment that declares something and heads no content (the hero) may be centred.
 
-**The Plain Names Rule.** A heading or a navigation label names what the section holds: Why NeuralBI, Power Platform services, How we deliver, Integrations with your systems, Solutions by industry, Results, Frequently asked questions. The navigation follows the page's order (Services, Process, Integrations, Industries, Results). No metaphors (Manifesto, Arsenal, Protocol, Verticals) and no jargon (seamless, cognitive, zero friction, orchestrated, surgically precise, applied intelligence); a test scans both languages for it. Spanish addresses the reader as *usted* everywhere.
+**The Plain Names Rule.** A heading or a navigation label names what the section holds: Why NeuralBI, Power Platform services, How we deliver, Integrations with your systems, Solutions by industry, Results. The navigation follows the page's order (Services, Process, Integrations, Industries, Results). No metaphors (Manifesto, Arsenal, Protocol, Verticals) and no jargon (seamless, cognitive, zero friction, orchestrated, surgically precise, applied intelligence); a test scans both languages for it. Spanish addresses the reader as *usted* everywhere.
 
 **The Light-on-Dark Breathing Rule.** Because light text on pure black visually bleeds slightly, body text (`--color-ink-2`) must always carry a minimum line-height of `1.6` and letter-spacing between `0` and `0.01em` to prevent typographic crowding.
 
@@ -572,7 +572,7 @@ Measured on the production build of the home before this one, 2026-11-09: its fi
 - **Do** test all copy and form fields against the mandatory automated test suite before committing code.
 
 ### Don't:
-- **Don't** use cream, beige or sand backgrounds. A light one, only where a site has chosen it and says so in its own file: in «Encuentro», from the integrations to the questions.
+- **Don't** use cream, beige or sand backgrounds. A light one, only where a site has chosen it and says so in its own file: in «Encuentro», from the integrations to the results.
 - **Don't** fall back to corporate IT consulting clichés (e.g., stock photos of handshakes, vague arrows, Accenture-style blue-gradient swooshes).
 - **Don't** use standard Bootstrap or uncustomized Tailwind defaults.
 - **Don't** splash neon colors indiscriminately across borders, backgrounds, and paragraphs.
@@ -598,7 +598,7 @@ Measured on the production build of the home before this one, 2026-11-09: its fi
 
 **Made one at a time, since 2026-12-24.** *«Primero desarrollemos bien esta opción antes de pasar a la siguiente.»* «Encuentro» goes first, from the opening to the form. The other four prototypes, «Señal», «Plano», «Norte» and «Área», were deleted that day at the client's request; a copy is kept outside the repository ([BRIEF.md](components/lab/BRIEF.md), point 8).
 
-> **Status, 2026-12-29: «Encuentro» is the home.** `app/page.jsx` shows `components/lab/encuentro/Site.jsx`, `/encuentro` leads to it, and each section can be seen alone at `/lab`. The versions that were not chosen were deleted that day at the client's request, with a copy outside the repository; «El blueprint» stays in the workshop, on no page. What was chosen, and why, is in [BRIEF.md](components/lab/BRIEF.md).
+> **Status, 2026-12-30: «Encuentro» is the home, and is live.** `app/page.jsx` shows `components/lab/encuentro/Site.jsx`, `/encuentro` leads to it, and each section can be seen alone at `/lab`. The versions that were not chosen were deleted that day at the client's request, with a copy outside the repository; «El blueprint» stays in the workshop, on no page. What was chosen, and why, is in [BRIEF.md](components/lab/BRIEF.md).
 >
 > | Section | What was chosen |
 > | :--- | :--- |
@@ -608,8 +608,8 @@ Measured on the production build of the home before this one, 2026-11-09: its fi
 > | Servicios en Power Platform | «Cuatro campos» |
 > | Integraciones con sus sistemas | «Horizonte», in daylight |
 > | Soluciones por industria | «Un caso» |
-> | Lo que cambia en su empresa | «Tinta animada», with no figures: the ones there were not real |
-> | Preguntas frecuentes | «Cuatro discos» |
+> | Lo que cambia en su empresa | «Tinta animada», a bento with no figures: the ones there were not real |
+> | Preguntas frecuentes | In no section since 2026-12-30: each one is answered where it comes up. «Cuatro discos» is kept in the workshop |
 > | Closing and form | «Se tocan», with a footer of its own |
 >
 > The options of each section are talked over before anything is built.
@@ -640,7 +640,7 @@ Measured on the production build of the home before this one, 2026-11-09: its fi
 
 **The Own Drawing Rule.** Each section is designed for its site, from nothing, starting from that site's idea. No `site` prop, no theme, no section component that changes skin. The check: if one could be got from another by changing the picture and the colours, one of them has not been designed yet.
 
-**The Same Promise Rule.** Whoever sees one site must be able to talk to whoever saw another. A claim, a figure or a deadline is never in one of them only, and the order of the sections is the same, so a link to a section, or to a product (`#powerApps`), works in all of them. **The order of the new sites**, since 2026-12-26: why NeuralBI, how we deliver, Power Platform services, integrations, industries, results, questions and the form.
+**The Same Promise Rule.** Whoever sees one site must be able to talk to whoever saw another. A claim, a figure or a deadline is never in one of them only, and the order of the sections is the same, so a link to a section, or to a product (`#powerApps`), works in all of them. **The order of the new sites**, since 2026-12-26: why NeuralBI, how we deliver, Power Platform services, integrations, industries, results and the form. The questions had a section of their own until 2026-12-30; since then each answer is said where the doubt comes up, and a new site has to say the four of them too.
 
 **The Own Bundle Rule.** A visitor downloads one site. No site's folder imports from another's, and `base/` imports from none; a test guards it.
 
@@ -704,6 +704,6 @@ Measured on the production build of the home before this one, 2026-11-09: its fi
 3. **Volt** measured: the 10 % Volt Rule counts bright Volt, not everything green.
 4. **Keyboard, reduced motion and no GPU** (`--use-angle=swiftshader --enable-unsafe-swiftshader`), each with its own capture. The Tab key goes down the page and back up: what has the focus is always seen, and the page stays where it is from one name to the next when both are on the screen. A name that comes on with its section takes the page there (`arrive.js`), and what cannot be read cannot be pressed (`captions.js`). With reduced motion the changes are looked at too, not only the pictures: in steps of a tenth of a screen, coming in and going out. And the finished stills painted by three engines (`--use-angle=d3d11`, `gl` and `vulkan`, the last two being what phones and Linux paint with): if more than one pixel in a hundred changes, something in a shader has no single answer. Look at where they change: the edges of the small letters on a sheet do not count, because each card softens a texture in its own way.
 5. **Addresses.** Every `#address` of the section is followed at the nine sizes: when the page stops there, what it names is whole on the screen and nothing else is written over it. How high that is, each one says with `scroll-margin-top`. The pages with a fixed header keep 100px over every address (`app/globals.css`); the header of these ones never comes back by itself when the page goes to an address, so they do without them (`Base.module.css`), or whatever is at the top of the screen would count as covered and the page would move to show it. Each one is also opened directly ten times or more, at full speed: when Next wakes before the first picture is painted, the browser forgets where it was going, and some visits, about one in ten, stayed at the top (`base/useAddress.js` takes it there).
-6. **Weight.** A site's first load stays under 200 kB of JavaScript, as `next build` reports it (8 kB of a workshop page's are the workshop's own). «Encuentro», whole, is over it: 212 kB on 2026-12-29, because the code of its nine sections comes with the page. What the first visit downloads in all went down, though, from 745 to 625 kB. The first thing to take out is the code of the sections after the industries. What is below the first two screens follows The Lazy Drawing Rule. Where all the page is one picture, the engine of each section after the opening is a chunk of its own: it is asked for when the opening has been on the screen for three seconds or the page has left it, whichever is first (`late.js`), and no page imports it (`test/lab/late.test.jsx`).
+6. **Weight.** A site's first load stays under 200 kB of JavaScript, as `next build` reports it (8 kB of a workshop page's are the workshop's own). «Encuentro», whole, is over it: 209 kB on 2026-12-30, because the code of its eight sections comes with the page. What the first visit downloads in all went down, though, from 745 to 625 kB. The first thing to take out is the code of the sections after the industries. What is below the first two screens follows The Lazy Drawing Rule. Where all the page is one picture, the engine of each section after the opening is a chunk of its own: it is asked for when the opening has been on the screen for three seconds or the page has left it, whichever is first (`late.js`), and no page imports it (`test/lab/late.test.jsx`).
 7. **Tests** in `test/lab/`, and the whole suite, green.
 8. **A real phone**, Firefox and Safari before anything ships. Up to 2026-12-29 the home has only been checked in a desktop computer's Chrome, at phone sizes too.

@@ -5,12 +5,10 @@ const N = 4;
 const [STEP, AIR] = [1 / 240, 3];
 /** How long they take to fall, in seconds. From then on they only go to their places. */
 const FALLS = 1.7;
-/** Those that come from the pictures of the results wait a little, taking their colour, and go one after another, in seconds. */
-const [WAITS, APART] = [0.42, 0.09];
 /** What a disc takes to come down, and then for what it says to be seen, in seconds: a text that falls is not read. */
 const [COMES, SAYS] = [0.78, 0.35];
-/** On a phone the pictures they leave are hardly seen any more, so they wait less; and they come from further up. */
-const [SOONER, FURTHER] = [0.45, 0.3];
+/** On a phone they come from further up. */
+const FURTHER = 0.3;
 /** From how much on, of 1, a question has to do with what was written. */
 const LIKE = 0.45;
 
@@ -51,16 +49,15 @@ export function placesOf({ w, h, open, scores }) {
  */
 export function createWeight({ paint, still = false }) {
   let [w, h, open, scores, sizes, run, last, time, held, over] = [0, 0, -1, null, null, 0, 0, FALLS, null, -1];
-  let [on, falls, landed] = [true, FALLS, null];
-  const discs = Array.from({ length: N }, () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, wait: 0, from: 0, said: 1, to: { x: 0, y: 0, r: 0 } }));
+  let on = true;
+  const discs = Array.from({ length: N }, () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, from: 0, said: 1, to: { x: 0, y: 0, r: 0 } }));
   const show = () => discs.forEach((one, i) => paint(i, one, sizes));
   const settle = () => { discs.forEach((one) => Object.assign(one, one.to, { vx: 0, vy: 0, vr: 0, said: 1 })); show(); };
 
   function step(dt) {
-    const falling = time < falls;
+    const falling = time < FALLS;
     discs.forEach((one, i) => {
       if (one.said < 1) one.said = clamp((time - one.from - COMES - (sizes.tall ? FURTHER : 0)) / SAYS);
-      if (one.wait > 0) { one.wait -= dt; return; }
       const { to } = one;
       const more = over === i && open !== i && !held && !sizes.tall ? 6 : 0;
       one.vr += ((to.r + more - one.r) * 150 - one.vr * 17) * dt;
@@ -82,7 +79,7 @@ export function createWeight({ paint, still = false }) {
           const [dx, dy] = [b.x - a.x, b.y - a.y];
           const far = Math.hypot(dx, dy) || 1;
           const over2 = a.r + b.r + AIR - far;
-          if (over2 <= 0 || a.wait > 0 || b.wait > 0) continue;
+          if (over2 <= 0) continue;
           const [ux, uy] = [dx / far, dy / far];
           // The lighter one gives way more, and the one that is held does not.
           const wa = held?.i === i ? 0 : held?.i === k ? 1 : b.r / (a.r + b.r);
@@ -94,18 +91,15 @@ export function createWeight({ paint, still = false }) {
       }
     }
   }
-  const rests = () => !held && time >= falls && discs.every(({ x, y, r, vx, vy, vr, to }) => Math.abs(vx) + Math.abs(vy) + Math.abs(vr) < 1.2 && Math.abs(x - to.x) + Math.abs(y - to.y) + Math.abs(r - to.r) < 8);
+  const rests = () => !held && time >= FALLS && discs.every(({ x, y, r, vx, vy, vr, to }) => Math.abs(vx) + Math.abs(vy) + Math.abs(vr) < 1.2 && Math.abs(x - to.x) + Math.abs(y - to.y) + Math.abs(r - to.r) < 8);
   const tick = (now) => {
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
     last = now;
     time += dt;
     for (let left = dt; left > 1e-6; left -= STEP) step(Math.min(left, STEP));
     show();
-    if (time >= falls) land();
     run = rests() ? 0 : requestAnimationFrame(tick);
   };
-  /** They have come down, or do not have to any more. */
-  const land = () => { const say = landed; landed = null; say?.(); };
   const wake = () => {
     if (!sizes) return;
     if (still) { settle(); return; }
@@ -115,20 +109,13 @@ export function createWeight({ paint, still = false }) {
 
   return {
     /** The place has another size: they are there at once. */
-    fit(width, height) { [w, h] = [width, height]; sizes = sizesOf(w, h); aim(); if (time >= falls || still) settle(); return sizes; },
+    fit(width, height) { [w, h] = [width, height]; sizes = sizesOf(w, h); aim(); if (time >= FALLS || still) settle(); return sizes; },
     set(next, marks) { [open, scores] = [next, marks]; if (!sizes) return; aim(); wake(); },
-    /**
-     * They get to their places by their own weight, one after another: from over the section or, with `starts`, each one from there and as big as it is there.
-     * Once they have come down, `then` is called.
-     */
-    fall(starts, then) {
+    /** They get to their places by their own weight, one after another, from over the section. */
+    fall() {
       if (still || !sizes) return;
-      [time, falls, landed] = [0, FALLS + (starts ? WAITS + APART * N : 0), then ?? null];
-      discs.forEach((one, i) => {
-        const wait = WAITS * (sizes.tall ? SOONER : 1) + APART * i;
-        const from = starts ? { ...starts[i], wait, from: wait } : { x: one.to.x + [-26, 18, -12, 24][i], y: -one.to.r * 1.2 - (sizes.tall ? [420, 560, 60, 200][i] : i * 190 + 60), r: one.to.r, wait: 0, from: i * 0.1 };
-        Object.assign(one, { vx: 0, vy: 0, vr: 0, said: 0 }, from);
-      });
+      time = 0;
+      discs.forEach((one, i) => Object.assign(one, { vx: 0, vy: 0, vr: 0, said: 0, x: one.to.x + [-26, 18, -12, 24][i], y: -one.to.r * 1.2 - (sizes.tall ? [420, 560, 60, 200][i] : i * 190 + 60), r: one.to.r, from: i * 0.1 }));
       show();
       wake();
     },
@@ -136,8 +123,8 @@ export function createWeight({ paint, still = false }) {
     hold(i, x, y) { held = { i, x, y, from: [x - discs[i].x, y - discs[i].y] }; held.x = discs[i].x; held.y = discs[i].y; },
     drag(x, y) { if (!held) return false; held.x = x - held.from[0]; held.y = y - held.from[1]; wake(); return Math.hypot(held.x - discs[held.i].to.x, held.y - discs[held.i].to.y) > 7; },
     drop() { held = null; wake(); },
-    pause(yes) { on = !yes; if (yes) { cancelAnimationFrame(run); run = 0; time = Math.max(time, falls); if (sizes) settle(); land(); } else wake(); },
-    end() { cancelAnimationFrame(run); run = 0; on = false; land(); },
+    pause(yes) { on = !yes; if (yes) { cancelAnimationFrame(run); run = 0; time = Math.max(time, FALLS); if (sizes) settle(); } else wake(); },
+    end() { cancelAnimationFrame(run); run = 0; on = false; },
     get discs() { return discs; },
   };
 }

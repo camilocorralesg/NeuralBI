@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { Mic, Volume2 } from 'lucide-react';
+import { Mic, Sound } from '../../icons';
 import { Agent, Answer, Chip, Panel, Pointer, Press, Product, Sources, Thread, Tick, Tools, useAfter, useCount, useHand, useLands, useStory, Window } from '../kit';
 import s from './Helper.module.css';
 
@@ -59,7 +59,7 @@ export default function Helper({ live, words: w, onEnd }) {
               <Tools list={w.looks} count={is('looks') ? looked : -1} />
               <div className={s.answer} data-on={answers || undefined}>
                 <Answer text={w.answer} count={lands} /><Sources list={w.sources} />
-                <p className={s.aloud} data-on={waits || undefined}><Volume2 /><span>{VOICE.slice(4, 22).map((tall, i) => <i key={i} style={{ height: `${tall}%` }} />)}</span>{w.aloud}</p>
+                <p className={s.aloud} data-on={waits || undefined}><Sound /><span>{VOICE.slice(4, 22).map((tall, i) => <i key={i} style={{ height: `${tall}%` }} />)}</span>{w.aloud}</p>
               </div>
             </Agent>
           </Thread>

@@ -1,4 +1,4 @@
-import { back, both, clamp, dice, lerp, part, soft } from '../services/fields/scenes/move';
+import { brake, both, clamp, dice, lerp, part, soft } from '../services/fields/scenes/move';
 import { arcPath, circle, curvePath, fillPath, pane, rect, round, strokePath } from './sheet';
 
 /** The charts of the products of the site. `v` is how much of each one is there, and nothing in them is somebody's: a drawing that needs a figure writes it itself, and says that it is a sample. */
@@ -30,7 +30,7 @@ export function trend(pts, base, v = 1, { tone = 'told', under = 'toldSoft', wid
 export function columns(values, x, base, w, h, v = 1, { tone = () => 'told', gap = 0.42, r = 4, alpha = () => 1 } = {}) {
   const step = w / values.length;
   const thick = Math.min(step * (1 - gap), 34);
-  return values.map((value, i) => { const tall = h * value * back(clamp(v * (1 + values.length * 0.09) - i * 0.09), 0.9); return rect(x + step * (i + 0.5) - thick / 2, base - tall, thick, tall, r, tone(i), alpha(i)); });
+  return values.map((value, i) => { const tall = h * value * brake(clamp(v * (1 + values.length * 0.09) - i * 0.09)); return rect(x + step * (i + 0.5) - thick / 2, base - tall, thick, tall, r, tone(i), alpha(i)); });
 }
 /** A ring that is shared: `shares` add up to 1 at most. */
 export function donut(cx, cy, r, thick, shares, tones, v = 1, gap = 0.05) {
@@ -48,4 +48,4 @@ export function heat(x, y, w, h, cols, rows, value, v = 1, { gap = 3, r = 4, ton
   return Array.from({ length: cols * rows }, (_, i) => { const [c, l] = [i % cols, Math.floor(i / cols)]; const seen = clamp(v * 1.7 - (c / cols) * 0.5 - dice(i + 7) * 0.2); const much = clamp(value(c, l)) * soft(seen); return [rect(x + c * (cw + gap), y + l * (ch + gap), cw, ch, r, 'g1', 1 - much), rect(x + c * (cw + gap), y + l * (ch + gap), cw, ch, r, tone, much)]; });
 }
 
-export { back, both, clamp, dice, lerp, part, soft };
+export { brake, both, clamp, dice, lerp, part, soft };

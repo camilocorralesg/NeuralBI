@@ -46,7 +46,7 @@
 .flows[data-on] :is(.rest, .shift) { transform: none; }
 .flows[data-on] .moved { clip-path: inset(0); }
 
-.ask { display: flex; align-items: center; gap: 1.4em; padding: 0 1.2em; border-radius: 1.05em; background: var(--screen); }
+.ask { display: flex; align-items: center; gap: 1.4em; padding: 0 1.2em; border-radius: .3em; background: var(--screen); }
 .ask { transition: background-color .6s var(--ease-out); }
 .ask[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
 .ask:not([data-on]) > p { color: var(--lead); }

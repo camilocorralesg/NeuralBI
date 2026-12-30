@@ -2,13 +2,13 @@
 
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock } from 'lucide-react';
+import { Lock } from '../icons';
 import { useLanguage } from '../../../../context/LanguageContext';
 import b from '../../base/Base.module.css';
 import { clamp } from '../../base/clock';
 import { whole } from '../../base/whole';
 import PillButton from '../PillButton';
-import { ASKED } from '../questions/Discs';
+import { ASKED } from '../questions/asked';
 import { useRun } from '../sectors/show/Show';
 import usePicture from '../usePicture';
 import s from './Closing.module.css';
@@ -132,7 +132,7 @@ export default function Closing({ reduced, paused }) {
               </div>
             );
           })}
-          <PillButton type="submit" className={s.send} busy={state === 'sending'} arrow onPointerEnter={() => engine.current?.setCall?.(true)} onPointerLeave={() => engine.current?.setCall?.(false)}>{state === 'sending' ? c.submittingBtn : c.submitBtn}</PillButton>
+          <PillButton type="submit" className={s.send} busy={state === 'sending'} onPointerEnter={() => engine.current?.setCall?.(true)} onPointerLeave={() => engine.current?.setCall?.(false)}>{state === 'sending' ? c.submittingBtn : c.submitBtn}</PillButton>
           {problem && <p className={s.problem} role="alert">{problem}</p>}
           <p className={s.note}><Lock aria-hidden="true" />{whole(c.confidentialNote)}</p>
         </form>

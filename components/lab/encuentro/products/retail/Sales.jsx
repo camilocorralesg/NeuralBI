@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CloudRain } from 'lucide-react';
+import { Arrow, CloudRain } from '../../icons';
 import { Chip, Figure, Label, Panel, Plot, Pointer, Press, Product, Track, useAfter, useHand, useStory, Window } from '../kit';
 import { Garment } from './Garment';
 import s from './Sales.module.css';
@@ -77,7 +77,7 @@ export default function Sales({ live, words: w, onEnd }) {
         </Panel>
         <Panel area="ask" title={w.stock} told={sees} className={s.ask}>
           <div className={s.moves}>
-            {w.places.map((place, i) => <div key={place}><span>{place}</span><b>{MOVES[i][0]}{solved && <><ArrowRight />{MOVES[i][1]}</>}</b><Track part={MOVES[i][solved ? 1 : 0] / 20} /></div>)}
+            {w.places.map((place, i) => <div key={place}><span>{place}</span><b>{MOVES[i][0]}{solved && <><Arrow />{MOVES[i][1]}</>}</b><Track part={MOVES[i][solved ? 1 : 0] / 20} /></div>)}
           </div>
           <p>{w.ask[solved ? 2 : sees ? 1 : 0]}</p>
           <span className={s.does} data-on={sees || undefined}><Chip>{w.calm}</Chip><Press to={target} press={press} done={solved} says={w.press} /></span>

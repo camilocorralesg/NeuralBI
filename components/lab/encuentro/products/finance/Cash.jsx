@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownToLine, CircleCheck, Landmark, TriangleAlert } from 'lucide-react';
+import { Alert, Bank, CircleCheck, ToLine } from '../../icons';
 import { along, Chip, Comes, curve, Drawing, Figure, Label, Panel, Plot, Pointer, Press, Product, Row, Rows, Track, useAfter, useHand, useStory, Window } from '../kit';
 import s from './Cash.module.css';
 
@@ -107,7 +107,7 @@ export default function Cash({ live, words: w, onEnd }) {
         <Panel area="alerts" title={w.alerts} extra>
           <Rows className={s.alerts}>
             {w.news.map(([title, says, done], i) => (
-              <Row key={title} icon={i === 2 ? ArrowDownToLine : i ? Landmark : solved ? CircleCheck : TriangleAlert} tone={i ? undefined : solved ? 'told' : sees ? 'ink' : undefined} title={title} says={says} style={i ? undefined : { opacity: sees ? 1 : 0.35 }}>
+              <Row key={title} icon={i === 2 ? ToLine : i ? Bank : solved ? CircleCheck : Alert} tone={i ? undefined : solved ? 'told' : sees ? 'ink' : undefined} title={title} says={says} style={i ? undefined : { opacity: sees ? 1 : 0.35 }}>
                 {i === 0 && solved ? <Chip tone="told">{done}</Chip> : <small>{w.states[i]}</small>}
               </Row>
             ))}

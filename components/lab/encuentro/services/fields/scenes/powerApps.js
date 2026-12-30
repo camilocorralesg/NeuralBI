@@ -1,4 +1,4 @@
-import { along, back, both, clamp, dice, left, lerp, mod, near, part, soft, spring } from './move';
+import { along, brake, both, clamp, dice, left, lerp, mod, near, part, soft, spring } from './move';
 
 /** Power Apps is made of blocks: they fit, they turn and they snap. What a drawing is given is said in `powerBi.js`. */
 
@@ -13,8 +13,8 @@ const STAY = 2.3;
 const screens = {
   many: ACROSS * DOWN + 4 + 2 + 8 * 3 + 5, still: 6.4,
   make() {
-    const size = [spring(0, 150, 15), spring(0, 150, 15)];
-    const blocks = PHONE.map((_, i) => PHONE[0].map(() => spring(0, 210 - i * 14, 19 - i * 0.4)));
+    const size = [spring(0, 150), spring(0, 150)];
+    const blocks = PHONE.map((_, i) => PHONE[0].map(() => spring(0, 210 - i * 14)));
     const lift = PHONE.map(() => 0);
     let shows = -1;
     let changed = 0;
@@ -37,7 +37,7 @@ const screens = {
         for (let i = 0; i < ACROSS * DOWN; i += 1) {
           const [x, y] = [((i % ACROSS) + 0.5) * gx - w, (Math.floor(i / ACROSS) + 0.5) * gy - h];
           const close = Math.max(...edges.slice(0, 2).map((edge) => Math.exp(-(((x - edge) / 2.4) ** 2))), ...edges.slice(2).map((edge) => Math.exp(-(((y - edge) / 2.4) ** 2))));
-          pen.disc(x, y, (0.55 + close * 0.75) * part(t - dice(i) * 0.3, 0, 0.4, back), pen.mix('track', 'paper', close));
+          pen.disc(x, y, (0.55 + close * 0.75) * part(t - dice(i) * 0.3, 0, 0.4, brake), pen.mix('track', 'paper', close));
         }
         edges.slice(0, 2).forEach((x) => pen.line(x, -h, x, h, 0.55, 'paper', 0.35 + flash * 0.65));
         edges.slice(2).forEach((y) => pen.line(-w, y, w, y, 0.55, 'paper', 0.35 + flash * 0.65));
@@ -50,7 +50,7 @@ const screens = {
           const [cx, cy] = [(x + bw / 2) * iw - iw / 2, (y + bh / 2) * ih - ih / 2];
           const over = counts * (Math.abs(at[0] - cx) < (bw * iw) / 2 && Math.abs(at[1] - cy) < (bh * ih) / 2 ? 1 : 0);
           lift[i] = near(lift[i], over, dt, 12);
-          const grown = back(clamp((t - 0.25 - i * 0.05) / 0.5), 1);
+          const grown = brake(clamp((t - 0.25 - i * 0.05) / 0.5));
           const [ww, hh] = [Math.max(bw * iw, 0) * grown, Math.max(bh * ih, 0) * grown];
           pen.box(cx, cy, ww, hh, 1.8, pen.mix(TONES[i], 'paper', lift[i] * 0.6));
           // What each block has in it: a mark and a line, that also find their place.
@@ -63,7 +63,7 @@ const screens = {
           }
         });
         const [hx, hy] = [fw / 2, fh / 2];
-        const held = back(clamp((t - 0.6) / 0.4));
+        const held = brake(clamp((t - 0.6) / 0.4));
         pen.disc(hx, hy, 3.4 * held, 'paper');
         pen.ring(hx, hy, 3.4 * held, 1.3, 'ink');
         pen.arrow(hx + 5.6, hy + 6.4, 5.4 * held, 'ink');
@@ -86,7 +86,7 @@ const wall = {
         const now = mod(t, MADE);
         const size = Math.max((2 * h) / 7, (2 * w) / 13, Math.min(w, h) / 3.35);
         const fits = 3.35;
-        const [fade, wake] = [MADE - 1.7, (far) => part(now, fits + far * 0.013, fits + 0.5 + far * 0.013, back) * (1 - part(now, MADE - 1.7 + far * 0.008, MADE - 1.2 + far * 0.008))];
+        const [fade, wake] = [MADE - 1.7, (far) => part(now, fits + far * 0.013, fits + 0.5 + far * 0.013, brake) * (1 - part(now, MADE - 1.7 + far * 0.008, MADE - 1.2 + far * 0.008))];
         for (let i = 0; i < CELLS[0] * CELLS[1]; i += 1) {
           const [c, r] = [(i % CELLS[0]) - 7, Math.floor(i / CELLS[0]) - 4];
           const [x, y] = [(c + 0.5) * size, (r + 0.5) * size];
@@ -99,10 +99,10 @@ const wall = {
           turned[i] = near(turned[i], close > 0.35 ? 1 : 0, dt, 7);
           // Now and then a wave turns every piece a quarter round.
           const waves = Math.floor((now - fits - 1 - (c + r + 11) * 0.05) / 1.15);
-          const step = now > fits + 1 ? Math.max(waves, 0) + part((now - fits - 1 - (c + r + 11) * 0.05) / 1.15 - Math.max(waves, 0), 0, 0.5, back) : 0;
+          const step = now > fits + 1 ? Math.max(waves, 0) + part((now - fits - 1 - (c + r + 11) * 0.05) / 1.15 - Math.max(waves, 0), 0, 0.5, brake) : 0;
           const looks = (Math.floor(luck * 4) + Math.min(step, 4) + turned[i] + (1 - Math.min(lives, 1)) * 1.5) * (Math.PI / 2);
           const pair = [['ink', 'pale'], ['paper', 'ink'], ['deep', 'own'], ['pale', 'deep'], ['ink', 'paper']][Math.floor(dice(i * 13 + 5) * 5)];
-          const grown = part(t - far * 0.004, 0, 0.45, back);
+          const grown = part(t - far * 0.004, 0, 0.45, brake);
           const whole = lerp(size * 0.86, size + 0.12, Math.min(lives, 1)) * grown * (1 - close * 0.1 * (1 - Math.min(lives, 1)));
           pen.box(x, y, whole, whole, lerp(size * 0.14, 0, lives), pen.mix('track', pair[0], lives));
           pen.quarter(x, y, whole * lives, looks, pair[1]);
@@ -110,7 +110,7 @@ const wall = {
         // What there is at the corner of the gap: that is why nothing standard fits.
         const g = size;
         const round = g * 0.98;
-        const grown = part(t, 0.1, 0.5, back);
+        const grown = part(t, 0.1, 0.5, brake);
         pen.quarter(-g / 2, -g / 2, round * grown, 0, 'ink');
         // The standard one comes, hits it twice and goes back; the one that is cut for it goes in.
         const tries = part(now, 0.7, 1.05, both) - part(now, 1.08, 1.4) * 0.45 + part(now, 1.4, 1.62, both) * 0.45 - part(now, 1.66, 2.1);
@@ -121,11 +121,11 @@ const wall = {
         const y = lerp(-above, tries > 0.02 && goes < 0.01 ? -g * 1.82 : 0, Math.max(tries, goes));
         const tips = goes < 0.01 ? soft(tries * 2 - 1) * 0.17 : 0;
         const shake = Math.sin(now * 60) * hit * 1.3;
-        const side = g * 2 * 0.97 * part(t, 0.2, 0.6, back);
+        const side = g * 2 * 0.97 * part(t, 0.2, 0.6, brake);
         const free = 1 - clamp(goes);
         pen.box(shake + 1.2 * free, y + 1.8 * free, side, side, g * 0.1, 'ink', 0.22 * free, tips);
         pen.bite(shake, y, side, g * 0.08, (round + g * 0.09) * cut, 'paper', 1, tips + hit * 0.04);
-        const seen = part(now, fits + 0.1, fits + 0.6, back) * (1 - part(now, fade, fade + 0.4));
+        const seen = part(now, fits + 0.1, fits + 0.6, brake) * (1 - part(now, fade, fade + 0.4));
         pen.disc(g * 0.3, g * 0.3, g * 0.42 * seen, 'ink');
         pen.tick(g * 0.3, g * 0.3, g * 0.3 * seen, g * 0.1 * seen, 'paper');
         // Where it is hit, it says so.
@@ -162,18 +162,18 @@ const base = {
         const rest = thick + r + 2.6;
         // The systems come in with their plugs, one after another.
         const places = seats.map(({ x, up }, i) => {
-          const comes = part(t, 0.2 + dice(i + 31) * 0.8, 0.75 + dice(i + 31) * 0.8, back);
+          const comes = part(t, 0.2 + dice(i + 31) * 0.8, 0.75 + dice(i + 31) * 0.8, brake);
           lift[i] = near(lift[i], counts > 0.4 && Math.hypot(at[0] - x, at[1] - up * rest) < r * 1.4 ? 1 : 0, dt, 12);
           return { x, y: up * (lerp(h + r * 2, rest, comes) + lift[i] * 1.2), up, comes };
         });
         places.forEach(({ x, y, up }) => { pen.box(x - r * 0.34, y - up * (r + 1.4), r * 0.3, 6.4, 0.6, 'deep'); pen.box(x + r * 0.34, y - up * (r + 1.4), r * 0.3, 6.4, 0.6, 'deep'); });
         const beat = left(now, 0.3, 0.5) * 0.7 + left(now, 0.84, 0.5) * 0.7;
-        pen.box(0, 0, (2 * w - 4) * part(t, 0, 0.55, back), thick * 2 + beat * 1.6, 5, 'ink');
+        pen.box(0, 0, (2 * w - 4) * part(t, 0, 0.55, brake), thick * 2 + beat * 1.6, 5, 'ink');
         // What it keeps: a record after another, that light up as the news goes by.
         for (let i = 0; i < RECORDS * 2; i += 1) {
           const x = ((i % RECORDS) + 0.5) * ((2 * w - 12) / RECORDS) - w + 6;
           const news = now > 0.28 && now < 1.3 ? Math.exp(-(((Math.abs(x - start.x) - runs * 1.1 * Math.max(...seats.map((one) => Math.abs(one.x - start.x)))) / 7) ** 2)) * (1 - part(now, 0.8, 1.2)) : 0;
-          pen.box(x, (i < RECORDS ? -1 : 1) * thick * 0.52, ((2 * w - 12) / RECORDS) * 0.66 * part(t - Math.abs(x) * 0.005, 0.3, 0.7, back), thick * 0.4, 0.7, pen.mix('deep', 'paper', news), 0.5 + news * 0.5);
+          pen.box(x, (i < RECORDS ? -1 : 1) * thick * 0.52, ((2 * w - 12) / RECORDS) * 0.66 * part(t - Math.abs(x) * 0.005, 0.3, 0.7, brake), thick * 0.4, 0.7, pen.mix('deep', 'paper', news), 0.5 + news * 0.5);
         }
         // What goes along inside, from where it came in to each of the places it goes out by.
         for (let i = 0; i < SIDES; i += 1) {
@@ -247,7 +247,7 @@ const offline = {
         waves.forEach((_, i) => { waves[i] = near(waves[i], online ? 1 : 0, dt, online ? 13 - i * 1.3 : 6 + i * 1.6); });
         const [cx, cy] = way(start, 0);
         const looks = Math.atan2(...way(1, 0).reverse());
-        const back_ = part(t, 0, 0.5, back);
+        const back_ = part(t, 0, 0.5, brake);
         waves.forEach((on, i) => pen.arc(cx, cy, first - start + 1 + i * gap, 1.1, looks, 0.62 * back_, 'track'));
         waves.forEach((on, i) => {
           const r = first - start + 1 + i * gap;
@@ -266,13 +266,13 @@ const offline = {
         }
         work.forEach((one) => {
           const [x, y] = way(one.x, one.y);
-          const grown = one.on ? back(clamp((t - one.born) / 0.3)) * (1 - soft((one.x - long + 8) / 6)) : 0;
+          const grown = one.on ? brake(clamp((t - one.born) / 0.3)) * (1 - soft((one.x - long + 8) / 6)) : 0;
           pen.box(x, y, 6 * grown, 6 * grown, 1.3, one.seat >= 0 ? 'ink' : 'paper');
         });
         // What says that there is no signal.
         const off = clamp(1.08 - waves[0] * 1.12);
         const [sx, sy] = way(lerp(first, long, 0.62) + 6, 0);
-        pen.disc(sx, sy, 8.4 * back(off), 'paper');
+        pen.disc(sx, sy, 8.4 * brake(off), 'paper');
         pen.line(sx - 3 * off, sy - 3 * off, sx + 3 * off, sy + 3 * off, 2.2 * off, 'ink');
         pen.line(sx + 3 * off, sy - 3 * off, sx - 3 * off, sy + 3 * off, 2.2 * off, 'ink');
       },

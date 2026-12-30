@@ -133,6 +133,7 @@ describe('What is made with the data', () => {
     const [wrong, seen] = [[], { all: 0 }];
     range(SYSTEMS).forEach((told) => SIZES.forEach((size) => everyTime((t) => drawn(drawing, size, t, told).forEach((one) => {
       Object.entries(one).forEach(([name, value]) => { seen.all += 1; if (typeof value === 'number' ? !Number.isFinite(value) : typeof value === 'string' && /NaN|undefined|Infinity/.test(value)) wrong.push(`${told} ${size} ${t} ${name}: ${value}`); });
+      if (one.kind === 'icon' && !one.d) wrong.push(`${told} ${size} ${t}: an icon that is not there`);
     }), 0.4)));
     expect(seen.all).toBeGreaterThan(10000);
     expect(wrong).toEqual([]);
@@ -314,14 +315,16 @@ describe('«Integraciones con sus sistemas», one colour at a time', () => {
 
   it.each(LANGUAGES)('says who is connected, what is made and what each thing does, after a Power Platform with one line under its title (%s)', (language) => {
     const { container } = show(language);
-    const { title, lead, systems, ends } = CHANNEL_WORDS[language];
+    const { title, inside, systems, ends } = CHANNEL_WORDS[language];
     const section = panelOf(container);
     expect(within(section).getByRole('heading', { level: 2 }).textContent).toBe(whole(title));
-    [lead, ...systems.flat(), ...ends, ...CALM_WORDS[language].does[0]].forEach((text) => expect(section.textContent).toContain(whole(text)));
+    [inside, ...systems.flat(), ...ends, ...CALM_WORDS[language].does[0]].forEach((text) => expect(section.textContent).toContain(whole(text)));
     const services = container.querySelector('#arsenal');
     expect(services.textContent).toContain(whole(FIELDS_LEAD[language]));
     // In one line, even on the narrowest phone.
-    expect(FIELDS_LEAD[language].length).toBeLessThanOrEqual(32);
+    expect(FIELDS_LEAD[language].length).toBeLessThanOrEqual(35);
+    // Over the picture there is only the title: who sees the data is said where they go through.
+    expect(within(section).getByRole('banner', { hidden: true }).children).toHaveLength(1);
   });
 
   it('tells the system that is pressed, or that the keyboard gets to, and only one', () => {

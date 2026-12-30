@@ -1,14 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import React from 'react';
+import React, { useRef } from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { whole } from '../../components/lab/base/whole';
-import { lend, taken } from '../../components/lab/encuentro/pass';
-import Discs, { COLOURS } from '../../components/lab/encuentro/questions/Discs';
 import Moving from '../../components/lab/encuentro/results/moving/Moving';
 import { BREATH, createReel, FILMS, RESTS } from '../../components/lab/encuentro/results/moving/reel';
 import useHover from '../../components/lab/encuentro/results/useHover';
+import useSeen from '../../components/lab/encuentro/results/useSeen';
 import { RESULT_WORDS } from '../../components/lab/words/encuentro-results';
 import { LanguageProvider } from '../../context/LanguageContext';
 
@@ -67,23 +66,24 @@ describe('The results: still until the pointer comes', () => {
   it('has nothing in its styles that goes round for ever', () => {
     const css = fs.readFileSync(path.join(process.cwd(), 'components/lab/encuentro/results/moving/Moving.module.css'), 'utf8');
     expect(css).not.toMatch(/infinite/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    // Nor anything that hides a card until somebody gets to it: only the ink waits.
+    expect(css).not.toMatch(/opacity|transition|translate/);
   });
 
-  it('shows a card blank until it is seen, and all of them at once to whoever does not want motion', () => {
+  it('is all there from the start, with its words, and prints one picture after another as they are seen', () => {
     let tell;
     vi.stubGlobal('IntersectionObserver', class { constructor(say, options) { this.say = say; this.cells = options?.threshold?.length === 4; } observe() { if (this.cells) tell = this.say; } unobserve() {} disconnect() {} });
-    const { container, unmount } = show(<Moving {...live} />);
-    const blank = () => [...container.querySelectorAll('li')].map((cell) => cell.hasAttribute('data-blank'));
-    expect(blank()).toEqual(Array(6).fill(true));
+    let seen = [];
+    const Cells = ({ whole: all }) => { const cells = useRef([]); seen = useSeen(cells, all); return <ul>{[0, 1, 2, 3, 4, 5].map((i) => <li key={i} ref={(cell) => { cells.current[i] = cell; }} />)}</ul>; };
+    const { container, unmount } = render(<Cells whole={false} />);
+    expect(seen).toEqual(Array(6).fill(-1));
     const cells = [...container.querySelectorAll('li')];
     act(() => tell([1, 0].map((i) => ({ target: cells[i], isIntersecting: true, intersectionRatio: 0.4, intersectionRect: { height: 100 } }))));
-    expect(blank()).toEqual([false, false, true, true, true, true]);
-    // One after another, in the order they are read.
-    expect(cells.slice(0, 2).map((cell) => cell.style.getPropertyValue('--late'))).toEqual(['0', '1']);
+    // In the order they are read.
+    expect(seen).toEqual([0, 1, -1, -1, -1, -1]);
     unmount();
-    const still = show(<Moving reduced paused={false} />);
-    expect([...still.container.querySelectorAll('li[data-blank]')]).toHaveLength(0);
+    render(<Cells whole />);
+    expect(seen).toEqual(Array(6).fill(0));
     vi.unstubAllGlobals();
   });
 });
@@ -210,84 +210,9 @@ describe('The results on a graphics card', () => {
     reel.destroy();
   });
 
-  it('lends the four discs of the lower edge, with their new colour, and prints them again when they have gone', () => {
-    const reel = createReel({ host, cells: () => cells, from: () => [0, 0] });
-    reel.setMotion(live);
-    reel.show({ hot: -1, seen: [0, 0, -1, -1, -1, -1] });
-    pass(2500);
-    // Not while there is one that nobody has seen yet.
-    expect(reel.lend(COLOURS)).toBeNull();
-    reel.show({ hot: -1, seen: SEEN });
-    pass(2500);
-    const given = reel.lend(COLOURS);
-    expect(given.discs).toHaveLength(4);
-    expect(given.edge).toBe(600);
-    expect(given.discs[0]).toEqual({ x: 240, y: 155.6, r: 112 });
-    // They are lent once.
-    expect(reel.lend(COLOURS)).toBeNull();
-    pass(600);
-    expect(said('uTint', 4).slice(0, 4).map((v) => Math.round(v * 1000) / 1000)).toEqual([...COLOURS[0], 1]);
-    given.put(0, { x: 250, y: 400, r: 224 });
-    pass(50);
-    expect(said('uGone', 4).slice(0, 4).map((v) => Math.round(v * 10) / 10)).toEqual([10, 244.4, 2, 1]);
-    given.done();
-    pass(100);
-    // It is not there; and after a moment it is printed in its place again.
-    expect(said('uGone', 4).slice(0, 4)).toEqual([0, 0, 1, 0]);
-    pass(3000);
-    expect(said('uGone', 4)).toEqual(Array(6).fill([0, 0, 1, 1]).flat());
-    expect(said('uTint', 4)).toEqual(Array(24).fill(0));
-    expect(paints(1000)).toBe(0);
-    reel.destroy();
-  });
-
   it('leaves the page as it is where there is no graphics card', () => {
     HTMLCanvasElement.prototype.getContext.mockReturnValue(null);
     expect(createReel({ host, cells: () => cells, from: () => [0, 0] })).toBeNull();
     expect(host.children).toHaveLength(0);
-  });
-});
-
-describe('From the results to the questions', () => {
-  it('is nobody who gives when there is nothing to give', () => {
-    expect(taken(COLOURS)).toBeNull();
-    const stop = lend(() => 'four discs');
-    expect(taken(COLOURS)).toBe('four discs');
-    const other = lend(() => 'others');
-    // The one that has already gone takes nothing from the one that came after it.
-    stop();
-    expect(taken(COLOURS)).toBe('others');
-    other();
-    expect(taken(COLOURS)).toBeNull();
-  });
-
-  it('takes the discs from where they are, comes out from behind the wall, and says when it is over', () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
-    let see;
-    vi.stubGlobal('IntersectionObserver', class { constructor(tell) { this.tell = tell; } observe() { see = this.tell; } unobserve() {} disconnect() {} });
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1300);
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600);
-    const [put, done] = [vi.fn(), vi.fn()];
-    const discs = [150, 500, 850, 1200].map((x) => ({ x, y: -200, r: 80 }));
-    const stop = lend(() => ({ discs, edge: -90, put, done }));
-    const { container } = show(<Discs {...live} />);
-    const stage = screen.getByRole('group');
-    const said = () => [...container.querySelectorAll('[data-disc] > button > span')].map((one) => Number(one.style.opacity));
-    act(() => see([{ isIntersecting: true, intersectionRatio: 0.6, intersectionRect: { height: 500 } }]));
-    expect(stage.dataset.falls).toBe('');
-    expect(stage.style.clipPath).toContain('-90');
-    expect(put.mock.calls.at(-1)).toEqual([3, { x: 1200, y: -200, r: 80 }]);
-    // What they say is not read while they come down.
-    act(() => vi.advanceTimersByTime(700));
-    expect(said()).toEqual([0, 0, 0, 0]);
-    expect(done).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(1400));
-    expect(said()).toEqual([1, 1, 1, 1]);
-    act(() => vi.advanceTimersByTime(900));
-    expect(done).toHaveBeenCalledTimes(1);
-    expect(stage.dataset.falls).toBeUndefined();
-    expect(stage.style.clipPath).toBe('');
-    stop();
-    vi.unstubAllGlobals();
   });
 });

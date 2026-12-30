@@ -2,30 +2,26 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Plus } from 'lucide-react';
+import { Arrow, Plus } from '../icons';
 import { useLanguage } from '../../../../context/LanguageContext';
 import b from '../../base/Base.module.css';
 import { useWay } from '../../base/here';
 import { whole } from '../../base/whole';
 import { QUESTION_WORDS } from '../../words/encuentro-questions';
 import paper from '../paper/Paper.module.css';
-import { taken } from '../pass';
 import { useRun } from '../sectors/show/Show';
+import { ASKED } from './asked';
 import { bestOf, finder } from './find';
 import { createWeight, partsOf } from './weight';
 import s from './Discs.module.css';
 
 /** The one that opens by itself when they have landed, so that one sees what they do, and how long after they begin to fall, in milliseconds. */
-const [FIRST, OPENS, LONGER] = [2, 2100, 700];
-/** How much of the section is seen when they come down: the results, that they come from, are still in the window. */
+const [FIRST, OPENS] = [2, 2100];
+/** How much of the section is seen when they come down. */
 const SEEN = 0.45;
-/** The colour of each one, for the discs of the results to take it before they leave. They are the ones of the styles. */
-export const COLOURS = [[0.039, 0.043, 0.031], [0.776, 1, 0.204], [1, 1, 1], [0.765, 0.8, 0.729]];
-/** What the closing listens to: a question that was not here goes into its message. */
-export const ASKED = 'encuentro:asked';
 
 /**
- * The questions are four discs with weight: the ones that were behind the pictures of the results, that come down from there. The one that is asked for grows until its answer fits in, and pushes the others away; and with
+ * The questions are four discs with weight. They are kept in the lab: on the page each question is answered where it comes up. The one that is asked for grows until its answer fits in, and pushes the others away; and with
  * what the visitor writes, the one that has more to do with it grows by itself.
  */
 export default function Discs({ reduced, paused }) {
@@ -40,7 +36,6 @@ export default function Discs({ reduced, paused }) {
   const stage = useRef(null);
   const field = useRef(null);
   const weight = useRef(null);
-  const gift = useRef(null);
   const parts = useRef([]);
   const touched = useRef(false);
   const dragged = useRef(false);
@@ -64,7 +59,6 @@ export default function Discs({ reduced, paused }) {
       answer.style.opacity = seen.answer.toFixed(3);
       answer.style.visibility = seen.answer > 0 ? 'visible' : 'hidden';
       disc.style.zIndex = seen.open > 0.02 ? 3 : 2;
-      gift.current?.put(i, x, y, r);
     };
     const engine = createWeight({ paint, still: reduced });
     weight.current = engine;
@@ -82,16 +76,8 @@ export default function Discs({ reduced, paused }) {
     if (!begun) return undefined;
     if (reduced || paused) { if (!touched.current) setOpen(FIRST); return undefined; }
     if (touched.current) return undefined;
-    const [box, given] = [stage.current, taken(COLOURS)];
-    if (given) {
-      // They come out from behind the wall of the results: over its edge they are painted there.
-      const { left, top } = box.getBoundingClientRect();
-      gift.current = { put: (i, x, y, r) => given.put(i, { x: x + left, y: y + top, r }) };
-      box.dataset.falls = '';
-      box.style.clipPath = `inset(${(given.edge - top).toFixed(1)}px -100vw -100vh)`;
-      weight.current?.fall(given.discs.map(({ x, y, r }) => ({ x: x - left, y: y - top, r })), () => { gift.current = null; delete box.dataset.falls; box.style.clipPath = ''; given.done(); });
-    } else weight.current?.fall();
-    const timer = setTimeout(() => { if (!touched.current) setOpen(FIRST); }, OPENS + (given ? LONGER : 0));
+    weight.current?.fall();
+    const timer = setTimeout(() => { if (!touched.current) setOpen(FIRST); }, OPENS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [begun, reduced]);
@@ -119,7 +105,7 @@ export default function Discs({ reduced, paused }) {
         <form role="search" className={s.ask} onSubmit={answer} noValidate>
           <label className={b.hidden} htmlFor={`${uid}-ask`}>{says.ask}</label>
           <input ref={field} id={`${uid}-ask`} type="text" autoComplete="off" spellCheck="false" enterKeyHint="search" placeholder={says.ask} value={text} onChange={(event) => write(event.target.value)} />
-          <button type="submit" aria-label={says.find}><ArrowRight aria-hidden="true" /></button>
+          <button type="submit" aria-label={says.find}><Arrow aria-hidden="true" /></button>
           <p role="status" data-seen={missing || undefined}>{missing && <>{says.none} <Link href={form} onClick={() => window.dispatchEvent(new CustomEvent(ASKED, { detail: text.trim() }))}>{says.write}</Link></>}</p>
         </form>
       </header>

@@ -81,7 +81,7 @@
 .knocks > span[data-own] { color: var(--ink); font-weight: 600; }
 
 /* Before there is something to propose it is one more panel, that says what it is there for. */
-.ask { display: flex; position: relative; flex-direction: column; justify-content: space-between; gap: .9em; padding: 1.1em 1.3em 1.2em; border-radius: 1.05em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
+.ask { display: flex; position: relative; flex-direction: column; justify-content: space-between; gap: .9em; padding: 1.1em 1.3em 1.2em; border-radius: .3em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
 .ask[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); color: var(--ink); }
 .ask > p { font-size: max(1em, 11px); font-weight: 500; line-height: 1.32; text-wrap: balance; animation: comes .5s var(--ease-out); }
 .ask > span { align-self: flex-start; }

@@ -49,10 +49,10 @@ const MADE = {
   '/lab/encuentro/1': Work, '/lab/encuentro/fases/1': Light, '/lab/encuentro/servicios/1': Fields, '/lab/encuentro/integraciones/1': Calm, '/lab/encuentro/industrias/1': StoryPage,
   '/lab/encuentro/blueprint/1': BlueprintPage, '/lab/encuentro/preguntas/1': DiscsPage, '/lab/encuentro/resultados/1': Whole, '/lab/encuentro/cierre/1': Whole,
 };
-/** The sections that each one has: the ones before it on the page, and its own. The last two go on to the footer, and the blueprint too, to be compared with them. */
-const ORDER = ['why', 'phases', 'services', 'integrations', 'industries', 'results', 'questions', 'closing'];
+/** The sections that each one has: the ones before it on the page, and its own. The last two go on to the footer, and the blueprint too, to be compared with them. The questions are on no page of the site: they are after the results, where they were. */
+const ORDER = ['why', 'phases', 'services', 'integrations', 'industries', 'results', 'closing'];
 const INDUSTRIES = ORDER.slice(0, 5);
-const toldIn = (section) => (section === 'instead' ? [...INDUSTRIES, 'instead', 'questions', 'closing'] : section === 'results' ? ORDER : ORDER.slice(0, ORDER.indexOf(section) + 1));
+const toldIn = (section) => (section === 'instead' ? [...INDUSTRIES, 'instead', 'questions', 'closing'] : section === 'questions' ? [...INDUSTRIES, 'results', 'questions'] : section === 'results' ? ORDER : ORDER.slice(0, ORDER.indexOf(section) + 1));
 const PAGES = PROTOTYPES.map(({ path: address, section }) => [address, toldIn(section), MADE[address]]);
 /** What the dictionaries call each section, and the page that is published the one that is not in them. */
 const titleOf = (section, language) => {
@@ -87,13 +87,13 @@ describe('What the site and the lab say', () => {
     });
   });
 
-  it('has the one way of telling each section that was chosen, and the blueprint, that is on no page', () => {
+  it('has the one way of telling each section that was chosen, and the blueprint and the questions, that are on no page', () => {
     // The phases go right after «Por qué NeuralBI», the services after them, then the integrations and the industries, what goes
     // in the place of the results, the questions and the closing.
     expect(SECTIONS).toEqual(['why', 'phases', 'services', 'integrations', 'industries', 'instead', 'results', 'questions', 'closing']);
     expect(SECTIONS.map((section) => VARIATIONS[section].length)).toEqual(SECTIONS.map(() => 1));
-    // Every section of the page is chosen. The blueprint, that was proposed in the place of the results, is on none.
-    expect(SECTIONS.filter((section) => !(section in PICK))).toEqual(['instead']);
+    // Every section of the page is chosen. The blueprint, that was proposed in the place of the results, is on none, and the questions are answered where they come up.
+    expect(SECTIONS.filter((section) => !(section in PICK))).toEqual(['instead', 'questions']);
     Object.entries(PICK).forEach(([section, number]) => expect(VARIATIONS[section][number - 1], section).toBeTruthy());
     // Nothing is recommended where the choice is already made.
     expect(Object.keys(PICK).filter((section) => section in BEST)).toEqual([]);
@@ -161,7 +161,7 @@ describe.each(PAGES)('%s: the words, with no GPU to paint behind them', (address
 describe('PillButton', () => {
   it('is a link when it leads somewhere and a button when it does something', () => {
     const press = vi.fn();
-    const { rerender } = render(<PillButton arrow href="/#contact">Agendar Llamada</PillButton>);
+    const { rerender } = render(<PillButton href="/#contact">Agendar Llamada</PillButton>);
     expect(screen.getByRole('link', { name: 'Agendar Llamada' }).getAttribute('href')).toBe('/#contact');
     rerender(<PillButton onClick={press}>Agendar Llamada</PillButton>);
     fireEvent.click(screen.getByRole('button', { name: 'Agendar Llamada' }));
@@ -231,7 +231,7 @@ describe('The index', () => {
     const { container } = show(<Hub />, language);
     const c = LAB_COPY[language];
     expect(screen.getByRole('heading', { level: 1, name: c.title })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent)).toEqual([...['closing', 'questions', 'results', 'industries', 'integrations', 'services', 'phases', 'why', 'instead'].map((section) => listed(section, language)), c.buttons]);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent)).toEqual([...['closing', 'results', 'industries', 'integrations', 'services', 'phases', 'why', 'questions', 'instead'].map((section) => listed(section, language)), c.buttons]);
     expect([...SHOWN].sort()).toEqual([...SECTIONS].sort());
     SECTIONS.forEach((section) => {
       const part = within(screen.getByRole('region', { name: listed(section, language) }));
@@ -273,7 +273,7 @@ describe('The lab stays a lab', () => {
       found.add(at);
       if (/\.jsx?$/.test(at)) [...read(at).matchAll(/(?:from|import)[\s(]*'(\.[^']+)'/g)].forEach(([, to]) => {
         const next = path.posix.join(path.posix.dirname(at), to);
-        const file = [next, `${next}.js`, `${next}.jsx`, `${next}/index.js`].find((one) => fs.existsSync(path.join(root, one)) && fs.statSync(path.join(root, one)).isFile());
+        const file = [next, `${next}.js`, `${next}.jsx`, `${next}/index.js`, `${next}/index.jsx`].find((one) => fs.existsSync(path.join(root, one)) && fs.statSync(path.join(root, one)).isFile());
         expect(file, `${to} in ${at}`).toBeTruthy();
         reach(file, found);
       });

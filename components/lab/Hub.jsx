@@ -20,7 +20,7 @@ export default function Hub() {
   const c = LAB_COPY[language];
   const { idea } = SITE_COPY[language];
   const samples = [
-    { arrow: true, children: t.hero.cta },
+    { children: t.hero.cta },
     { quiet: true, children: c.second },
     { small: true, children: t.nav.bookCall },
     { busy: true, children: c.send[0] },
@@ -41,7 +41,7 @@ export default function Hub() {
           </picture>
         </Link>
         <div className={s.enter}>
-          <PillButton arrow href={LATEST}>{c.enter}</PillButton>
+          <PillButton href={LATEST}>{c.enter}</PillButton>
           <p>{c.enterNote}</p>
         </div>
 

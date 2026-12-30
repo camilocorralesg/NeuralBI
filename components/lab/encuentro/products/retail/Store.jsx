@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { PackageX, UserX } from 'lucide-react';
+import { BoxGone, UserGone } from '../../icons';
 import { Chip, Head, Icon, Phone, Pointer, Press, Product, Tick, Track, useAfter, useCount, usePress, useStory, Who } from '../kit';
 import { Garment, Raincoat } from './Garment';
 import s from './Store.module.css';
@@ -36,7 +36,7 @@ function Takes({ w, count, short, done, target, press }) {
           {[[coats, 'raincoat'], [boots, 'boots']].map(([sum, id], i) => <li key={id}><Garment of={id} /><span>{w.goods[i][0]}</span><b>{sum} <small>{w.goods[i][1]}</small></b></li>)}
         </ul>
         <div className={s.ask} data-tone={done ? 'told' : short ? 'ink' : undefined}>
-          <Icon of={PackageX} tone={done ? 'told' : short ? 'ink' : undefined} />
+          <Icon of={BoxGone} tone={done ? 'told' : short ? 'ink' : undefined} />
           <div><strong>{(done ? w.asked : short ? w.lost : w.waits)[0]}</strong><small>{(done ? w.asked : short ? w.lost : w.waits)[1]}</small></div>
         </div>
         <span className={s.press} data-on={short || undefined}><Press to={target} press={press} done={done} says={w.press} /></span>
@@ -52,7 +52,7 @@ function Shift({ w, done, target, press }) {
     <>
       <Head title={w.title} says={w.says}><Who>{w.me}</Who></Head>
       <div className={s.app}>
-        <div className={s.ask} data-tone={done ? undefined : 'ink'}><Icon of={UserX} tone={done ? undefined : 'ink'} /><div><strong>{w.out[0]}</strong><small>{w.out[1]}</small></div></div>
+        <div className={s.ask} data-tone={done ? undefined : 'ink'}><Icon of={UserGone} tone={done ? undefined : 'ink'} /><div><strong>{w.out[0]}</strong><small>{w.out[1]}</small></div></div>
         <div className={s.day}>
           <small>{w.people}</small>
           <div className={s.crowd}>{CROWD.map((part, i) => <i key={i} style={{ height: `${part}%` }} data-lit={i > 6 || undefined} />)}</div>

@@ -11,24 +11,17 @@ export const FILMS = Array.from({ length: 6 }, (_, i) => `${FOLDER}moving-${i + 
 const SIDE = 448;
 /** How long it waits, with the pointer still there, before it does it again, in milliseconds. */
 export const BREATH = 900;
-/** Seconds: what a cell takes to be printed, what the next one waits, and what a disc that has gone takes to be printed again, after a moment. */
-const [PRINTS, LATE, AGAIN, REST] = [1.25, 0.12, 0.9, 0.7];
-/**
- * The pictures whose discs go on to the questions, in the order of these. On a wide screen they are the four that stand on the lower edge of the wall, from left
- * to right. On a tall one, where the questions are two and two, the last four: the lowest ones end below.
- */
-const [WIDE, TALL] = [[0, 1, 4, 5], [3, 2, 5, 4]];
+/** Seconds: what a cell takes to be printed, and what the next one waits. */
+const [PRINTS, LATE] = [1.25, 0.12];
 
 /**
  * One ink on six cells: the picture at rest or what its film has got to, over a disc that is filled with Volt, dot by dot, from the place the pointer came in by.
- * Each cell is printed once, from a corner to the other (`uPrint`): its dots grow, and the ink is Volt until it dries. A disc can leave its place (`uGone`: how
- * far it is, how big, and how much of it is printed) with another colour (`uTint`, and how much of it has taken it).
+ * Each cell is printed once, from a corner to the other (`uPrint`): its dots grow, and the ink is Volt until it dries.
  */
 export const REEL = `${QUIET}
 uniform sampler2D uPages;
 uniform float uDot, uRound, uFilm[6], uFill[6], uPrint[6];
 uniform vec2 uFrom[6];
-uniform vec4 uGone[6], uTint[6];
 const float FRONT = .55;
 const vec3 INK = vec3(.039, .043, .031), DISC = vec3(.894, .906, .863), VOLT = vec3(.776, 1., .204);
 // Not as far as its edge: a film mixes a little of what is on both sides of it.
@@ -59,14 +52,10 @@ void main() {
   // How far the print has got here: the disc first, and then what is drawn on it.
   float front = (uPrint[which] * (1. + FRONT) - dot((p - box.xy) / box.zw, vec2(.36, .64))) / FRONT;
   float under = clamp(front * 1.7, 0., 1.), over = clamp(front * 1.7 - .7, 0., 1.);
-  vec4 gone = uGone[which], tint = uTint[which];
-  float reach = box.z * .4, disc = clamp((reach * gone.z - length(p - mid - gone.xy)) * uDense + .5, 0., 1.);
+  float reach = box.z * .4, disc = clamp((reach - length(p - mid)) * uDense + .5, 0., 1.);
   if (under < 1.) disc *= dotted(p, uDot * 1.7, under * 1.02, mat2(.9659, .2588, -.2588, .9659));
-  if (gone.w < 1.) disc *= spread(p, mid, gone.w * (reach + 90.));
   float volt = spread(p, uFrom[which], uFill[which] * (length(uFrom[which] - mid) + reach + 90.));
-  vec3 plain = mix(DISC, VOLT, volt);
-  if (tint.a > 0.) plain = mix(plain, tint.rgb, tint.a < 1. ? spread(p, mid + gone.xy, tint.a * (reach + 90.)) : 1.);
-  vec3 colour = mix(vec3(1.), plain, step(.001, disc));
+  vec3 colour = mix(vec3(1.), mix(DISC, VOLT, volt), step(.001, disc));
   colour = mix(colour, vec3(1.), one.y);
   float there = max(disc, one.y * step(.001, under));
   // The dots: at 45 degrees, as big as the tone asks for, and with the edges of the picture kept.
@@ -90,19 +79,16 @@ function filmOf(address) {
 
 /**
  * Six pictures printed in one ink. The one that is `hot` moves, waits a little and does it again while somebody is on it; when they leave it goes back to how
- * it was, and nothing is painted. `from()` gives back where the pointer came in by, on the page. The cells are printed as they are seen (`view.seen`), and
- * `lend(colours)` lets four of the discs go. Null without a graphics card.
+ * it was, and nothing is painted. `from()` gives back where the pointer came in by, on the page. The cells are printed as they are seen (`view.seen`).
+ * Null without a graphics card.
  */
 export function createReel({ host, cells, from }) {
   const rests = new Image();
   const [film, fill, places] = [new Float32Array(6), new Float32Array(6), new Float32Array(12)];
   const films = [];
   const shown = [-1, -1, -1, -1, -1, -1];
-  // How much of each cell is printed, how long it has been waiting or being printed, and where its disc is.
-  const [print, age, gone, tint] = [new Float32Array(6), Array(6).fill(null), new Float32Array(24), new Float32Array(24)];
-  const home = (i, printed) => { gone.set([0, 0, 1, printed], i * 4); tint.fill(0, i * 4, i * 4 + 4); };
-  for (let i = 0; i < 6; i += 1) home(i, 1);
-  let lent = null;
+  // How much of each cell is printed, and how long it has been waiting or being printed.
+  const [print, age] = [new Float32Array(6), Array(6).fill(null)];
   let [gl, hot, timer, still] = [null, -1, 0, false];
   const quiet = createQuiet({
     host, cells, fragment: REEL,
@@ -125,14 +111,6 @@ export function createReel({ host, cells, from }) {
         print[i] = still ? 1 : easeInOut(Math.min(Math.max(age[i] / PRINTS, 0), 1));
         if (print[i] < 1) busy = true;
       });
-      if (lent) {
-        busy = true;
-        lent.age += dt;
-        // They have all gone: after a moment they are printed again where they were.
-        const back = lent.over === null ? 0 : Math.min(Math.max((lent.age - lent.over - REST) / AGAIN, 0), 1);
-        lent.list.forEach((i, k) => { if (lent.over === null) tint[i * 4 + 3] = Math.min(Math.max((lent.age - k * 0.06) / 0.4, 0), 1); else home(i, back); });
-        if (back >= 1) lent = null;
-      }
       films.forEach((one, i) => {
         // Its first picture is the one at rest: from there on what is seen is the film.
         const plays = i === hot && !still;
@@ -147,7 +125,7 @@ export function createReel({ host, cells, from }) {
         if (Math.abs(fill[i] - full) < THERE) fill[i] = full; else busy = true;
       });
       // The dots go by whole points of the screen: between two of them they would make bands.
-      return { uPages: { unit: 0 }, uRound: Math.min(Math.max(window.innerWidth * 0.015, 16), 22), uDot: (Math.round((width < 700 ? 2.5 : 3) * dense) / dense) * Math.SQRT2, uFilm: { of: 1, list: film }, uFill: { of: 1, list: fill }, uFrom: { of: 2, list: places }, uPrint: { of: 1, list: print }, uGone: { of: 4, list: gone }, uTint: { of: 4, list: tint }, busy };
+      return { uPages: { unit: 0 }, uRound: Math.min(Math.max(window.innerWidth * 0.015, 16), 22), uDot: (Math.round((width < 700 ? 2.5 : 3) * dense) / dense) * Math.SQRT2, uFilm: { of: 1, list: film }, uFill: { of: 1, list: fill }, uFrom: { of: 2, list: places }, uPrint: { of: 1, list: print }, busy };
     },
   });
   if (!quiet) return null;
@@ -165,12 +143,6 @@ export function createReel({ host, cells, from }) {
     timer = setTimeout(() => { if (i === hot) begin(i); }, BREATH);
   }
 
-  /** The disc behind a picture, in the window. */
-  const discOf = (i) => {
-    const box = cells()[i].querySelector('[data-picture]').getBoundingClientRect();
-    return { x: box.left + box.width / 2, y: box.top + box.height * 0.52, r: box.width * 0.4 };
-  };
-
   rests.decoding = 'async';
   rests.src = RESTS;
   return {
@@ -187,28 +159,8 @@ export function createReel({ host, cells, from }) {
       }
       quiet.show(view);
     },
-    /**
-     * Lets four discs go, that take the `colours` first: gives back where each one is in the window, where the wall ends (they come out from behind it), how to
-     * say where one has got to (`put`) and that they are not here any more (`done`). Null while they are not printed.
-     */
-    lend(colours) {
-      const box = host.getBoundingClientRect();
-      const list = box.width > box.height ? WIDE : TALL;
-      if (still || lent || !gl || list.some((i) => print[i] < 1)) return null;
-      const discs = list.map(discOf);
-      lent = { list, age: 0, over: null };
-      const mine = lent;
-      list.forEach((i, k) => tint.set([...colours[k], 0], i * 4));
-      quiet.wake();
-      return {
-        discs, edge: box.bottom,
-        put(k, { x, y, r }) { if (mine.over !== null) return; gone.set([x - discs[k].x, y - discs[k].y, r / discs[k].r, 1], list[k] * 4); quiet.wake(); },
-        done() { if (mine.over === null) { mine.over = mine.age; quiet.wake(); } },
-      };
-    },
     setMotion({ reduced, paused }) {
       still = Boolean(reduced || paused);
-      if (still && lent) { lent.list.forEach((i) => home(i, 1)); lent = null; }
       if (still) films.forEach((one) => one.pause()); else if (hot >= 0) begin(hot);
       quiet.setMotion({ reduced: still });
     },

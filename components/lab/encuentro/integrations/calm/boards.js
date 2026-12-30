@@ -1,4 +1,4 @@
-import { back, both, clamp, dice, donut, heat, lerp, part, soft, spread, trend } from '../../paper/charts';
+import { brake, both, clamp, dice, donut, heat, lerp, part, soft, spread, trend } from '../../paper/charts';
 import { chip, comes, level, rises, tick, tile } from '../../paper/parts';
 import { circle, curvePath, fillPath, frame, icon, pane, rect, ring, round, strokePath, word } from '../../paper/sheet';
 import { fit, wide } from '../../paper/type';
@@ -60,7 +60,7 @@ function stock({ w, h, t, c, over }) {
   const pts = spread([0.95, 0.78, 0.6, 0.42, 0.9, 0.7, 0.52, 0.36, 0.17], lx + 3, ly + 4, lw - 10, lh - 6);
   const v = there(t, 0.05, 0.7) * 0.76 + 0.24 * part(t, news, news + 2);
   const last = pts.at(-1);
-  const low = part(t, news + 1.5, news + 2, back);
+  const low = part(t, news + 1.5, news + 2, brake);
   const [ix, iy, iw, ih] = inside(list);
   const step = ih / 3;
   return [
@@ -90,7 +90,7 @@ function books({ w, h, t, c, over }) {
   const live = 0.02 * Math.sin(t * 1.1);
   const bars = [[0, 1], [0.56 + live, 1], [0.34 + live, 0.56 + live], [0, 0.34 + live]];
   const ways = bars.map(([low, top], i) => {
-    const v = part(t, grows + i * 0.22, grows + i * 0.22 + 0.5, (q) => back(q, 0.8));
+    const v = part(t, grows + i * 0.22, grows + i * 0.22 + 0.5, (q) => brake(q));
     const down = i === 1 || i === 2;
     const [a, b] = down ? [lerp(top, low, v), top] : [low, lerp(low, top, v)];
     const at = x + step * (i + 0.5);
@@ -115,7 +115,7 @@ function books({ w, h, t, c, over }) {
       donut(rx, ry, r - 4, 8, [shares], ['told']),
       icon('lock', rx, ry, r * 0.72, 'ink', closed ? 1 : 0.35),
       closed && ring(rx, ry, r + 4 + part(t, news + 1.9, news + 2.7) * 12, 'told', 2, 1 - part(t, news + 1.9, news + 2.7)),
-      [0, 1, 2].map((i) => [circle(sx + 8, sy + i * 23 + 9, 7.5, 'g1'), ticks[i] > 0 && tick(sx + 8, sy + i * 23 + 9, 7.5, ticks[i]), word(c[6 + i], sx + 24, sy + i * 23 + 13.6, SIZE, 'ink')]),
+      [0, 1, 2].map((i) => [circle(sx + 8, sy + i * 23 + 9, 7.5, 'g1'), ticks[i] > 0 && circle(sx + 8, sy + i * 23 + 9, 7.5 * brake(ticks[i]), 'told'), word(c[6 + i], sx + 24, sy + i * 23 + 13.6, SIZE, 'ink')]),
     ]),
   ];
 }
@@ -150,7 +150,7 @@ function funnel({ w, h, t, c, over }) {
       [0, 1, 2].map((i) => word(c[1 + i], x + step * i + (i ? 8 : 0), y - 10.6, fit(c[1 + i], SIZE, step - 10, LEAST), i === 1 ? 'ink' : 'lead', there(t, i * 0.12, 0.3), 'start', i === 1)),
     ]),
     visual(zones, 1, t, c[4], [0, 1, 2].map((i) => {
-      const v = [0.88, 0.52, 0.7][i] * back(there(t, 0.15 + i * 0.1, 0.7), 0.6) + 0.04 * part(t, news + i * 0.6, news + i * 0.6 + 0.7);
+      const v = [0.88, 0.52, 0.7][i] * brake(there(t, 0.15 + i * 0.1, 0.7)) + 0.04 * part(t, news + i * 0.6, news + i * 0.6 + 0.7);
       return measured(zx, zy + i * each, zw, each, c[5 + i], v, 'told', 0.8);
     })),
   ];
@@ -207,12 +207,12 @@ function tables({ w, h, t, c, over }) {
       const size = [0.82, 0.94, 0.46, 0.64][i] + 0.05 * part(reads, i, i + 1);
       const pts = Array.from({ length: 9 }, (_, n) => [(line * n) / 8, (odd ? 0.3 + 0.35 * dice(n + 9) + (n > 5 ? 0.3 * asks : 0) : 0.35 + 0.045 * n + 0.22 * dice(n + i * 20)) * (step * 0.62)]).map(([px, py]) => [px, step * 0.7 - py]);
       return rises([
-        rect(6, y + 1, w - 12, step - 3, 9, now || fresh > 0 ? 'card' : 'g1', now ? 1 : fresh > 0 ? soft(fresh * 1.6) : 0),
+        rect(6, y + 1, w - 12, step - 3, 3, now || fresh > 0 ? 'card' : 'g1', now ? 1 : fresh > 0 ? soft(fresh * 1.6) : 0),
         i > 0 && rect(14, y - 0.5, w - 28, 1, 0, 'g1'),
         icon('table', cols[0] + 8, mid, 15, 'ink'), word(c[4 + i], cols[0] + 23, mid + 4.7, SIZE, 'ink'),
-        level(cols[1], mid - 4.5, bar, 9, size * back(v, 0.6), 'told', 'g1'),
+        level(cols[1], mid - 4.5, bar, 9, size * brake(v), 'told', 'g1'),
         pane(cols[2], y + step * 0.12, Math.max(line * both(v), 0.01), step * 0.76, [strokePath(curvePath(pts.map(([px, py]) => [px + 2, py])), 'ink', 1.8)]),
-        odd && asks > 0.4 ? chip(cols[3], mid, c[9], { tone: 'ink', size: SIZE, tall: 21, k: lerp(0.8, 1, back(asks)) }) : [mark(cols[3] + 7, mid, v), word(c[8], cols[3] + 21, mid + 4.7, SIZE, 'lead', v)],
+        odd && asks > 0.4 ? chip(cols[3], mid, c[9], { tone: 'ink', size: SIZE, tall: 21, k: lerp(0.8, 1, brake(asks)) }) : [mark(cols[3] + 7, mid, v), word(c[8], cols[3] + 21, mid + 4.7, SIZE, 'lead', v)],
       ], (t - i * 0.05) / 0.32);
     }),
   ];
@@ -241,7 +241,7 @@ function lake({ w, h, t, c }) {
   const size = (i) => 0.3 + 0.045 * (i - n + 6) + 0.26 * dice(i + 40);
   const chart = b + 16;
   const each = (w - 14 - chart) / 6;
-  const bars = pane(chart, y - 6, each * 6, high + 6, Array.from({ length: 8 }, (_, i) => { const k = n + i - 1; const x = (i - goes) * each; const v = i === 6 ? both(clamp((beat % 1) * 1.8 - 0.2)) : i > 6 ? 0 : 1; const tall = (high + 2) * Math.min(size(k), 0.96) * v * back(there(t, 0.25 + i * 0.05, 0.6), 0.7); return rect(x - each + 3, high + 6 - tall, each - 6, tall, 4, i === 6 ? 'ink' : 'told'); }));
+  const bars = pane(chart, y - 6, each * 6, high + 6, Array.from({ length: 8 }, (_, i) => { const k = n + i - 1; const x = (i - goes) * each; const v = i === 6 ? both(clamp((beat % 1) * 1.8 - 0.2)) : i > 6 ? 0 : 1; const tall = (high + 2) * Math.min(size(k), 0.96) * v * brake(there(t, 0.25 + i * 0.05, 0.6)); return rect(x - each + 3, high + 6 - tall, each - 6, tall, 4, i === 6 ? 'ink' : 'told'); }));
   return rises([
     tile(0, 0, a - 4, h, { title: c[0], tone: 'screen' }), tile(a + 4, 0, b - a - 8, h, { title: c[1], tone: 'screen' }), tile(b + 4, 0, w - b - 4, h, { title: c[2], tone: 'screen' }),
     pane(0, 0, a - 4, h, loose), pane(0, 0, b - 4, h, neat), bars,

@@ -1,4 +1,4 @@
-import { back, both, bubble, busy, button, chip, clamp, comes, cursor, goes, lerp, level, link, part, rises, soft, tick, travels } from '../../paper/parts';
+import { brake, both, bubble, busy, button, chip, clamp, comes, cursor, goes, lerp, level, link, part, rises, soft, tick, travels } from '../../paper/parts';
 import { circle, drawn, fillPath, frame, group, icon, rect, ring, round, strokePath, word } from '../../paper/sheet';
 import { fit, lines, typed, wide } from '../../paper/type';
 import { AGENT } from './turn';
@@ -25,7 +25,7 @@ function proposal([x, y, w, h], t, c, list, leads = false) {
   const [bx, by] = [x + 8, y + h - 40];
   const [px, py] = travels(t, [[0, x + w * 0.2, y + h + 26], [approved - 0.1, x + w * 0.56, by + 21]], 1.1);
   return [
-    leads ? rises(rect(...now, 14, 'screen'), (t - 0.08) / 0.32) : rect(...now, 14, 'screen'),
+    leads ? rises(rect(...now, 4, 'screen'), (t - 0.08) / 0.32) : rect(...now, 4, 'screen'),
     leads && v <= 0 && busy(x + w / 2, y + h / 2, t, part(t, asked, asked + 0.4) * (1 - opens(t))),
     v > 0 && rises([list(v), button(bx, by, w - 16, 32, c.slice(-2), { size: SIZE, done: part(t, approved, approved + 0.3, (q) => q), press: Math.sin(clamp((t - approved + 0.08) / 0.3) * Math.PI) })], v, 10),
     t > COMES - 0.6 && cursor(px, py, (t - approved) / 0.5, part(t, COMES - 0.5, COMES - 0.1) * (1 - part(t, approved + 1.1, approved + 1.6))),
@@ -51,19 +51,19 @@ function compares({ w, h, t, c }) {
       const sent = part(t, asked + 0.35 + i * 0.1, asked + 0.95 + i * 0.1, (v) => v);
       return [goes(one, { seen: part(t, 0.1, 0.4), v: both(sent), runs: sent }), goes(two, { seen: part(t, 0.1, 0.4), v: wins ? kept : 0, runs: wins ? part(t, at(0.94), proposes, (v) => v) : -1 })];
     }),
-    rises([rect(0, mid - 43, sw, 86, 14, 'screen'), t > asked && frame(0, mid - 43, sw, 86, 14, 'told', 2, 1 - part(t, asked + 1.2, asked + 1.6)), icon('box', sw / 2, mid - 20, 24, 'ink'), said(c[0], sw / 2, mid + 12, sw - 8).map((one) => ({ ...one, 'text-anchor': 'middle' }))], t / 0.32),
+    rises([rect(0, mid - 43, sw, 86, 4, 'screen'), t > asked && frame(0, mid - 43, sw, 86, 4, 'told', 2, 1 - part(t, asked + 1.2, asked + 1.6)), icon('box', sw / 2, mid - 20, 24, 'ink'), said(c[0], sw / 2, mid + 12, sw - 8).map((one) => ({ ...one, 'text-anchor': 'middle' }))], t / 0.32),
     [0, 1, 2].map((i) => {
       const y = i * step;
       const v = part(t, at(0.05 + i * 0.05), at(0.72 + i * 0.05), both);
       const wins = i === 1;
       return rises(group([
-        rect(mx, y, mw, tall, 12, 'screen'), wins && kept > 0 && frame(mx, y, mw, tall, 12, 'told', 2.4, kept),
+        rect(mx, y, mw, tall, 4, 'screen'), wins && kept > 0 && frame(mx, y, mw, tall, 4, 'told', 2.4, kept),
         mw > 116 && icon('truck', mx + 18, y + tall * 0.36, 17, 'ink'), word(c[1 + i], mx + (mw > 116 ? 34 : 11), y + tall * 0.36 + 4.7, fit(c[1 + i], SIZE, mw - (mw > 116 ? 42 : 16), LEAST), 'ink'),
         level(mx + 12, y + tall * 0.7, mw - 24, 7, reach[i] * v, wins || kept <= 0 ? 'told' : 'g3', 'g1'),
         wins && kept > 0 && tick(mx + mw - 7, y + 6, 8.5, kept),
       ], { alpha: wins ? 1 : 1 - 0.5 * kept }), (t - 0.04 * i) / 0.32);
     }),
-    proposal(box, t, c, () => [[0, 1, 2].map((i) => { const s = Math.min((box[2] - 32) / 3, 38); return comes([rect(box[0] + 10 + i * (s + 6), 10, s, s, 9, 'told'), icon('box', box[0] + 10 + i * (s + 6) + s / 2, 10 + s / 2, s * 0.56, 'ink')], box[0] + 10 + i * (s + 6) + s / 2, 10 + s / 2, (t - proposes - i * 0.12) / 0.35, 0.5); }), said(c[4], box[0] + 13, Math.min((box[2] - 32) / 3, 38) + 32, box[2] - 22)], true),
+    proposal(box, t, c, () => [[0, 1, 2].map((i) => { const s = Math.min((box[2] - 32) / 3, 38); return comes([rect(box[0] + 10 + i * (s + 6), 10, s, s, 3, 'told'), icon('box', box[0] + 10 + i * (s + 6) + s / 2, 10 + s / 2, s * 0.56, 'ink')], box[0] + 10 + i * (s + 6) + s / 2, 10 + s / 2, (t - proposes - i * 0.12) / 0.35, 0.5); }), said(c[4], box[0] + 13, Math.min((box[2] - 32) / 3, 38) + 32, box[2] - 22)], true),
   ];
 }
 
@@ -84,7 +84,7 @@ function reviews({ w, h, t, c }) {
   const ends = [box[0] + 34, 40];
   const seen = part(t, 0.05, 0.35);
   return [
-    rises(rect(0, 0, room, h, 14, 'screen'), t / 0.32),
+    rises(rect(0, 0, room, h, 4, 'screen'), t / 0.32),
     { ...ring(cx, cy, 1, 'g1', 2), tag: 'path', kind: 'stroke', d: `M${round(cx)} ${round(cy - ry)}A${round(rx)} ${round(ry)} 0 1 1 ${round(cx - 0.1)} ${round(cy - ry)}Z`, 'stroke-width': 12, opacity: round(seen) },
     rises(lines(c[0], SIZE, rx * 1.35).map((one, i, all) => word(one, cx, cy + 5 + (i - (all.length - 1) / 2) * 18, fit(one, SIZE, rx * 1.4, LEAST), 'lead', 1, 'middle')), t / 0.32),
     Array.from({ length: N }, (_, i) => {
@@ -98,7 +98,7 @@ function reviews({ w, h, t, c }) {
     }),
     ring(lens[0], lens[1] + 1, 19, 'ink', 3, seen), strokePath(`M${round(lens[0] + 14.5)} ${round(lens[1] + 15.5)}l9 9`, 'ink', 4.5, seen), circle(lens[0], lens[1] + 1, 17.5, 'told', seen * 0.24 * (0.6 + 0.4 * Math.sin(t * 4))),
     t > off && t < proposes + 0.3 && (() => { const v = both((t - off) / 0.7); const way = link([lens[0], lens[1]], ends, 'h', 0.6); return [drawn(way.d, v, 'g2', 2), paper(...way.at(v), 1, 'ink')]; })(),
-    proposal(box, t, c, () => { const fixed = part(t, proposes + 0.6, proposes + 0.95); return [rect(box[0] + 10, 10, 50, 58, 8, 'paper'), [0, 1, 2, 3].map((i) => rect(box[0] + 18, 20 + i * 11, i === 3 ? 20 : 34, 4, 2, i === 2 ? 'ink' : 'g2')), fixed > 0 && [rect(box[0] + 18, 42, 34 * fixed, 4, 2, 'told'), tick(box[0] + 60, 14, 8, fixed)], said(c[1], box[0] + 13, 90, box[2] - 22)]; }),
+    proposal(box, t, c, () => { const fixed = part(t, proposes + 0.6, proposes + 0.95); return [rect(box[0] + 10, 10, 50, 58, 3, 'paper'), [0, 1, 2, 3].map((i) => rect(box[0] + 18, 20 + i * 11, i === 3 ? 20 : 34, 4, 2, i === 2 ? 'ink' : 'g2')), fixed > 0 && [rect(box[0] + 18, 42, 34 * fixed, 4, 2, 'told'), tick(box[0] + 60, 14, 8, fixed)], said(c[1], box[0] + 13, 90, box[2] - 22)]; }),
   ];
 }
 
@@ -125,18 +125,18 @@ function decides({ w, h, t, c }) {
     goes(link([sw, mid], [dx - dr - 2, mid]), { seen: part(t, 0.1, 0.4), v: both(enters), runs: enters }),
     [0, 1, 2].map((i) => goes(link([dx + dr + 2, mid], [ox, i * step + tall / 2]), { seen: part(t, 0.1, 0.4), v: i === 1 ? chosen : 0, runs: i === 1 ? part(t, at(0.46), at(0.62), (v) => v) : -1 })),
     goes(to, { seen: part(t, 0.1, 0.4), v: part(t, at(0.6), at(0.72)), runs: part(t, at(0.6), at(0.74), (v) => v) }),
-    rises([rect(0, mid - 36, sw, 72, 14, 'screen'), icon('building', sw / 2, mid - 11, 22, 'ink'), word(c[0], sw / 2, mid + 21, fit(c[0], SIZE, sw - 6, LEAST), 'ink', 1, 'middle')], t / 0.32),
-    group([rect(dx - dr, mid - dr, dr * 2, dr * 2, 7, 'ink'), thinks > 0 && frame(dx - dr - 5, mid - dr - 5, dr * 2 + 10, dr * 2 + 10, 10, 'told', 2, thinks)], { turn: 45 + 90 * part(t, asked + 0.8, at(0.5), both), ox: dx, oy: mid, alpha: part(t, 0.05, 0.35) }),
+    rises([rect(0, mid - 36, sw, 72, 4, 'screen'), icon('building', sw / 2, mid - 11, 22, 'ink'), word(c[0], sw / 2, mid + 21, fit(c[0], SIZE, sw - 6, LEAST), 'ink', 1, 'middle')], t / 0.32),
+    group([rect(dx - dr, mid - dr, dr * 2, dr * 2, 3, 'ink'), thinks > 0 && frame(dx - dr - 5, mid - dr - 5, dr * 2 + 10, dr * 2 + 10, 3, 'told', 2, thinks)], { turn: 45 + 90 * part(t, asked + 0.8, at(0.5), both), ox: dx, oy: mid, alpha: part(t, 0.05, 0.35) }),
     icon('split', dx, mid, dr * 1.05, 'onInk', part(t, 0.05, 0.35)),
     [0, 1, 2].map((i) => {
       const y = i * step;
       const lit = i === 1 ? chosen : 0;
       const looked = thinks > 0 && looks === i ? 1 : 0;
-      return rises(group([rect(ox, y, ow, tall, 12, 'screen'), lit > 0 && rect(ox, y, ow, tall, 12, 'told', lit), looked > 0 && frame(ox, y, ow, tall, 12, 'told', 2), icon(['phone', 'mail', 'clock'][i], ox + ow / 2, y + tall / 2 - 9, 18, 'ink'), word(c[1 + i], ox + ow / 2, y + tall / 2 + 15, fit(c[1 + i], SIZE, ow - 8, LEAST), 'ink', 1, 'middle')], { alpha: i === 1 ? 1 : 1 - 0.5 * chosen }), (t - 0.04 * i) / 0.32);
+      return rises(group([rect(ox, y, ow, tall, 4, 'screen'), lit > 0 && rect(ox, y, ow, tall, 4, 'told', lit), looked > 0 && frame(ox, y, ow, tall, 4, 'told', 2), icon(['call', 'mail', 'clock'][i], ox + ow / 2, y + tall / 2 - 9, 18, 'ink'), word(c[1 + i], ox + ow / 2, y + tall / 2 + 15, fit(c[1 + i], SIZE, ow - 8, LEAST), 'ink', 1, 'middle')], { alpha: i === 1 ? 1 : 1 - 0.5 * chosen }), (t - 0.04 * i) / 0.32);
     }),
-    rises(rect(...now, 14, 'screen'), (t - 0.08) / 0.32), letters <= 0 && busy(box[0] + box[2] / 2, mid, t, part(t, asked, asked + 0.4) * (1 - opens(t + proposes - at(0.72)))),
+    rises(rect(...now, 4, 'screen'), (t - 0.08) / 0.32), letters <= 0 && busy(box[0] + box[2] / 2, mid, t, part(t, asked, asked + 0.4) * (1 - opens(t + proposes - at(0.72)))),
     t > proposes - 0.35 && proposal(box, t, c, () => []),
-    letters > 0 && [rect(box[0] + 8, 8, box[2] - 16, h - 56, 9, 'card', soft(letters * 12)), rows.map((one, i) => { const has = typed(one, Math.max(rest, 0) / one.length); rest -= one.length + 1; return word(has, box[0] + 17, 28 + i * 17.5, SIZE, 'ink'); })],
+    letters > 0 && [rect(box[0] + 8, 8, box[2] - 16, h - 56, 3, 'card', soft(letters * 12)), rows.map((one, i) => { const has = typed(one, Math.max(rest, 0) / one.length); rest -= one.length + 1; return word(has, box[0] + 17, 28 + i * 17.5, SIZE, 'ink'); })],
   ];
 }
 
@@ -149,7 +149,7 @@ function tries({ w, h, t, c }) {
   const pace = [0.52, 1, 0.76];
   const v = part(t, at(0.05), at(1), (q) => q);
   const picture = (i, x, y, pw, ph, tone = 'told') => [
-    rect(x, y, pw, ph, 8, i === 1 ? tone : 'g1'),
+    rect(x, y, pw, ph, 3, i === 1 ? tone : 'g1'),
     i === 0 && [circle(x + pw * 0.5, y + ph * 0.5, Math.min(pw, ph) * 0.26, 'toldMid')],
     i === 1 && [circle(x + pw * 0.72, y + ph * 0.32, Math.min(pw, ph) * 0.13, 'paper'), fillPath(`M${round(x + pw * 0.1)} ${round(y + ph * 0.9)}L${round(x + pw * 0.4)} ${round(y + ph * 0.36)}L${round(x + pw * 0.58)} ${round(y + ph * 0.66)}L${round(x + pw * 0.7)} ${round(y + ph * 0.5)}L${round(x + pw * 0.92)} ${round(y + ph * 0.9)}Z`, 'ink')],
     i === 2 && [0, 1, 2].map((k) => rect(x + pw * (0.2 + k * 0.22), y + ph * (0.62 - k * 0.16), pw * 0.16, ph * (0.2 + k * 0.16), 3, 'toldMid')),
@@ -162,7 +162,7 @@ function tries({ w, h, t, c }) {
       const run = clamp((pace[i] * v + (i === 2 ? 0.1 : i === 0 ? 0.05 : 0) * Math.sin(v * Math.PI)) * 0.94);
       const stays = Math.min(run, clamp(((ends[i] - at(0.05)) / (at(1) - at(0.05))) * pace[i]));
       return rises(group([
-        rect(x, 0, cw, h, 14, 'screen'), i === 1 && wins > 0 && frame(x, 0, cw, h, 14, 'told', 2.6, wins),
+        rect(x, 0, cw, h, 4, 'screen'), i === 1 && wins > 0 && frame(x, 0, cw, h, 4, 'told', 2.6, wins),
         picture(i, x + 9, 32 + Math.max(h - 74 - (cw - 18) * 1.25, 0) / 2, cw - 18, Math.min(h - 74, (cw - 18) * 1.25)), word(c[i], x + 12, 21, SIZE + 1, 'ink', 1, 'start', true),
         i === 1 ? wins > 0 && tick(x + cw - 18, 16.5, 8, wins) : out > 0 && icon('x', x + cw - 18, 16.5, 14, 'lead', out),
         icon('user', x + 17, h - 21, 14, 'lead'), level(x + 29, h - 25, cw - 41, 8, stays, out > 0 ? 'g3' : 'told', 'g1'),
@@ -199,13 +199,13 @@ function asks({ w, h, t, c }) {
   return [
     bubble(0, 0, room, c[0], { size: SIZE, tone: 'chip', v: part(t, 0.02, 0.32), letters: 1, pad: 12 }),
     rises([
-      rect(0, top, room, h - top, 14, 'plate'),
+      rect(0, top, room, h - top, 4, 'plate'),
       group([word(typed(first, one), x0, y0, CODE, 'paper'), word(text, x0, y0 + line, CODE, right > 0 ? 'told' : 'paper'), fails > 0 && back0 <= 0 && strokePath(`M${round(under[0])} ${round(y0 + line + 6)}${Array.from({ length: Math.floor(under[1] / 6) }, (_, i) => `q1.5 ${i % 2 ? 3 : -3} 3 0t3 0`).join('')}`, 'told', 1.8)], { x: shake }),
       caret && rect(x0 + 2 + wide(now[0], CODE), now[1] - 15, 2, 20, 1, 'told'),
-      fails > 0 && right <= 0 && chip(x0 - 4, top + note + 12, c[4], { tone: 'paper', ink: 'onVolt', size: SIZE, has: 'alert', tall: 26, k: lerp(0.9, 1, back(fails)), alpha: soft(fails * 2) * (1 - part(t, at(0.74), at(0.8))) }),
-      right > 0 && chip(x0 - 4, top + note + 12, c[5], { tone: 'told', size: SIZE, has: 'tick', tall: 26, k: lerp(0.9, 1, back(right)), alpha: soft(right * 2) }),
+      fails > 0 && right <= 0 && chip(x0 - 4, top + note + 12, c[4], { tone: 'paper', ink: 'onVolt', size: SIZE, has: 'alert', tall: 26, k: lerp(0.9, 1, brake(fails)), alpha: soft(fails * 2) * (1 - part(t, at(0.74), at(0.8))) }),
+      right > 0 && chip(x0 - 4, top + note + 12, c[5], { tone: 'told', size: SIZE, has: 'tick', tall: 26, k: lerp(0.9, 1, brake(right)), alpha: soft(right * 2) }),
     ], (t - 0.05) / 0.32),
-    proposal(box, t, c, () => { const step = Math.min((h - 48) / 3, 34); return [0, 1, 2].map((i) => rises([rect(box[0] + 8, 8 + i * step, box[2] - 16, step - 4, 8, 'card'), icon(['store', 'building', 'factory'][i], box[0] + 22, 6 + (i + 0.5) * step, 15, 'ink'), word(c[6 + i], box[0] + 36, 6 + (i + 0.5) * step + 4.7, fit(c[6 + i], SIZE, box[2] - 50, LEAST), 'ink')], (t - proposes - i * 0.12) / 0.3)); }),
+    proposal(box, t, c, () => { const step = Math.min((h - 48) / 3, 34); return [0, 1, 2].map((i) => rises([rect(box[0] + 8, 8 + i * step, box[2] - 16, step - 4, 3, 'card'), icon(['store', 'building', 'factory'][i], box[0] + 22, 6 + (i + 0.5) * step, 15, 'ink'), word(c[6 + i], box[0] + 36, 6 + (i + 0.5) * step + 4.7, fit(c[6 + i], SIZE, box[2] - 50, LEAST), 'ink')], (t - proposes - i * 0.12) / 0.3)); }),
   ];
 }
 
@@ -224,7 +224,7 @@ function gathers({ w, h, t, c }) {
   const got = turns.map((when) => part(t, when + long * 2, when + long * 2 + 0.35));
   const working = t > asked && t < proposes;
   return [
-    rises([rect(0, 0, room, h, 14, 'screen')], t / 0.32),
+    rises([rect(0, 0, room, h, 4, 'screen')], t / 0.32),
     spots.map(([x, y], i) => {
       const off = Math.hypot(x - cx, y - cy);
       const a = [cx + ((x - cx) / off) * (core + 3), cy + ((y - cy) / off) * (core + 3)];
@@ -246,7 +246,7 @@ function gathers({ w, h, t, c }) {
       circle(cx, cy, core, 'ink'), [0, 1, 2].map((i) => got[i] > 0 && { ...strokePath(arcOf(cx, cy, core + 6, i / 3, i / 3 + 0.31 * got[i]), 'told', 4) }),
       working && ring(cx, cy, core + 6 + ((t * 16) % 16), 'g3', 1.5, 1 - ((t * 16) % 16) / 16), icon('layers', cx, cy, 24, 'onInk'),
     ], cx, cy, t / 0.3),
-    proposal(box, t, c, () => { const step = Math.min((h - 48 - 22) / 3, 26); return [said(c[0], box[0] + 12, 22, box[2] - 20).slice(0, h > 200 ? 3 : 2), [0, 1, 2].map((i) => { const y = h - 48 - (3 - i) * step; const v = (t - proposes - 0.1 - i * 0.15) / 0.35; return rises([icon(icons[i], box[0] + 20, y + step / 2, 15, 'ink'), level(box[0] + 33, y + step / 2 - 4, box[2] - 46, 8, [0.42, 0.86, 0.3][i] * back(v), i === 1 ? 'ink' : 'told', 'g1')], v); })]; }),
+    proposal(box, t, c, () => { const step = Math.min((h - 48 - 22) / 3, 26); return [said(c[0], box[0] + 12, 22, box[2] - 20).slice(0, h > 200 ? 3 : 2), [0, 1, 2].map((i) => { const y = h - 48 - (3 - i) * step; const v = (t - proposes - 0.1 - i * 0.15) / 0.35; return rises([icon(icons[i], box[0] + 20, y + step / 2, 15, 'ink'), level(box[0] + 33, y + step / 2 - 4, box[2] - 46, 8, [0.42, 0.86, 0.3][i] * brake(v), i === 1 ? 'ink' : 'told', 'g1')], v); })]; }),
   ];
 }
 const arcOf = (cx, cy, r, from, to) => { const [a, b] = [from, to].map((v) => v * Math.PI * 2 - Math.PI / 2); return `M${round(cx + Math.cos(a) * r)} ${round(cy + Math.sin(a) * r)}A${round(r)} ${round(r)} 0 ${to - from > 0.5 ? 1 : 0} 1 ${round(cx + Math.cos(b) * r)} ${round(cy + Math.sin(b) * r)}`; };

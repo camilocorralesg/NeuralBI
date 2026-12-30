@@ -1,4 +1,4 @@
-import { back, both, clamp, dice, left, lerp, mod, near, part, quick, soft, spring, TAU } from './move';
+import { brake, both, clamp, dice, left, lerp, mod, near, part, quick, soft, spring, TAU } from './move';
 import { WORDS } from './letters';
 
 /**
@@ -54,7 +54,7 @@ const model = {
     });
     const beat = left(since, 0.62, 0.6);
     pen.ring(0, 0, big + (1 - beat) * big * 0.32, 1.5 * beat, 'ink', beat);
-    pen.disc(0, 0, big * back(clamp((t - 0.15) / 0.75), 0.7) * (1 + left(since, 0.55, 0.35) * 0.03), 'ink');
+    pen.disc(0, 0, big * brake(clamp((t - 0.15) / 0.75)) * (1 + left(since, 0.55, 0.35) * 0.03), 'ink');
     HEART.forEach((seat, i) => {
       const { x, y, on, push } = dot(seat, said(0));
       const comes = quick((t - dice(i) * 0.45) / 0.75);
@@ -63,7 +63,7 @@ const model = {
       pen.disc(sx * big * 0.93, sy * big * 0.93, big * lerp(0.02, 0.066, on) * (1 + push * 0.4), pen.mix('ink', on > 0.5 ? 'paper' : 'pale', comes * 3 - 2));
     });
     seats.forEach(([x, y], k) => {
-      const grown = back(clamp((t - 0.55 - k * 0.06) / 0.6)) * (1 + left(since, 1.12, 0.45) * 0.08);
+      const grown = brake(clamp((t - 0.55 - k * 0.06) / 0.6)) * (1 + left(since, 1.12, 0.45) * 0.08);
       const [, figure, lines] = REPORTS[k];
       pen.box(x, y, cw * 2 * grown, ch * 2 * grown, 2.6, 'paper');
       const [fx, fr] = [x + figure * cw * grown, ch * 0.76 * grown];
@@ -83,7 +83,7 @@ const DROPS = 330;
 const lake = {
   many: DROPS + 5, still: 3.4,
   make() {
-    const [x, y] = [spring(0, 40, 11), spring(0, 40, 11)];
+    const [x, y] = [spring(0, 40), spring(0, 40)];
     return {
       draw(pen, { t, dt, w, h, at, near: counts }) {
         const step = Math.sqrt((4 * w * h) / DROPS);
@@ -93,7 +93,7 @@ const lake = {
         const goal = [lerp(Math.sin(t * 0.46 - 0.6) * (w - hw - gx * 0.6), at[0], counts), lerp(Math.sin(t * 0.67) * (h - hh - gy * 0.6), at[1], counts)];
         const cx = x.go(clamp(goal[0], -w + hw + 2, w - hw - 2), dt);
         const cy = y.go(clamp(goal[1], -h + hh + 2, h - hh - 2), dt);
-        const grown = back(clamp((t - 0.35) / 0.7), 1);
+        const grown = brake(clamp((t - 0.35) / 0.7));
         const [ww, wh] = [hw * grown, hh * grown];
         pen.box(cx, cy, ww * 2 + 2.4, wh * 2 + 2.4, 5.4, 'ink');
         pen.box(cx, cy, ww * 2, wh * 2, 4.4, 'paper');
@@ -105,7 +105,7 @@ const lake = {
           const wave = Math.sin(px * 0.085 + t * 1.15 + Math.sin(py * 0.07 - t * 0.6) * 1.7) * Math.cos(py * 0.06 + t * 0.42);
           // How far into the window it is: at its edge there is nothing, so that neither the data nor the bars are cut by it.
           const deep = Math.min(ww - Math.abs(px - cx), wh - Math.abs(py - cy));
-          const size = step * (0.18 + 0.13 * wave) * part(t - dice(i) * 0.4, 0, 0.5, back) * clamp(Math.abs(deep) / 3 - (deep < 0 ? 0.45 : 0));
+          const size = step * (0.18 + 0.13 * wave) * part(t - dice(i) * 0.4, 0, 0.5, brake) * clamp(Math.abs(deep) / 3 - (deep < 0 ? 0.45 : 0));
           if (deep < 0) { pen.disc(px, py + wave * step * 0.13, size, 'ink'); continue; }
           // Each column of the lake has its own level: the window only shows it.
           const level = 0.5 + 0.34 * Math.sin(c * 1.9 + 0.6) * Math.cos(t * 0.5 + c * 0.7) + 0.1 * Math.sin(t * 0.9 + c);
@@ -131,7 +131,7 @@ const rows = {
   many: 9 * (CELLS + 4) + 5, still: 4.1,
   make() {
     const seen = ROWS.map(() => 0);
-    const who = [0, 1, 2].map(() => spring(0, 190, 19));
+    const who = [0, 1, 2].map(() => spring(0, 190));
     let looks = 0;
     return {
       draw(pen, { t, dt, w, h, at, near: counts }) {
@@ -142,7 +142,7 @@ const rows = {
         const over = Math.round((at[1] - top) / step);
         looks = counts > 0.4 && ROWS[over] !== undefined ? ROWS[over] : Math.floor(Math.max(t - 0.3, 0) / 2.5) % 3;
         const eye = stands ? [0, -h + 14.5] : [w - 16.5, 0];
-        const comes = part(t, 0, 0.6, back);
+        const comes = part(t, 0, 0.6, brake);
         const lids = ROWS.map((owner, r) => { seen[r] = near(seen[r], owner === looks ? 1 : 0, dt, 5.5); return seen[r]; });
         // What they are given goes from who looks to each of their rows.
         ROWS.forEach((_, r) => {
@@ -161,8 +161,8 @@ const rows = {
           for (let c = 0; c < CELLS; c += 1) {
             // The dots of a row that can be read swell until they are one line, from the end that is nearest to who looks.
             const mine = clamp(on * 1.9 - ((CELLS - 1 - c) / CELLS) * 0.9);
-            const swell = back(mine, 0.9);
-            const r1 = lerp(0.62, thick, swell) * part(t - c * 0.012 - r * 0.02, 0, 0.35, back);
+            const swell = brake(mine);
+            const r1 = lerp(0.62, thick, swell) * part(t - c * 0.012 - r * 0.02, 0, 0.35, brake);
             const joined = c && c < CELLS - 1 ? soft(mine * 2 - 1) : 0;
             pen.box(start + c * gap, y, lerp(r1 * 2, gap + 0.5, joined), r1 * 2, lerp(r1, 0, joined), pen.mix('deep', 'ink', mine * 1.6));
           }
@@ -190,7 +190,7 @@ const story = {
     const wide = Math.min(w - 3, 82);
     const [top, tall] = [-h + 6, h * 0.92];
     const dip = lerp(DIPS[mod(turn, 3)], clamp(at[0] / (2 * wide) + 0.5, 0.16, 0.9), counts);
-    const fell = part(now, 1, 1.5, back) * (1 - part(now, LOOP - 0.9, LOOP - 0.2));
+    const fell = part(now, 1, 1.5, brake) * (1 - part(now, LOOP - 0.9, LOOP - 0.2));
     const rises = (v) => 0.2 + 0.62 * v + 0.07 * Math.sin(v * 9 + 0.5) + 0.035 * Math.sin(v * 21 + t * 0.6);
     const curve = (v) => clamp(rises(v) - fell * (0.2 + 0.5 * dip) * Math.exp(-(((v - dip) / (v > dip ? 0.12 : 0.075)) ** 2)), 0.02, 1);
     const spot = (v) => [(v * 2 - 1) * wide, top + (1 - curve(v)) * tall];

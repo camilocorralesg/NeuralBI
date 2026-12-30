@@ -102,13 +102,13 @@ export const RESULTS = [
   {
     es: {
       name: 'Tinta animada',
-      way: 'Las tarjetas suben en blanco sobre el mismo papel de las industrias, y cada una se imprime cuando se ve.',
+      way: 'Las tarjetas ya están sobre el mismo papel de las industrias, y cada imagen se imprime cuando se ve.',
       section: 'Lo que cambia, en seis tarjetas y sin una sola cifra: cada imagen es una escena corta impresa en puntos. Tres barras quedan a la misma altura, las hojas pasan solas, el robot marca lo que llega y un dato intenta salir del candado.',
       tryIt: 'Ponga el cursor sobre una tarjeta: la escena se mueve y el círculo se llena de tinta desde donde usted entró. Al salir, vuelve a quedarse quieta. En el celular, tóquela.',
     },
     en: {
       name: 'Animated ink',
-      way: 'The cards come up blank over the same paper of the industries, and each one is printed when it is seen.',
+      way: 'The cards are already over the same paper of the industries, and each picture is printed when it is seen.',
       section: 'What changes, in six cards and without a single figure: each picture is a short scene printed in dots. Three bars end at the same height, the sheets go by themselves, the robot ticks what arrives and a piece of data tries to leave the padlock.',
       tryIt: 'Put the cursor on a card: the scene moves and the circle fills with ink from where you came in. When you leave, it is still again. On a phone, tap it.',
     },
@@ -133,18 +133,18 @@ export const INSTEAD = [
   },
 ];
 
-/** How «Preguntas frecuentes» looks and moves. */
+/** How «Preguntas frecuentes» looks and moves. It is on no page: each question is answered where it comes up. */
 export const QUESTIONS = [
   {
     es: {
       name: 'Cuatro discos',
-      way: 'Los círculos de los resultados toman color, se despegan del papel y caen: son las cuatro preguntas. Una se abre sola.',
+      way: 'Cuatro discos caen sobre el papel: son las cuatro preguntas. Una se abre sola.',
       section: 'Cada pregunta es un disco con peso. El que se abre crece hasta que cabe su respuesta y empuja a los demás. Al escribir una pregunta, crece el disco que más se le parece.',
       tryIt: 'Abra un disco, lance otro con el cursor, o escriba «¿cuánto demora?». Si su pregunta no está, pasa escrita al formulario.',
     },
     en: {
       name: 'Four discs',
-      way: 'The circles of the results take colour, come off the paper and fall: they are the four questions. One opens by itself.',
+      way: 'Four discs fall on the paper: they are the four questions. One opens by itself.',
       section: 'Each question is a disc with weight. The one that opens grows until its answer fits and pushes the others away. As a question is written, the disc that is most like it grows.',
       tryIt: 'Open a disc, throw another one with the cursor, or write “how long does it take?”. If your question is not there, it goes already written to the form.',
     },

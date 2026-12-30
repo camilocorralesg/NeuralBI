@@ -340,29 +340,20 @@ describe('The closing: its form', () => {
 describe('The footer', () => {
   const links = (container) => [...container.querySelectorAll('footer a')].map((link) => [link.textContent.trim(), link.getAttribute('href')]);
 
-  const LEARN = 'https://learn.microsoft.com/en-us/';
-  const LEADS = {
-    powerBiDocs: `${LEARN}power-bi/`, directLake: `${LEARN}fabric/get-started/direct-lake-overview`, enterpriseData: `${LEARN}power-bi/guidance/`,
-    powerAppsDocs: `${LEARN}power-apps/`, pcfReact: `${LEARN}power-apps/developer/component-framework/overview`, modelDriven: `${LEARN}power-apps/maker/`,
-    powerAutomateDocs: `${LEARN}power-automate/`, headlessRpa: `${LEARN}power-automate/desktop-flows/introduction`, cloudFlows: `${LEARN}power-automate/guidance/`,
-    copilotDocs: `${LEARN}microsoft-copilot-studio/`, genAi: `${LEARN}microsoft-copilot-studio/nlu-gpt-overview`, actionPlugins: `${LEARN}microsoft-copilot-studio/advanced-plugin-actions`,
-    privacyPolicy: '/privacy', termsOfService: '/terms', contactArchitects: 'mailto:automation@aineuralnet.onmicrosoft.com',
-  };
-
-  it.each(LANGUAGES)('leads to the product guides, the legal pages, the mail and LinkedIn, and nowhere else (%s)', (language) => {
+  it.each(LANGUAGES)('is one line: who it is, the legal pages, the mail and LinkedIn (%s)', (language) => {
     const { container } = show(<Foot />, language);
-    const ours = links(container);
-    const { copyright, trademarks, columns, links: names } = dictionaries[language].footer;
-    expect(ours).toEqual(expect.arrayContaining(Object.entries(LEADS).map(([name, to]) => [names[name], to])));
-    const others = ours.filter(([, to]) => !Object.values(LEADS).includes(to));
-    expect(others.filter(([name]) => name)).toEqual([['LinkedIn', 'https://www.linkedin.com/company/neuralnet/']]);
-    [copyright, trademarks, ...Object.values(columns)].forEach((text) => expect(container.textContent).toContain(text));
+    const { copyright, trademarks, links: names } = dictionaries[language].footer;
+    expect(links(container)).toEqual([[names.privacyPolicy, '/privacy'], [names.termsOfService, '/terms'], [names.contact, 'mailto:automation@aineuralnet.onmicrosoft.com'], ['LinkedIn', 'https://www.linkedin.com/company/neuralnet/']]);
+    [copyright, trademarks].forEach((text) => expect(container.textContent).toContain(text));
+    // A page with nothing under it has no columns of links.
+    expect(within(container.querySelector('footer')).getAllByRole('list')).toHaveLength(1);
+    expect(within(container.querySelector('footer')).queryAllByRole('heading')).toHaveLength(0);
   });
 
   it('opens what is out of the site in another tab, without giving it the page', () => {
     const { container } = show(<Foot />);
     const out = [...container.querySelectorAll('a[href^="http"]')];
-    expect(out.length).toBeGreaterThan(10);
+    expect(out).toHaveLength(1);
     out.forEach((link) => { expect(link.target).toBe('_blank'); expect(link.rel).toContain('noopener'); });
   });
 });

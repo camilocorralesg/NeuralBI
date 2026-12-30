@@ -34,9 +34,10 @@ describe('The whole site', () => {
     const main = screen.getByRole('main');
     const foot = container.querySelector('footer');
     const titles = within(main).getAllByRole('heading', { level: 2 }).filter((title) => !foot.contains(title)).map((title) => whole(title.textContent));
-    expect(titles).toEqual([t.manifesto.sectionTitle, t.methodology.sectionTitle, t.arsenal.sectionTitle, CHANNEL_WORDS[language].title, t.verticals.sectionTitle, RESULT_WORDS[language].title, t.faq.sectionTitle, `${t.footerCta.headlinePart1} ${t.footerCta.headlinePart2.replaceAll('*', '')}`].map(whole));
+    expect(titles).toEqual([t.manifesto.sectionTitle, t.methodology.sectionTitle, t.arsenal.sectionTitle, CHANNEL_WORDS[language].title, t.verticals.sectionTitle, RESULT_WORDS[language].title, `${t.footerCta.headlinePart1} ${t.footerCta.headlinePart2.replaceAll('*', '')}`].map(whole));
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(within(main).getAllByRole('textbox').length).toBeGreaterThanOrEqual(4);
+    // The form is the only place where something is written.
+    expect(within(main).getAllByRole('textbox')).toHaveLength(3);
   });
 
   it('leads, from its header and its buttons, to places of its own page', () => {
