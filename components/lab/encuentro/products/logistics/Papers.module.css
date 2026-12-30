@@ -1,0 +1,62 @@
+/* Printed paper: white whatever the ground is, and what is read in it is marked with a pen. */
+.paper { --soft: #4a5047; --rule: #e3e6db; --pen: color-mix(in srgb, var(--told) 36%, #ffffff); display: flex; position: relative; flex-direction: column; gap: .7em; min-width: 0; min-height: 0; padding: 1.05em 1.05em .95em; border-radius: .35em; background: #ffffff; color: #0a0b08; box-shadow: 0 0 0 1px rgba(10, 11, 8, .1); transition: opacity .4s var(--ease-out); }
+.paper[data-quiet] { opacity: .55; }
+.paper header { display: grid; gap: .15em; }
+.paper header strong { font-size: max(.97em, 11px); font-weight: 600; letter-spacing: -.015em; white-space: nowrap; }
+.paper :is(small, dt, th) { color: var(--soft); font-size: var(--small); font-weight: 400; line-height: 1.2; }
+.paper dl { display: grid; gap: .42em; margin: 0; }
+.paper dl > div { display: grid; gap: .15em; min-width: 0; }
+.paper dd { margin: 0; font-size: max(.87em, var(--small)); font-weight: 500; white-space: nowrap; }
+.paper .across { gap: 0; }
+.paper .across > div { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; padding: .55em 0; border-top: 1px solid var(--rule); }
+.paper .across > div:only-child { padding: .5em 0 0; }
+.paper mark { position: relative; background: none; color: inherit; isolation: isolate; }
+.paper mark::before { content: ''; position: absolute; z-index: -1; inset: -.16em -.3em; border-radius: .25em; background: var(--pen); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-in-out); }
+.paper mark[data-on]::before { transform: none; }
+
+.paper table { width: 100%; border-collapse: collapse; }
+.paper th { padding: 0 0 .4em; border-bottom: 1.5px solid #0a0b08; text-align: right; }
+.paper td { padding: .5em 0 0; font-size: max(.87em, var(--small)); font-weight: 500; text-align: right; }
+.paper :is(th, td):first-child { text-align: left; }
+.paper :is(th, td):nth-child(2) { text-align: center; }
+.total { display: grid; gap: .2em; justify-items: end; margin: 0; padding-top: .7em; border-top: 1.5px solid #0a0b08; }
+.total strong { font-size: 1.3em; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.code { display: block; flex: none; width: 100%; height: 2.2em; fill: currentcolor; }
+.sign { display: grid; margin-top: auto; }
+.sign svg { width: 5.4em; margin-left: .3em; }
+.sign path { fill: none; stroke: #0a0b08; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sign small { padding-top: .4em; border-top: 1px solid #b3b9a8; }
+
+/* The form of the customs: boxes with their name in them. The value is the one that may be wrong. */
+.paper .boxes { grid-template-columns: 1fr 1.25fr; gap: 0; border: 1.5px solid #0a0b08; border-radius: .2em; }
+.boxes > div { position: relative; padding: .5em .55em .55em; }
+.boxes > div:nth-child(n + 3) { border-top: 1px solid #0a0b08; }
+.boxes > :is([data-box='1'], [data-box='4']) { border-left: 1px solid #0a0b08; }
+.boxes > :is([data-box='2'], [data-box='5']) { grid-column: 1 / -1; }
+.boxes [data-box='5'] dd { display: flex; align-items: center; gap: .55em; font-size: max(1.05em, 11px); font-weight: 600; }
+.boxes [data-box='5'] s { text-decoration: none; }
+.boxes [data-box='5'] s::after { content: ''; position: absolute; top: 50%; right: -.15em; left: -.15em; height: .13em; background: #0a0b08; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease-in-out); }
+.boxes [data-box='5'] b { padding: .1em .3em; border-radius: .25em; background: var(--told); font-weight: 600; opacity: 0; transition: opacity .3s .3s var(--ease-out); }
+.boxes [data-box='5']::after { content: ''; position: absolute; inset: -1.5px; border: .2em solid #0a0b08; border-radius: .3em; opacity: 0; transition: opacity .3s var(--ease-out); }
+.paper[data-state='found'] [data-box='5']::after { opacity: 1; }
+.paper[data-state='fixed'] [data-box='5'] s::after { transform: none; }
+.paper[data-state='fixed'] [data-box='5'] s { opacity: .6; }
+.paper[data-state='fixed'] [data-box='5'] b { opacity: 1; }
+.word { display: grid; margin: 0; }
+.word > span { grid-area: 1 / 1; justify-self: start; padding: .5em .75em; border-radius: 99em; background: var(--told); font-size: var(--small); font-weight: 500; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(-.4em); transition: opacity .3s var(--ease-out), transform .4s var(--ease-out); }
+.word > [data-ink] { background: #0a0b08; color: #ffffff; }
+.word > [data-on] { opacity: 1; transform: none; }
+
+@container product (max-width: 960px) {
+  .paper [data-more], .boxes > :nth-child(-n + 3) { display: none; }
+  .paper { gap: 1em; }
+  .paper .boxes > div:nth-child(n + 4):nth-child(-n + 5) { border-top: 0; }
+}
+
+/* Where the load goes, drawn on its paper. */
+.trip { display: grid; grid-template-columns: auto 1fr; gap: .4em; padding: .2em 0 .1em; }
+.trip svg { grid-column: 1 / -1; width: 100%; }
+.trip :is(path, circle) { fill: #ffffff; stroke: #0a0b08; stroke-width: 1.8; }
+.trip path { stroke-dasharray: 3 3; }
+.trip span { font-size: max(.87em, var(--small)); font-weight: 600; white-space: nowrap; }
+.trip span:last-child { text-align: right; }

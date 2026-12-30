@@ -1,0 +1,48 @@
+/* What the visitor gets first: the four sheets of the blueprint on the table. */
+.section { --told: var(--color-accent); --tall: 1.36; --wide: min(33vw, 480px, calc((100svh - 150px) / 1.36)); --step: calc(var(--wide) * .3); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--wide) + var(--step) * 3); gap: 0 clamp(36px, 4.6vw, 80px); align-items: center; padding: clamp(44px, 7svh, 80px) var(--gutter); overflow: clip; background: var(--ground); color: var(--ink); font-family: var(--font-ui); font-stretch: var(--stretch-ui); }
+.words { max-width: 36rem; }
+.words h2 { color: var(--ink); font-size: clamp(2.25rem, 1.2rem + 2vw, 3.25rem); line-height: 1.06; text-wrap: balance; }
+.lead { max-width: 30em; margin-top: 16px; color: var(--lead); font-size: clamp(1.0625rem, .95rem + .3vw, 1.1875rem); line-height: 1.45; text-wrap: pretty; }
+.pages { display: grid; margin: clamp(18px, 3.4svh, 32px) 0 clamp(20px, 3.8svh, 36px) -16px; }
+.pages button { display: grid; gap: 2px; padding: 11px 16px 12px; border: 0; border-radius: 14px; background: none; color: var(--ink); font: inherit; font-stretch: inherit; text-align: left; cursor: pointer; transition: background-color .28s var(--ease-out); }
+.pages strong { font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -.012em; }
+.pages span { color: var(--lead); font-size: 1rem; line-height: 1.38; }
+.pages button[aria-pressed='true'] { background: var(--card); }
+.pages button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .pages button:hover { background: var(--card); } }
+.go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+.go .call { background: var(--ink); color: #ffffff; box-shadow: none; --lamp: rgb(198 255 52 / .5); }
+.go p { display: flex; gap: 8px; align-items: center; max-width: 19em; font-size: .9375rem; line-height: 1.35; }
+.go svg { flex: none; }
+.go p svg { width: 20px; height: 20px; }
+
+/* The sheets, one beside another and half covered; the one that is told is whole and a little higher. */
+.table { position: relative; height: calc(var(--wide) * var(--tall)); touch-action: pan-y; }
+.sheet { container-type: inline-size; position: absolute; top: 0; left: calc(var(--i) * var(--step)); width: var(--wide); height: 100%; border-radius: 6px; background: #ffffff; box-shadow: 0 1px 2px rgb(10 11 8 / .08), 0 14px 34px -18px rgb(10 11 8 / .34); cursor: pointer; transform: translateY(18px) rotate(calc(var(--off) * .9deg)) scale(.955); transition: transform .7s var(--ease-out), box-shadow .5s var(--ease-out); }
+.sheet > * { transition: opacity .4s var(--ease-out); }
+.sheet:not([data-told]) > * { opacity: .42; }
+.sheet[data-told] { cursor: default; box-shadow: 0 1px 2px rgb(10 11 8 / .08), 0 30px 60px -24px rgb(10 11 8 / .42); transform: none; }
+@media (hover: hover) { .sheet:not([data-told]):hover { transform: translateY(6px) rotate(calc(var(--off) * .9deg)) scale(.955); } .sheet:not([data-told]):hover > * { opacity: .7; } }
+
+.words { transition: opacity .5s var(--ease-out), transform .7s var(--ease-out); }
+.section[data-waits] .words { opacity: 0; transform: translateY(26px); }
+/* They are dealt on the table one after another. */
+.table { transition: none; }
+.section[data-waits] .sheet { transform: translateY(70vh) rotate(calc((var(--i) - 1.5) * 7deg)); }
+.sheet { transition-delay: 0s; }
+.section[data-waits] .sheet { transition-delay: calc(var(--i) * .09s); }
+
+@media (max-width: 1180px) and (min-aspect-ratio: 1/1) { .section { --step: calc(var(--wide) * .2); gap: 0 28px; } .pages span { display: none; } }
+@media (max-aspect-ratio: 1/1) {
+  .section { --tall: 1.44; --wide: min(100vw - 2 * var(--gutter) - 26px, 520px); --step: calc((100vw - 2 * var(--gutter) - var(--wide)) / 3); display: block; padding: 64px var(--gutter) 72px; }
+  .words { display: contents; }
+  .pages { grid-template-columns: 1fr 1fr; gap: 6px; margin: 26px -8px 18px; }
+  .pages button { align-content: center; min-height: 48px; padding: 10px 14px; }
+  .pages strong { font-size: 1rem; }
+  .pages span { display: none; }
+  .go { margin-top: 30px; }
+  .section { display: flex; flex-direction: column; align-items: stretch; }
+  .table { order: 3; }
+  .go { order: 4; }
+}
+@media (prefers-reduced-motion: reduce) { .section, .section * { transition: none !important; } }

@@ -6,8 +6,8 @@ colors:
   surface-1: "#121212"
   surface-2: "#1a1a1a"
   ink-primary: "#ffffff"
-  ink-secondary: "#a1a1aa"
-  ink-tertiary: "#71717a"
+  ink-secondary: "#b8b8b8"
+  ink-tertiary: "#9c9c9c"
   accent: "#c6ff34"
   accent-hover: "#d4ff66"
   accent-ink: "#000000"
@@ -43,47 +43,46 @@ colors:
   device-graphite-lo: "#0d100e"
 typography:
   display:
-    fontFamily: "DM Sans, sans-serif"
-    fontSize: "clamp(2.5rem, 5vw + 1rem, 5rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.04em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 1rem + 4.9vw, 5.5rem)"
+    fontWeight: 500
+    fontStretch: "118%"
+    lineHeight: 1.02
+    letterSpacing: "-0.008em"
   headline:
-    fontFamily: "DM Sans, sans-serif"
-    fontSize: "clamp(2rem, 3vw + 1rem, 3.5rem)"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.03em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.2rem + 2.2vw, 3rem)"
+    fontWeight: 500
+    fontStretch: "118%"
+    lineHeight: 1.05
+    letterSpacing: "-0.008em"
   title:
-    fontFamily: "DM Sans, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 600
+    fontStretch: "108%"
     lineHeight: 1.2
-    letterSpacing: "-0.02em"
-  title-italic:
-    fontFamily: "DM Sans, sans-serif"
-    fontStyle: "italic"
-    fontWeight: 300
-    color: "#c6ff34"
-    letterSpacing: "-0.04em"
+    letterSpacing: "normal"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem)"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)"
     fontWeight: 400
+    fontStretch: "100%"
     lineHeight: 1.6
     letterSpacing: "normal"
   ui:
-    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontWeight: 600
+    fontStretch: "108%"
     letterSpacing: "normal"
   label:
-    fontFamily: "JetBrains Mono, monospace"
+    fontFamily: "Martian Mono, ui-monospace, monospace"
     fontSize: "0.75rem"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.4
-    letterSpacing: "0.05em"
+    letterSpacing: "normal"
   logotype:
-    fontFamily: "Absolut, DM Sans, sans-serif"
+    fontFamily: "Absolut, Archivo, sans-serif"
     fontWeight: 500
 rounded:
   sm: "4px"
@@ -129,6 +128,18 @@ components:
 
 # Design System: NeuralBI
 
+> **What to read.** NeuralBI's home will exist as several whole designs that share an address, and each visit will get one of them by chance (section 8). The first one, «Encuentro», is the home since 2026-12-29.
+>
+> | To work on | Read |
+> | :--- | :--- |
+> | The home, and the legal, thank-you and 404 pages | Section 8, and then [DESIGN.encuentro.md](DESIGN.encuentro.md) |
+> | Type, motion and what loads when, for any page | Sections 3, 6 and 7 |
+> | What the home before this one was like | Sections 1, 2, 4 and 5 |
+>
+> **That home was deleted on 2026-12-29**, at the client's request, with its components and their tests. Its sections stay here as a record, because [DESIGN.encuentro.md](DESIGN.encuentro.md) says what it changes from them: the files of `components/sections/`, `components/graphics/` and `components/mockups/` that they name, and the effects (`AuroraField`, `SectionAtmosphere`, `FloatingLines`, `ShaderButton`, `EdgeBeam`), are not in the repository but in the copy that [BRIEF.md](components/lab/BRIEF.md) lists in point 8. In sections 1 to 7, «the page» and «the live site» are that home, unless they say otherwise.
+>
+> A new site starts from the type, the motion technique and the performance rules in this file. It says in its own file which of the other rules it changes, and why; what it does not mention stands.
+
 ## 1. Overview
 
 **Creative North Star: "The Autonomous Blueprint"**
@@ -166,8 +177,8 @@ The NeuralBI palette is a high-contrast dark scheme built on an absolute black c
 - **Surface Elevation 1** (`#121212`): Elevated cards, bento modules, and floating navigation container canvas.
 - **Surface Elevation 2** (`#1a1a1a`): Inner inset panels, code telemetry blocks, and subtle card partitions.
 - **Ink Primary** (`#ffffff`): Pure white, allocated exclusively to primary headlines and key values.
-- **Ink Secondary** (`#a1a1aa`): Zinc-400 neutral for explanatory paragraphs, feature descriptions, and subtitle copy.
-- **Ink Tertiary** (`#71717a`): Zinc-500 neutral for metadata tags, footer copyright, and deactivated node strokes.
+- **Ink Secondary** (`#b8b8b8`): Untinted grey for explanatory paragraphs, feature descriptions, and subtitle copy (10.6:1 on black). It replaces Zinc-400 (`#a1a1aa`) with the new type; see Typography, Migration.
+- **Ink Tertiary** (`#9c9c9c`): Untinted grey for metadata, captions and the footer's copyright (7.7:1 on black). It replaces Zinc-500 (`#71717a`), which stays only for strokes, dividers and inactive node rings.
 - **Subtle Border** (`#27272a`): 1px structural container boundary maintaining container definition against the dark background.
 - **Glass Border** (`rgba(255, 255, 255, 0.08)`): Faint specular boundary on glass panels and bento cards.
 
@@ -187,7 +198,7 @@ The NeuralBI palette is a high-contrast dark scheme built on an absolute black c
 
 **The Aurora Rule.** Motion in a backdrop is reserved for `AuroraField`, the hero's light reprised as a liquid, grained gradient: one Volt streak on the hero's diagonal and two blooms welling up from the lower corners, breathing against each other on an 18 s swell. Most of the band stays black; the light lives at the edges and behind opaque surfaces. At most two Aurora sections per page (Unified Delivery and the ROI instrument), never adjacent to each other or to the hero. It renders in WebGL at half resolution and 30 fps, pauses offscreen and in hidden tabs, ignores the pointer, paints one still frame under reduced motion and falls back to a static CSS gradient without WebGL. Content on top must sit in a clearing (a radial black shade under the copy, a deeper one under any illustration), and text contrast is measured against the brightest moment of the swell, not the average. An **Aurora stage** is not a section: the light framed inside a bordered panel within the content width (the Industries `MockupStage`, the Manifesto field). Its light never reaches the section band or the page edges, so a stage may sit next to the hero; one stage per section.
 
-**The Quiet Text Floor.** Ink Tertiary (`#71717a`) lands at ~4.4:1 on black, below AA for small text. Labels under 18px that use it must lift to `#85858e` (5.8:1); The Arsenal does this by overriding `--color-ink-3` at section scope, and the product mockups set their tertiary text to `#8f9889` (6.1:1 on the graphite window). Plain Ink Tertiary stays for strokes, dividers and inactive node rings.
+**The Quiet Text Floor.** No text goes below Ink Tertiary: `#9c9c9c` is 7.7:1 on black, so even a 12px label clears AAA. The tertiary before it (`#71717a`, about 4.4:1) was below AA for small text. The product mockups keep their own tertiary, `#8f9889` (6.1:1 on the graphite window).
 
 **The Functional Chromatic Separation Rule.** Green/Volt represents action and velocity; Indigo represents AI logic; Cyan represents enterprise telemetry and data structure. Accents must never be mixed purely for decorative novelty.
 
@@ -197,41 +208,75 @@ The NeuralBI palette is a high-contrast dark scheme built on an absolute black c
 
 ## 3. Typography
 
-The typographic system is aligned with the **NeuralNet** design ecosystem, pairing the modernist, confident geometry of **DM Sans** for display headings and for every control (buttons, navigation, tabs) with the legibility and human clarity of **Inter** for body text, and **JetBrains Mono** for engineering telemetry, labels, and code metrics. Montserrat was retired on 2026-11-06 in NeuralBI and NeuralNet: a third sans next to DM Sans and Inter added weight and no contrast.
+**Decided on 2026-12-22, and on every page since 2026-12-29: «Instrumento», the type system NeuralNet adopted on 2026-12-21.** Two families do all the work. **Archivo**, with its width axis, sets every word; **Martian Mono** sets figures and labels. DM Sans, Inter and JetBrains Mono are retired. The idea is a measuring instrument: wide, firm letters, untinted greys, thin lines instead of halos, and the brand's light on the edges.
 
-**Display Font:** DM Sans (Weights: 600, 700, 800; Fallback: `system-ui, sans-serif`)  
-**Editorial Accent Italic:** DM Sans Italic (Weight: 300; Color: `#c6ff34` Volt Lime; Fallback: `sans-serif`)  
-**Body Font:** Inter (Weights: 400, 500; Fallback: `system-ui, sans-serif`)  
-**UI / Button Font:** DM Sans (Weights: 500, 600, 700; `--font-ui` and `--font-button` point at the display face; Fallback: `system-ui, sans-serif`)  
-**Monospace Font:** JetBrains Mono (Weights: 400, 500, 600; Fallback: `ui-monospace, SFMono-Regular, monospace`)  
+**Text Font:** Archivo (weights 400 to 700, widths 100 % to 118 %; fallback: `Archivo Respaldo`, then `system-ui, sans-serif`)
+**Figures and Labels:** Martian Mono (weights 400 to 700; fallback: `Martian Respaldo`, then `ui-monospace, SFMono-Regular, monospace`)
 **Branded Accent Font:** Absolut, only for the footer's NeuralBI signature, shipped as the seven letters it sets (`public/assets/fonts/AbsolutMedium-signature.woff2`, about 2 KB, subset from `AbsolutMediumReduced.ttf` with fonttools; re-subset it if the signature's text changes).
 
-**Character:** Modernist, structural, and architectonic. Headings command visual authority with tight tracking (`-0.03em` to `-0.04em`); italic accents inject razor-sharp editorial energy in radiant Volt Lime; prose reads with effortless clarity; monospace telemetry grounds the design in real-time execution.
+**Character:** An instrument's faceplate. The width of the letter carries the authority that weight and tight tracking used to carry, so headings are lighter (500, not 700 or 800) and almost untracked. One family from the headline to the footnote keeps the page calm; the monospace marks what was measured.
+
+### Tokens
+
+The names stay the same, so `PRODUCT.md`'s "keep our font stack" still holds: only the values behind them change.
+
+```css
+--font-sans: var(--font-archivo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+--font-body: var(--font-archivo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+--font-ui: var(--font-sans);          /* --font-button and --font-display too */
+--font-mono: var(--font-martian), ui-monospace, 'SFMono-Regular', monospace;
+
+--weight-display: 500;   --track-display: -0.008em;   --stretch-display: 118%;  /* h1, h2 */
+--weight-title: 500;     --weight-title-strong: 600;  --track-title: 0em;
+--stretch-ui: 108%;                                                             /* h3, button, nav a */
+```
+
+`h1, h2 { font-stretch: var(--stretch-display) }` and `h3, button, nav a { font-stretch: var(--stretch-ui) }` live in `globals.css`; no title declares its own width.
 
 ### Hierarchy
 
-- **Display 1** (`weight: 800`, `clamp(2.4rem, 4.4vw, 4rem)`, `line-height: 1.08`, `letter-spacing: -0.03em`; phones `clamp(2.25rem, 10vw, 3.4rem)`): the hero headline, which names the category and the promise ("Microsoft data & AI consulting / *in production in weeks.*"), never a slogan. Each line wraps balanced. Under the action, one hard fact in quiet body type ("Technical blueprint in 5 business days · Mutual NDA before we see your data"), never a kicker.
-- **Display 2 / Headline** (`weight: 600`, `clamp(2rem, 3vw + 1rem, 3.5rem)`, `line-height: 1.1`, `letter-spacing: -0.03em`): Section headings across the bento grid and methodology phases.
-- **Display 3 / Title** (`weight: 600`, `1.5rem` (24px), `line-height: 1.2`, `letter-spacing: -0.02em`): Bento card titles, feature headers, and modal headings.
-- **Editorial Italic Accent** (`weight: 300`, `font-style: italic`, `color: #c6ff34`, `letter-spacing: -0.03em` to `-0.04em`): Key words and punchlines in titles (`<em>`, `.title-italic`, `.font-editorial`).
-- **Body Large** (`weight: 400`, `clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem)`, `line-height: 1.6`): Subtitles, introductory thesis statements, and hero supporting copy. Maximum line length 65ch.
-- **Body** (`weight: 400`, `1rem` (16px), `line-height: 1.5`): General body copy, feature explanations, and architectural descriptions.
-- **UI / Button** (`weight: 600`, `0.875rem - 1rem`, `font-family: DM Sans` via `--font-ui`): Interactive controls, CTA buttons, tabs, and navigation links.
-- **Label / Monospace** (`weight: 500`, `0.75rem` (12px), `line-height: 1.4`, `letter-spacing: 0.05em`, `text-transform: uppercase`): Section kickers (`> METHODOLOGY`), telemetry tags, phase counters (`01`, `02`), and terminal status indicators.
+- **Display** (`500`, width `118%`, `clamp(2.5rem, 1rem + 4.9vw, 5.5rem)`, `line-height: 1.02`, `letter-spacing: -0.008em`, `text-wrap: balance`): the h1. It says what the reader gains or names the category, never a slogan. Two or three lines; never four on a desktop or five on a phone.
+- **Headline** (`500`, width `118%`, `--type-h2`, `line-height: 1.05`, `letter-spacing: -0.008em`, `text-wrap: balance`): section titles, on the left line of the column.
+- **Title** (`600`, width `108%`, `1.5rem`, `line-height: 1.2`, no tracking): card titles, feature headers, modal headings.
+- **Body Large** (`400`, width `100%`, `clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem)`, `line-height: 1.6`, `text-wrap: pretty`): the line under a title. One sentence, 20 words at most, 65ch at most.
+- **Body** (`400` or `500`, width `100%`, `1rem`, `line-height: 1.6` to `1.8`): everything that is read.
+- **Controls** (`600`, width `108%`, `0.875rem` to `1rem`): buttons, tabs, navigation. The slight extra width makes them read as controls without a second family.
+- **Figures and labels** (Martian Mono `400` or `500`, `0.75rem` to `0.875rem`, `line-height: 1.4`, no tracking, sentence case): figures, dates, currency, units, periods, indexes, the contact email.
+
+### Loading and fallbacks
+
+Both files are served by the site itself (`app/fonts.js`, `next/font/local`): Google Fonts' Latin files, cut to the axes in use, with their OFL licences beside them in `app/fonts/`. Archivo goes from 90 to 55 KB, Martian Mono from 23 to 17 KB. A weight or a width outside the ranges above means cutting the files again. Archivo is preloaded; Martian Mono is not, so the first screen's words arrive first.
+
+While they load, the text is drawn in a system face adjusted to take the same room, so nothing moves when the font lands. Archivo needs three faces because each width has its own metrics; `next/font`'s automatic adjustment is off because it knows only one.
+
+| Fallback face | `font-stretch` | `size-adjust` | `ascent-override` | `descent-override` |
+| :--- | :--- | :--- | :--- | :--- |
+| Archivo Respaldo | `100%` | `98.2%` | `89.4%` | `21.4%` |
+| Archivo Respaldo | `108%` | `110.9%` | `79.2%` | `18.9%` |
+| Archivo Respaldo | `118%` | `119.6%` | `73.4%` | `17.6%` |
+| Martian Respaldo | (none) | `116.6%` | `85.8%` | `17.2%` |
 
 ### Named Rules
 
-**The NeuralNet Font Stack Rule.** Only fonts defined in the official NeuralNet stack (`DM Sans`, `Inter`, `JetBrains Mono`, `Absolut`) may be rendered. System defaults like Arial, Times New Roman, or legacy font pairings are forbidden.
+**The Two Families Rule.** Only Archivo and Martian Mono may be rendered, plus Absolut in the footer's signature. No serif, no third sans, no system default as a choice. Product mockups keep the interface type of the product they show.
 
-**The Title Italic Lime Accent Rule.** Every title element formatted in italics (`<em>` or `.title-italic`) must render in `#c6ff34` (Volt Lime) with a lightweight weight of `300` and tight tracking (`-0.03em` to `-0.04em`). This creates a dynamic, high-contrast signature between the solid white bold display typeface and the radiant lime editorial emphasis.
+**The Three Widths Rule.** Width is the third lever of the hierarchy, next to size and weight, and it has three stops: 118 % announces (h1, h2), 108 % acts (h3, buttons, navigation), 100 % is read (everything else). No widths in between, and never `transform: scaleX` on type: the axis draws a wider letter, a transform only smears one. An illustration built out of letters may stretch their outlines, as long as the stroke keeps its thickness.
 
-**The Two Italics Rule.** Since 2026-11-08 the Volt italic appears in two titles only: the hero's promise ("in production in weeks.") and the closing call ("Let's put it to work."), the page's opening and its ask. Every section title between them is plain white: an italic word in all eight titles read as a template. A test guards it.
+**The One Voice Rule.** A headline is one voice from start to finish: one colour (white), one style (upright), one family. No word in Volt, in a product's colour or in italics. Size, weight, width and the line break carry the emphasis; Volt lives in light, lines, status dots and edges, never in a title's letters. It replaces the Title Italic Lime Accent Rule and the Two Italics Rule.
 
-**The Section Title Rule.** Every section title is set at `--type-h2` (`clamp(2rem, 1.2rem + 2.2vw, 3rem)`), always a step under the hero's h1: 48px against 63px at 1440, 42 against 45 at 1024, 32 against 39 on a phone. A section title never outgrows the page's headline (the Arsenal's had reached 95px).
+**The Measured Figures Rule.** If it was counted, timed, priced or dated, it is set in Martian Mono; if it is said, it is set in Archivo. A figure inside a sentence stays in the sentence's own face. Martian Mono is wide (0.7em per character, against 0.6em for JetBrains Mono): check long strings at 375px and drop them to 12px before letting them wrap.
+
+**The Sentence Case Rule.** No capitals with letter-spacing, no kickers over a title, no `> TERMINAL` prefixes, no numbered eyebrows (01, 02). A label is written the way it is said. A comma does the work of the `·` separator.
+
+**The Section Title Rule.** Every section title is set at `--type-h2` (`clamp(2rem, 1.2rem + 2.2vw, 3rem)`), always a step under the hero's h1 (on the live site: 48px against 63px at 1440, 42 against 45 at 1024, 32 against 39 on a phone). A section title never outgrows the page's headline (the Arsenal's had reached 95px). Every one of them starts on the left line of the container; only a moment that declares something and heads no content (the hero) may be centred.
 
 **The Plain Names Rule.** A heading or a navigation label names what the section holds: Why NeuralBI, Power Platform services, How we deliver, Integrations with your systems, Solutions by industry, Results, Frequently asked questions. The navigation follows the page's order (Services, Process, Integrations, Industries, Results). No metaphors (Manifesto, Arsenal, Protocol, Verticals) and no jargon (seamless, cognitive, zero friction, orchestrated, surgically precise, applied intelligence); a test scans both languages for it. Spanish addresses the reader as *usted* everywhere.
 
-**The Light-on-Dark Breathing Rule.** Because light text on pure black visually bleeds slightly, body text (`--color-ink-2`) must always carry a minimum line-height of `1.5` to `1.6` and letter-spacing between `0` and `0.01em` to prevent typographic crowding.
+**The Light-on-Dark Breathing Rule.** Because light text on pure black visually bleeds slightly, body text (`--color-ink-2`) must always carry a minimum line-height of `1.6` and letter-spacing between `0` and `0.01em` to prevent typographic crowding.
+
+### Migration
+
+Done on 2026-12-29, when «Encuentro» became the home: `app/layout.jsx` serves `archivo` and `martianMono` from `app/fonts.js`, `app/globals.css` holds the tokens above, with `--color-ink-2` at `#b8b8b8` and `--color-ink-3` at `#9c9c9c`, and `test/integrity/fonts.test.js` guards them. DM Sans, Inter and JetBrains Mono are not downloaded any more. The copy still marks the closing title of the home before this one with asterisks, and each site takes them out.
 
 ---
 
@@ -269,7 +314,7 @@ Components are engineered as self-contained precision modules. They share rounde
 ### Buttons
 
 - **Shader Button (every action button; after Framer's Shader Button, `components/ShaderButton.jsx`):**
-  - **Shape:** Full pill (`var(--radius-pill)`), DM Sans 600, white label with a soft dark shadow (`0 1px 10px rgba(0, 0, 0, .55)`).
+  - **Shape:** Full pill (`var(--radius-pill)`), Archivo 600 at 108 %, white label with a soft dark shadow (`0 1px 10px rgba(0, 0, 0, .55)`).
   - **Material:** A slow liquid glow of the button's tone inside a dark pill, with a visible film grain: a deep olive body, the tone gathering in one soft pool of light that drifts along the lower edge, never stripes. The pool covers about a third of the pill; outside it the liquid settles low in the olive body, so the tone never floods the button (measured: mean brightness 31–44 of 255, down from 47–75 in the first version). Under the label the light is capped at the olive middle of the ramp, so white text clears 7:1 in every frame. Over it, a soft inner glow of the tone in `hard-light` (11px, 40%) and a 2px white edge at 24%.
   - **Tone:** Volt by default; in The Arsenal, the product's own colour (`tone={tool.color}`). The palette is derived from the tone in four steps (a deep olive at 8% of the tone, a dark at 25%, a mid at 60%, the tone). When the tone changes, the liquid eases to the new palette in about half a second instead of jumping.
   - **Motion:** The liquid flows in every visible button (shader time 0.62 per second, 1.6× the first version; the pool of light crosses the pill in about 24 s), paused off screen and in hidden tabs, one still frame under reduced motion. **Hover** (fine pointers only): the liquid and the glow recede to 40% into the dark glass (0.4 s, `cubic-bezier(.4, 0, .6, 1)`), the edge brightens and the arrow slips out to the top right and back. **Press:** `scale(.96)`. **Disabled:** the liquid is dimmed to 25% and still. **Ready** (`data-ready`, a form that can be sent): full liquid and an edge tinted with the tone.
@@ -325,12 +370,12 @@ Components are engineered as self-contained precision modules. They share rounde
 - **Portable GLSL:** GLSL ES 1.00, so it compiles in WebGL 1 and 2: every loop counts to a constant (`MAX_LINES`, 32 lines a wave) and stops at its wave's count, and the gradient reads its stops at loop indices, never a computed one.
 - **Lifecycle:** As the Aurora fields: a context within a screen of the viewport, none beyond; drawing pauses as soon as the lines leave the screen, and the shader's clock carries over when a context is remade.
 
-### Cookie notice (`components/CookieBanner.jsx`, `components/ConsentAnalytics.jsx`, `lib/consent.js`)
+### Cookie notice (`components/lab/encuentro/notice/Notice.jsx`, `components/ConsentAnalytics.jsx`, `lib/consent.js`)
 
 - **Honest:** The site sets no cookies of its own (Vercel Web Analytics is cookieless; the language and the choice live in localStorage), so the notice is titled "Cookie-free analytics" and says in one sentence what is measured and what is not (no advertising, no cross-site tracking), with the privacy policy link.
 - **Honoured:** Declining (the button or the ×) drops every analytics event from then on: `ConsentAnalytics` filters through `beforeSend`, reading the choice at send time. A test guards it.
-- **Composition:** An opaque card bottom left (across the bottom inside the gutter on phones), a plain title (no eyebrow), the sentence, and two buttons of equal size, Accept and Decline: declining is as easy as accepting. It sits above the phone's sticky call to action while it is open (z-index 1000 against 990), so the bar never covers its buttons.
-- **From the first frame:** The server draws the notice for everyone; `CONSENT_BOOTSTRAP` (in `<head>`, before the first paint) flags `html[data-consent='pending']` for a visitor who has not chosen (blocked storage counts as not chosen), and CSS shows the notice only under that flag, rising in through a CSS animation. It never pops in after hydration (a late change on a quarter of a phone's screen, which Speed Index charges), and it never flashes for a visitor who already chose. Framer only takes it away.
+- **Composition:** Each site dresses it (its look in «Encuentro» is in its own file). What does not change: a plain title, the sentence, and two buttons of equal size, Accept and Decline: declining is as easy as accepting.
+- **From the first frame:** The server draws the notice for everyone; `CONSENT_BOOTSTRAP` (in `<head>`, before the first paint) flags `html[data-consent='pending']` for a visitor who has not chosen (blocked storage counts as not chosen), and CSS shows the notice only under that flag, rising in through a CSS animation. It never pops in after hydration (a late change on a quarter of a phone's screen, which Speed Index charges), and it never flashes for a visitor who already chose. It is written in both languages, as the first screen is (The Copy on Demand Rule).
 
 ### Intro (`components/intro/NeuralBIIntro.jsx`)
 
@@ -398,7 +443,7 @@ Components are engineered as self-contained precision modules. They share rounde
 
 ### Closing CTA (`components/sections/FooterCTA.jsx`)
 
-- **Composition:** One glass panel with the `EdgeBeam` and the pointer-lit ring, over `SectionAtmosphere` plus a still Volt light behind its lower-left and upper-right corners (faded to black before both seams). On the left the promise (the second line in the Volt italic) and its lede; on the right, across a hairline, the lead form.
+- **Composition:** One glass panel with the `EdgeBeam` and the pointer-lit ring, over `SectionAtmosphere` plus a still Volt light behind its lower-left and upper-right corners (faded to black before both seams). On the left the promise and its lede (on the live site its second line is still in the Volt italic, see Typography, Migration); on the right, across a hairline, the lead form.
 - **Form:** Fields are glass wells (`--radius-md`, a Volt focus ring, Signal Red for errors, linked with `aria-describedby`); the submit is a Shader Button whose edge takes the tone once the form can be sent (`data-ready`); a confidentiality note with a lock icon sits under it. The bottom padding leaves room for the NeuralBI mark on the seam below.
 
 ### Footer (`components/sections/Footer.jsx`) and the NeuralBI mark (`components/NeuralMark.jsx`)
@@ -410,7 +455,7 @@ Components are engineered as self-contained precision modules. They share rounde
 ### Status Badges & Telemetry Pills
 
 - **Monospace Micro-Tag:**
-  - **Typography:** `JetBrains Mono`, 11px / 0.75rem, uppercase.
+  - **Typography:** `Martian Mono` 400, 0.75rem, sentence case, no tracking.
   - **Background:** `rgba(15, 17, 26, 0.85)` with 8px blur and 1px border in subtle accent tone.
   - **Indicator Dot:** 6px circular LED, lit and still, without a halo. State is shown by color, never by a pulse.
 
@@ -444,7 +489,7 @@ Motion explains a change; it is never there to fill the screen or to make conten
 
 ### No arrivals
 
-Section titles, copy, blocks, scenes and cards are rendered in their finished place and stay there: `<Reveal>` and `<CharacterReveal>` (`components/Reveal.jsx`, `components/CharacterReveal.jsx`) keep their props but no longer animate. `CharacterReveal` still renders a title's `*phrase*` as the Volt italic, with punctuation after it upright. The Manifesto's promises and the FAQ cards no longer rise one after another. `useReveal` (`data-count`) stays for the motion that carries information, such as the ROI roll and its proofs, which still arm off screen and play once when seen.
+Section titles, copy, blocks, scenes and cards are rendered in their finished place and stay there: `<Reveal>` and `<CharacterReveal>` (`components/Reveal.jsx`, `components/CharacterReveal.jsx`) keep their props but no longer animate. `CharacterReveal` still renders a title's `*phrase*` as the Volt italic, with punctuation after it upright, until the One Voice Rule reaches the live site. The Manifesto's promises and the FAQ cards no longer rise one after another. `useReveal` (`data-count`) stays for the motion that carries information, such as the ROI roll and its proofs, which still arm off screen and play once when seen.
 
 ### Entrances for what is on screen at load
 
@@ -459,7 +504,7 @@ Checked on 2026-11-07 after the site looked different in Safari on a Mac.
 - **Motion paths are measured.** `EdgeBeam` runs on a `path()` of the panel's measured outline; the beam and its still-light fallbacks are gated on `@supports (offset-path: path(…))`, not on basic shapes in motion paths.
 - **WebGL is opaque.** Every context is created with `alpha: false` and writes alpha 1, so premultiplied-alpha differences between engines cannot change a colour; colours read from CSS are rasterised once to sRGB.
 - **Vendor prefixes.** `backdrop-filter` and `mask` ship with their `-webkit-` twins (written for masks, added by the build for backdrop filters), which Safari 17 and earlier need.
-- **Checking a device.** Open the page with `?diag` (`components/DiagnosticsGate.jsx` loads `components/RenderDiagnostics.jsx` only then): it reports the browser, reduced-motion and reduced-transparency settings, the measured frame rate (Low Power Mode caps it at 30), WebGL and its GPU, the CSS features above, and the state of every live effect (hero lines, Auroras, Shader Buttons, edge beams), with a Copy button. A Mac set to Reduce Motion shows every effect still by design.
+- **Checking a device.** The home before this one had a panel for it (`?diag`), that was deleted with it: it is in the copy (`components/RenderDiagnostics.jsx`), if a phone that is not at hand has to be looked at.
 
 ### Smooth scroll (Lenis, `components/SmoothScroll.jsx`)
 
@@ -492,15 +537,15 @@ Sections share no arrival; each may keep at most one gesture of its own, and onl
 
 ### What loads, and when (performance)
 
-Measured on the production build, 2026-11-09: the home page's first load went from 329 kB to 199 kB of JavaScript (gzip, as `next build` reports it), its own bundle from 150 kB to 56 kB. Keep it there with these rules.
+Measured on the production build of the home before this one, 2026-11-09: its first load went from 329 kB to 199 kB of JavaScript (gzip, as `next build` reports it), its own bundle from 150 kB to 56 kB. Keep it there with these rules.
 
-**The One Font Source Rule.** The three families come from `next/font` only (self-hosted, no third-party stylesheet, nothing render-blocking): DM Sans as one variable file with its optical-size axis and its italic, so a 5rem headline draws the 40pt cut and body copy the 14pt cut; Inter and JetBrains Mono as variable files. `app/globals.css` maps `--font-dm-sans`, `--font-inter` and `--font-jetbrains-mono` onto the `--font-*` tokens, and a token never refers to itself (`--font-sans: var(--font-sans, …)` turns the whole chain invalid and silently drops to whatever else is loaded). A test guards both.
+**The One Font Source Rule.** Every family comes from `next/font` (self-hosted, no third-party stylesheet, nothing render-blocking), and a token never refers to itself (`--font-sans: var(--font-sans, …)` turns the whole chain invalid and silently drops to whatever else is loaded). They are two local files, 72 KB in all (`app/fonts.js`, see Typography), and `test/integrity/fonts.test.js` guards them.
 
-**The Lazy Drawing Rule.** A drawing below the first two screens is a chunk of its own, fetched when its section comes within a screen of the viewport (`useNear` and `lazyModule` in `components/lazyModule.js`): the Arsenal's twelve scenes (the console asks on approach, the accordion and the modal when they open), the three "How we deliver" scenes and the sixteen Industries products (the open sector first, the rest when the browser is idle). What loads together is one chunk (`webpackChunkName`): the Arsenal scenes, the Protocol scenes, one per Industries sector, so shared code ships once per set. The copy, the headings and the stage are always in the server's HTML; the stage keeps its full size before the drawing arrives, so nothing moves and an anchor jump lands where it aims; a figure that carries a name keeps it (and its description) for a screen reader before the drawing arrives. This is the one exception to the Resolved First Rule, and it applies to drawings, never to copy. A drawing whose stage takes its height from its content (the Integrations diagram) stays in the bundle, and so do the Manifesto scenes, one screen under the hero.
+**The Lazy Drawing Rule.** A drawing below the first two screens is a chunk of its own, fetched when its section comes within a screen of the viewport (`useNear` and `lazyModule` in `components/lazyModule.js`): the products of the industries do it (`components/lab/encuentro/sectors/show/Show.jsx`), and the engines of the pictures come after the opening (`components/lab/base/late.js`). The copy, the headings and the stage are always in the server's HTML; the stage keeps its full size before the drawing arrives, so nothing moves and an anchor jump lands where it aims; a figure that carries a name keeps it (and its description) for a screen reader before the drawing arrives. This is the one exception to the Resolved First Rule, and it applies to drawings, never to copy.
 
-**The Light Motion Rule.** Components render framer-motion's `m`, never `motion`; `components/MotionProvider.jsx` (`LazyMotion`, `strict`) loads the features (animation, gestures, in-view, exit, layout) as a chunk right after hydration. Until then an element holds the state the server drew, so nothing the first screen needs for legibility may depend on a framer entrance (the hero's text enters through CSS). A test fails on any `motion` import.
+**The Light Motion Rule.** Nothing imports framer-motion's `motion`, that brings all of its features to the first load: the site only takes `animate` (the intro) and `useReducedMotion` from it, and everything else moves with CSS and with the site's own engine. A test fails on any `motion` import (`test/integrity/siteAudit.test.jsx`). Whoever needs its components uses `m` with `LazyMotion`, and loads the features apart.
 
-**The Copy on Demand Rule.** English ships with the page (the server renders it, every component falls back to it, `lib/translations.en.js`). Spanish (`lib/translations.es.js`) is a chunk fetched as the page boots for a visitor who reads Spanish (a saved choice or the browser's language), and on reaching for the language selector for everyone else (`lib/i18n.js`). The page switches only once the copy is there, never half translated. App code never imports `lib/translations.js` (both languages, for tests and tooling); a test guards it.
+**The Copy on Demand Rule.** English ships with the page (the server renders it, every component falls back to it, `lib/translations.en.js`). Spanish (`lib/translations.es.js`) is a chunk fetched as the page boots for a visitor who reads Spanish (a saved choice or the browser's language), and on reaching for the language selector for everyone else (`lib/i18n.js`). The page switches only once the copy is there, never half translated. **What is read before it lands is in both languages from the server** (`components/lab/base/Both.jsx`, `components/lab/words/first.js`): the first screen, the header, the notice, and the pages of one screen. `LANGUAGE_BOOTSTRAP` (`lib/i18n.js`, in `<head>`) says which one before the first paint and CSS hides the other, so nobody sees the headline change language. On a slow phone it used to be in English for almost two seconds. App code never imports `lib/translations.js` (both languages, for tests and tooling); a test guards it.
 
 **The GPU Only Rule.** A WebGL effect (the hero's lines, the auroras, the Shader Buttons' liquid) draws only where a GPU draws it. Without one (Google's PageSpeed and Lighthouse servers, virtual machines, a blocklisted driver) Chrome hands out a context drawn on the CPU (SwiftShader), and a full-screen shader there freezes the page: on the live site, before this rule, PageSpeed Insights gave up with `DEADLINE_EXCEEDED` and a local Lighthouse run took 336 s with 66 s of blocking time. Every renderer gets its context from `hardwareContext` (`components/webglContext.js`), which asks with `failIfMajorPerformanceCaveat` and rejects a CPU renderer by name; the effect then keeps its still CSS fallback, which must always read as finished. A test guards it. Local headless Chrome uses the machine's GPU, so check the CPU path with `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 
@@ -516,7 +561,7 @@ Measured on the production build, 2026-11-09: the home page's first load went fr
 - **Do** anchor all views in deep obsidian black (`#000000`) to preserve dramatic contrast.
 - **Do** strictly limit Volt Lime (`#c6ff34`) to key interactive conversion triggers, active states, and critical ROI metrics.
 - **Do** use multi-layered inset highlights on buttons and glass cards to maintain a tactile, physical quality.
-- **Do** preserve the exact typography stack: DM Sans for display and controls, Inter for body, JetBrains Mono for telemetry tags, Absolut only for the footer signature.
+- **Do** preserve the exact typography stack: Archivo for every word (118 % for titles, 108 % for controls, 100 % for reading), Martian Mono for figures and labels, Absolut only for the footer signature.
 - **Do** set running text at 16px or more (section lines, product propositions, answers, phase copy); labels, chips and figures inside mockups may be smaller.
 - **Do** give every image its intrinsic `width` and `height` (unless its class sizes only one side) and `loading="lazy"` below the fold.
 - **Do** ease entrances, exits and feedback on `--ease-out` and on-screen travel on `--ease-in-out`; framer-motion springs keep a damping ratio of at least 0.9 (no overshoot).
@@ -527,12 +572,13 @@ Measured on the production build, 2026-11-09: the home page's first load went fr
 - **Do** test all copy and form fields against the mandatory automated test suite before committing code.
 
 ### Don't:
-- **Don't** use light, cream, beige, or sand background palettes under any circumstances.
+- **Don't** use cream, beige or sand backgrounds. A light one, only where a site has chosen it and says so in its own file: in «Encuentro», from the integrations to the questions.
 - **Don't** fall back to corporate IT consulting clichés (e.g., stock photos of handshakes, vague arrows, Accenture-style blue-gradient swooshes).
 - **Don't** use standard Bootstrap or uncustomized Tailwind defaults.
 - **Don't** splash neon colors indiscriminately across borders, backgrounds, and paragraphs.
-- **Don't** introduce fonts outside the documented stack (no Sora, Manrope, Roboto, Fraunces, or Comic Sans).
-- **Don't** use gradient text (`background-clip: text` over a gradient); headlines are solid white with a Volt italic accent.
+- **Don't** introduce fonts outside the documented stack (no Sora, Manrope, Roboto, Fraunces, or Comic Sans), and don't bring DM Sans, Inter, JetBrains Mono or Montserrat back into new work.
+- **Don't** use gradient text (`background-clip: text` over a gradient), and don't colour or slant a word inside a headline; headlines are solid white, in one voice.
+- **Don't** set labels in spaced capitals, and don't put a kicker over a title.
 - **Don't** use bounce or elastic easing (`cubic-bezier` with a value above 1, underdamped springs), or ease-in on anything the visitor is waiting for.
 - **Don't** write `transition: all`; name the properties that change.
 - **Don't** fade, rise, stagger or wipe content in as the page scrolls: a fade-up everywhere reads as a template and slows the page.
@@ -543,3 +589,121 @@ Measured on the production build, 2026-11-09: the home page's first load went fr
 - **Don't** add decorative generic diagrams with fake controls or unstyled placeholders.
 - **Don't** import a below-the-fold drawing, Lenis, the Spanish copy or framer's full `motion` statically; each has its chunk (see What loads, and when).
 - **Don't** call `canvas.getContext('webgl…')` in an effect; ask `hardwareContext`, so a machine without a GPU gets the still fallback instead of a frozen page.
+
+---
+
+## 8. The Sites
+
+**Decided on 2026-12-22.** NeuralBI's home will exist more than once. Each visit gets one of several whole designs by chance, and nobody is told. Somebody who comes back, or who opens the page beside a colleague, finds another site at the same address saying the same thing. The surprise is the idea, so they have to be **different answers to the same brief, and not one design with several skins**.
+
+**Made one at a time, since 2026-12-24.** *«Primero desarrollemos bien esta opción antes de pasar a la siguiente.»* «Encuentro» goes first, from the opening to the form. The other four prototypes, «Señal», «Plano», «Norte» and «Área», were deleted that day at the client's request; a copy is kept outside the repository ([BRIEF.md](components/lab/BRIEF.md), point 8).
+
+> **Status, 2026-12-29: «Encuentro» is the home.** `app/page.jsx` shows `components/lab/encuentro/Site.jsx`, `/encuentro` leads to it, and each section can be seen alone at `/lab`. The versions that were not chosen were deleted that day at the client's request, with a copy outside the repository; «El blueprint» stays in the workshop, on no page. What was chosen, and why, is in [BRIEF.md](components/lab/BRIEF.md).
+>
+> | Section | What was chosen |
+> | :--- | :--- |
+> | Opening | The hands and the symbol, with a white button |
+> | Por qué NeuralBI | «Manos a la obra» |
+> | Cómo entregamos, en tres fases | «Plano, obra y luz» |
+> | Servicios en Power Platform | «Cuatro campos» |
+> | Integraciones con sus sistemas | «Horizonte», in daylight |
+> | Soluciones por industria | «Un caso» |
+> | Lo que cambia en su empresa | «Tinta animada», with no figures: the ones there were not real |
+> | Preguntas frecuentes | «Cuatro discos» |
+> | Closing and form | «Se tocan», with a footer of its own |
+>
+> The options of each section are talked over before anything is built.
+
+| | «Encuentro» |
+| :--- | :--- |
+| **Idea** | A person and a machine join hands to get the work done |
+| **Headline** | *Inteligencia artificial al alcance de su equipo.* |
+| **Material** | Hands made of dots, the symbol's 218 blocks and the finished screens that come out of them, on pure black, in three dimensions. After the phases, four fields of flat colour with everything drawn in ink, and a section in daylight where the client's systems join, told one colour at a time |
+| **What it feels like** | Precise and staged: things are placed |
+| **Button** | Pill Button, plain white |
+| **What the opening shows beside its words** | What NeuralBI builds with: Fabric, Power BI, Power Apps, Power Automate, Copilot Studio |
+| **Its rules** | [DESIGN.encuentro.md](DESIGN.encuentro.md) |
+
+### What is the same, and what is not
+
+| The same in all of them | Each site's own |
+| :--- | :--- |
+| The address, the title, the description and the social image | The opening's headline and the line under it |
+| The sections, their names, their order and their anchors | The picture, the layout and the transitions of every section |
+| Every claim, figure, question and answer, word for word from `lib/translations.*` | The few words its pictures need: a note beside a drawing, what a picture shows for who cannot see it. They live in `components/lab/words/`, one file for each section that comes late, so the first screen does not bring the words of the rest |
+| The one action, and the form's fields, errors and confirmation | The button, and what the form looks like |
+| The links of the header and the footer | How the header and the footer are dressed |
+| Archivo, Martian Mono, Volt, the container and the gutter | Weights, tracking and greys |
+| The intro and the loading screen. What the cookie notice, the legal pages, the thank-you page and the 404 say | How the notice and those pages are dressed. While there is one site they wear its clothes; the second one has to say how whoever comes from it finds them |
+
+### Named Rules
+
+**The Own Drawing Rule.** Each section is designed for its site, from nothing, starting from that site's idea. No `site` prop, no theme, no section component that changes skin. The check: if one could be got from another by changing the picture and the colours, one of them has not been designed yet.
+
+**The Same Promise Rule.** Whoever sees one site must be able to talk to whoever saw another. A claim, a figure or a deadline is never in one of them only, and the order of the sections is the same, so a link to a section, or to a product (`#powerApps`), works in all of them. **The order of the new sites**, since 2026-12-26: why NeuralBI, how we deliver, Power Platform services, integrations, industries, results, questions and the form.
+
+**The Own Bundle Rule.** A visitor downloads one site. No site's folder imports from another's, and `base/` imports from none; a test guards it.
+
+**The Plain Page Rule.** The picture stays behind and the page goes over it: every word is HTML, in reading order, selectable and there from the start. A canvas is one image with one description. Words a picture draws are in the page as well.
+
+**The Room for Words Rule.** Words and scene never compete. On a screen wider than it is tall they stand side by side; on a taller one the words go over the scene; there is nothing in between, and CSS and scene change at the same place (`max-aspect-ratio: 1/1`). The scene is worked out from the measured boxes of the words, in both languages, and never the other way round.
+
+**The Quiet Behind Words Rule.** Behind what is written there is black, or the picture lowers its own light there: no panels, no text shadows. Contrast is measured on the picture as it is drawn, along the whole scroll and not on one capture, and at its lowest it clears 4.5:1 (3:1 for large type).
+
+**The Flat Rule.** «Encuentro» is built in space as far as «Cómo entregamos, en tres fases»: its hands, its blocks and its screens are solid, and stay so. From «Servicios en Power Platform» on it follows this rule, unless a section is chosen in space, more sophisticated and with nothing that depends on the scroll (2026-12-26). Any other site is seen straight from the front: no perspective, nothing that turns in depth, no thickness, no bevel, no camera that swings with the pointer, no reflection that fakes a volume. Things move and turn within the plane of the screen, depth comes only from what covers what, letters are crisp and stand on whole pixels. Asked for on 2026-12-23 (*«Mejor cambiemos las animaciones todas a 2D, me parece que se pueden ver mejor»*) and narrowed the day after (*«para el primer estilo, las animaciones deben de mantenerse 3D»*). The reason is in what perspective does to papers and screens: soft letters, edges that never line up, and a look of something half done.
+
+**The Could Be Used Rule.** What NeuralBI builds is drawn as the thing itself: a paper somebody could read, a screen somebody could press, with real words and figures that add up. Not a symbol of it, not a plate of glass floating in isometry with a glow under it. In «Encuentro» a thing is a model while it is being built, because everything there is built with the same blocks, and then it is what the blocks do that has to be recognised (The Same Breath Rule); where it is handed over it is the real one, and it answers. Its «Servicios en Power Platform» is the exception, since 2026-12-26: what is asked for there is how each characteristic works, opened one by one, and no finished screen with the figures of one company («Cuatro campos», and its Mechanism Rule). That same day it was asked for «Integraciones» as well. Sixteen variations of a report, an app, a flow and an agent taught it: whoever looks wants to see what they would get, finished and in use, and a drawing of it does not take its place. The check: cover the headline; the picture alone still says what happened. Every sample says it is one.
+
+**The One Long Scene Rule.** Each site gets one long scene, the way from the opening to «Why NeuralBI», and opening and section together never go over eight screens. Every other section keeps about its ordinary height; one that goes over three screens says so, and is shown beside a short way of telling the same. In «Encuentro» only the phases do, on a phone: 3.2 screens, and 2.5 on a computer. **From «Servicios en Power Platform» on, no section has a scene that the scroll moves**, and each one is about a screen: it begins by itself when it is seen, and goes on with time and with the pointer. Asked for on 2026-12-25 for «Integraciones» (*«ya es importante que no tengamos un scroll motion, no quiero que la pagina se sienta infinita»*) and the day after for the services too. This page already had a nine-screen pinned story and dropped it on 2026-11-07 because visitors could not skip it (see The Arsenal Console). The scroll is never taken over: a pinned scene follows it, forwards and backwards, and an anchor goes straight to its section.
+
+**The Answering Picture Rule.** Every picture answers three things: a pointer that goes by, a press, and somebody getting ready to press the main action. A finger moves the picture only when it goes sideways; up and down it scrolls the page. Nothing that can only be found by touching is needed to understand the section.
+
+**The Finished Still Rule.** Every scene is a finished picture without motion, without a pointer and without a GPU. With reduced motion it goes from one still to the next, at once and together with its words: the picture of a section is never seen beside the words of the one before, nor its title over the picture that is leaving. Without a GPU the opening shows its still image and the rest is an ordinary page with everything on it, each scene with a still of its own in the visitor's language, and a second one for a screen that stands wherever something is written on it, as big as it was drawn there. Anything that moves by itself for more than five seconds has a pause button (WCAG 2.2.2).
+
+**The It Comes Back Rule.** A picture that loses the graphics card is made again, where the visitor was, as soon as the page is in sight. One that does not last three times over is left as it is without a GPU, complete, and whoever was reading a piece of the page goes on reading it. *Why:* a phone takes the card away from a tab that was left behind another, and whoever comes back to it used to find black where the picture was until they loaded the page again. `useScene.js` does it for every WebGL picture (`test/lab/scene.test.jsx`).
+
+**The Every Card Rule.** A shader only asks for what has one answer on every graphics card. No `smoothstep()` with its edges the wrong way round, no `pow()` of a number that can be negative, no chance taken from the sine of a large number, no canvas the GPU has drawn sent to a texture, no clear canvas sent whole to one. Each of them looks right on the computer it was written on, and leaves a hole, dots in rows, a sign with nothing on it or letters with stepped sides on somebody's phone. A test keeps all five out (`test/lab/shaders.test.js`), and three engines have to paint the same picture (see below).
+
+**The Fewest Layers Rule.** One thing does the whole effect. What a frame has to paint is counted, and a new layer comes in when another one leaves. The check: hide a layer; if nobody misses it, it goes.
+
+**The Black Seam Rule.** A pinned picture goes dark before its last edge arrives, so it never ends in a cut. `Base.module.css` does it with a gradient over the picture; where black over its colours would look dirty, the picture does it itself and the page covers less (`--seam`, and `foot()` in `scene.js`, that says where the page ends). The next section starts from black or takes over what was on the screen; it never starts over a picture that is still leaving.
+
+### What the sites are built on (`components/lab/base/`)
+
+| File | What it is for |
+| :--- | :--- |
+| `film.js` | The camera. A scene is painted in light with no ceiling (WebGL2), what is too bright spills over in five halos, and a last pass develops it with its grain. It takes the picture down a step after half a second of slow frames, never lower than 55 %. Each site has its own recipe, and two shaders with one name are an error (`join`): a thing would be painted with the other's. The shaders of what comes later are added to it while it runs (`add`) |
+| `late.js` | What a picture needs further down the page, fetched apart from it, and asked for again if the network fails |
+| `scene.js` | Ties a picture to the page: the clock, the pointer, how far each piece marked `data-mark` has gone (`where`, `through`, `lift`) and where the page ends (`foot`) |
+| `useScene.js` | Mounts a site's engine, tells it what may move and makes it again if its context is lost. If it cannot be, it leaves the page without it and whoever was reading in the same place |
+| `clock.js` | Runs only while the picture is on the screen, the tab is visible and nobody has paused it |
+| `captions.js` | The words of a pinned scene, that change in place. And the ones of a section whose picture has not come yet, that are read one at a time (`createTurns`) |
+| `places.js` | Where the words are: `inkOf`, tight to each line |
+| `noise.js` | `NOISE`, and `hash()` and `sq()`, chance and squares that come out the same on every graphics card |
+| `colours.js` | A palette's hex values as light, so the film gives them back exactly |
+| `whole.js` | Keeps together what is read as one: «pro-code», «no en trimestres» |
+| `products.js`, `useAddress.js` | The four products of «Servicios», in the site's order, and the address each one has (`#powerBi`) |
+| `Both.jsx` | What is read before the visitor's language is known, in both of them |
+| `comesBack.js` | The header leaves with the first screen and comes back when whoever reads goes up |
+| `here.js` | Whether a section is on this page or on the home, for the links that lead to it |
+| `Words.jsx`, `Header.jsx`, `CallLabel.jsx`, `PauseControl.jsx` | The title, the actions, the header and the pause button, that each site dresses |
+
+### The draw (planned, not built)
+
+- **One address.** `/` is the only public one. Each design is a static route of its own, with its own code. `middleware.js` picks one by chance on `/` and serves it there.
+- **One page for search engines.** Same title, description and social image, a canonical that points to `/` in all of them, and never `noindex`. Who is asking does not change the draw: a crawler gets one of them as anybody does. Somebody who types the inner route goes to `/?sitio=…` with a temporary redirect.
+- **One site a visit.** Going to a legal page and back must not change the design. The choice stays in `sessionStorage` and the links to the home carry it (`?sitio=`); the address is cleaned on arrival. No cookie: the notice promises the site sets none.
+- **Sharing.** A plain link draws again. A link with `?sitio=` opens the one it names, for demos and support.
+- **To be decided:** which designs join «Encuentro» in the draw. And pure chance every time, or chance the first time and another one on the next visit (`localStorage`): the second makes sure whoever comes back is surprised.
+- **To be measured:** which of them brings more calls. It only needs the site's name beside each lead, and has to be approved first, because it changes what the form sends.
+
+### Before a section is shown
+
+1. **It has been looked at**, not only tested, at 1920×1080, 1440×900, 1280×720, 1024×768, 768×1024, 390×844, 390×664, 320×568 and 844×390, in Spanish and in English.
+2. **Contrast** measured along its whole scroll at the widest and the narrowest of them.
+3. **Volt** measured: the 10 % Volt Rule counts bright Volt, not everything green.
+4. **Keyboard, reduced motion and no GPU** (`--use-angle=swiftshader --enable-unsafe-swiftshader`), each with its own capture. The Tab key goes down the page and back up: what has the focus is always seen, and the page stays where it is from one name to the next when both are on the screen. A name that comes on with its section takes the page there (`arrive.js`), and what cannot be read cannot be pressed (`captions.js`). With reduced motion the changes are looked at too, not only the pictures: in steps of a tenth of a screen, coming in and going out. And the finished stills painted by three engines (`--use-angle=d3d11`, `gl` and `vulkan`, the last two being what phones and Linux paint with): if more than one pixel in a hundred changes, something in a shader has no single answer. Look at where they change: the edges of the small letters on a sheet do not count, because each card softens a texture in its own way.
+5. **Addresses.** Every `#address` of the section is followed at the nine sizes: when the page stops there, what it names is whole on the screen and nothing else is written over it. How high that is, each one says with `scroll-margin-top`. The pages with a fixed header keep 100px over every address (`app/globals.css`); the header of these ones never comes back by itself when the page goes to an address, so they do without them (`Base.module.css`), or whatever is at the top of the screen would count as covered and the page would move to show it. Each one is also opened directly ten times or more, at full speed: when Next wakes before the first picture is painted, the browser forgets where it was going, and some visits, about one in ten, stayed at the top (`base/useAddress.js` takes it there).
+6. **Weight.** A site's first load stays under 200 kB of JavaScript, as `next build` reports it (8 kB of a workshop page's are the workshop's own). «Encuentro», whole, is over it: 212 kB on 2026-12-29, because the code of its nine sections comes with the page. What the first visit downloads in all went down, though, from 745 to 625 kB. The first thing to take out is the code of the sections after the industries. What is below the first two screens follows The Lazy Drawing Rule. Where all the page is one picture, the engine of each section after the opening is a chunk of its own: it is asked for when the opening has been on the screen for three seconds or the page has left it, whichever is first (`late.js`), and no page imports it (`test/lab/late.test.jsx`).
+7. **Tests** in `test/lab/`, and the whole suite, green.
+8. **A real phone**, Firefox and Safari before anything ships. Up to 2026-12-29 the home has only been checked in a desktop computer's Chrome, at phone sizes too.

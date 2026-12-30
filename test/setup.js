@@ -7,12 +7,8 @@ import { preloadLanguage } from '../lib/i18n';
 // Spanish arrives, so a switch shows at once. test/context/LanguageLoading.test.jsx covers the chunk itself.
 beforeAll(() => preloadLanguage('es'));
 
-// Mock next/font/google for Vitest environment
-vi.mock('next/font/google', () => ({
-  DM_Sans: () => ({ className: 'font-dm-sans', variable: '--font-dm-sans' }),
-  Inter: () => ({ className: 'font-inter', variable: '--font-inter' }),
-  JetBrains_Mono: () => ({ className: 'font-mono', variable: '--font-jetbrains-mono' }),
-}));
+// next/font only runs inside a build: here a face is its variable.
+vi.mock('next/font/local', () => ({ default: ({ variable }) => ({ className: variable, variable }) }));
 
 // Cleanup DOM after each test
 afterEach(() => {

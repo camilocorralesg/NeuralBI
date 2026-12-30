@@ -1,0 +1,45 @@
+/* The results: six pictures in one ink on white paper, that move when somebody is on them. The dots are printed by its engine over the cells and under the words. */
+.section { --pad: clamp(18px, 1.6vw, 26px); position: relative; padding: clamp(56px, 8.5svh, 92px) var(--gutter) clamp(64px, 9.5svh, 104px); background: var(--ground); color: var(--ink); font-family: var(--font-ui); font-stretch: var(--stretch-ui); }
+.wall { position: relative; margin-top: clamp(26px, 4.4svh, 44px); }
+.wall ul { display: grid; grid-template: "one one three three three four four four" 1.08fr "one one two two five five six six" 1fr / 1.32fr 1.32fr 1fr 1fr 1fr 1fr 1fr 1fr; gap: 12px; height: clamp(580px, calc(100svh - 252px), 780px); margin: 0; padding: 0; list-style: none; }
+.wall li { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: clamp(16px, 1.5vw, 22px); background: #ffffff; }
+.wall li:nth-child(1) { grid-area: one; } .wall li:nth-child(2) { grid-area: two; } .wall li:nth-child(3) { grid-area: three; }
+.wall li:nth-child(4) { grid-area: four; } .wall li:nth-child(5) { grid-area: five; } .wall li:nth-child(6) { grid-area: six; }
+.ink { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+
+/* Where each picture goes: a square, down and to the right. The hands come in by the edge of theirs. */
+.picture { position: absolute; right: 0; bottom: 0; height: 86%; aspect-ratio: 1; }
+.wall li:nth-child(1) .picture { right: 1%; bottom: 1%; width: 98%; height: auto; }
+.wall li:nth-child(2) .picture, .wall li:nth-child(5) .picture, .wall li:nth-child(6) .picture { bottom: -3%; height: calc(100% - 86px); }
+/* Without a graphics card the tones of each picture are seen as they are, with no dots. */
+.section[data-plain] .picture { background: url("/NeuralBI/assets/lab/encuentro/moving.webp") calc(var(--at) * 20%) 0 / 600% 200%; }
+
+.wall li > div { display: grid; position: relative; z-index: 2; gap: 7px; padding: var(--pad); pointer-events: none; }
+.wall h3 { max-width: 13em; font-size: clamp(1.125rem, .82rem + .66vw, 1.4375rem); font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.12; letter-spacing: -.018em; text-wrap: balance; }
+.wall li:first-child h3 { font-size: clamp(1.625rem, 1rem + 1.3vw, 2.375rem); line-height: 1.05; }
+.wall p { max-width: 22em; color: var(--lead); font-size: .9375rem; line-height: 1.36; text-wrap: pretty; }
+.wall li:nth-child(n + 3):nth-child(-n + 4) h3 { max-width: none; }
+.wall li:nth-child(n + 3):nth-child(-n + 4) p { max-width: 13.5em; }
+
+/* Each card comes in as a blank sheet; its words come with the print, and its picture is printed by the engine. */
+.section h2 { transition: opacity .7s var(--ease-out), transform .8s var(--ease-out); }
+.section[data-waits] h2 { opacity: 0; transform: translateY(18px); }
+.wall li { transition: opacity .5s calc(var(--late, 0) * .12s) var(--ease-out), translate .9s calc(var(--late, 0) * .12s) var(--ease-out); }
+.wall li > div, .section[data-plain] .picture { transition: opacity .7s calc(.3s + var(--late, 0) * .12s) var(--ease-out); }
+.wall li[data-blank] { opacity: 0; translate: 0 44px; }
+.wall li[data-blank] > div, .section[data-plain] .wall li[data-blank] .picture { opacity: 0; }
+
+@media (max-aspect-ratio: 1/1) {
+  .wall ul { grid-template: none / 1fr; grid-template-rows: 448px; grid-auto-rows: 208px; gap: 10px; height: auto; }
+  .wall li:nth-child(n) { grid-area: auto; }
+  .wall li:first-child .picture { right: 5%; width: 90%; }
+  .wall li:nth-child(n + 2) .picture { bottom: 0; height: 84%; }
+  .wall li:nth-child(n + 2) > div { max-width: 56%; }
+}
+@media (min-width: 640px) and (max-aspect-ratio: 1/1) {
+  .wall ul { grid-template-columns: 1fr 1fr; grid-auto-rows: 250px; }
+  .wall li:first-child { grid-column: 1 / -1; }
+  .wall li:first-child .picture { width: auto; height: 96%; }
+  .wall li:nth-child(n + 2) .picture { height: 68%; }
+}
+@media (prefers-reduced-motion: reduce) { .section, .section * { transition: none !important; } }

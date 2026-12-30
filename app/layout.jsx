@@ -1,38 +1,19 @@
 import './globals.css';
-import { DM_Sans, Inter, JetBrains_Mono } from 'next/font/google';
 import ConsentAnalytics from '../components/ConsentAnalytics';
-import CookieBanner from '../components/CookieBanner';
-import MotionProvider from '../components/MotionProvider';
 import NeuralBIIntro from '../components/intro/NeuralBIIntro';
 import { INTRO_BOOTSTRAP } from '../components/intro/choreography';
-import { CONSENT_BOOTSTRAP } from '../lib/consent';
+import Notice from '../components/lab/encuentro/notice/Notice';
+import { firstOf } from '../components/lab/words/first';
 import { LanguageProvider } from '../context/LanguageContext';
+import { CONSENT_BOOTSTRAP } from '../lib/consent';
+import { LANGUAGE_BOOTSTRAP } from '../lib/i18n';
+import en from '../lib/translations.en';
+import es from '../lib/translations.es';
+import { archivo, martianMono } from './fonts';
 
-// The three families, self-hosted by next/font (no third-party stylesheet, no render-blocking request). Variable
-// files: DM Sans keeps its optical-size axis and its italic, so a 5rem headline draws the 40pt cut and body copy the
-// 14pt cut, exactly as before. app/globals.css maps these variables onto the --font-* tokens.
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-// The mono only labels drawings below the hero, so it is not preloaded: its 40 KB would compete with the first
-// screen's CSS and faces on a slow connection.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-  preload: false,
-});
+// What the first screen says, in both languages: the server writes both and the visitor only sees one. The rest of the Spanish copy stays on
+// the server, that is where this file runs.
+const FIRST = { en: firstOf(en), es: firstOf(es) };
 
 export const metadata = {
   metadataBase: new URL('https://neuralbi.com'),
@@ -75,21 +56,20 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${martianMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_BOOTSTRAP }} />
         <link rel="icon" type="image/svg+xml" href="/NeuralBI/favicon.svg" />
         <link rel="icon" type="image/png" href="/NeuralBI/favicon.png" />
         <link rel="apple-touch-icon" href="/NeuralBI/apple-touch-icon.png" />
       </head>
       <body>
         <NeuralBIIntro />
-        <LanguageProvider>
-          <MotionProvider>
-            {children}
-            <CookieBanner />
-          </MotionProvider>
+        <LanguageProvider first={FIRST}>
+          {children}
+          <Notice />
         </LanguageProvider>
         <ConsentAnalytics />
       </body>

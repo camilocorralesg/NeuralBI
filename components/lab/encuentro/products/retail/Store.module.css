@@ -1,0 +1,96 @@
+.phones { justify-items: center; }
+.place { display: grid; grid-template-columns: repeat(3, 21.4em); justify-content: space-between; width: 77em; height: 100%; min-height: 0; }
+.app { display: flex; flex: 1; flex-direction: column; gap: .8em; min-height: 0; padding: .1em 1em 1.1em; }
+.app small { color: var(--lead); font-size: var(--small); }
+.app strong { font-weight: 600; letter-spacing: -.01em; }
+
+/* What is done at the end of each phone, and what follows from it. */
+.press { display: grid; margin-top: auto; transition: opacity .32s var(--ease-out); }
+.press > span { height: 3em; }
+.press:not([data-on]) { opacity: .28; }
+.web { margin: -.1em 0 0; color: var(--lead); font-size: var(--small); line-height: 1.35; text-align: center; text-wrap: balance; transition: color .3s var(--ease-out), opacity .3s var(--ease-out); opacity: .5; }
+.web[data-on] { color: var(--ink); opacity: 1; }
+.ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .8em; padding: .75em .85em; border-radius: 1em; background: var(--screen); transition: background-color .4s var(--ease-out); }
+.ask[data-tone='told'] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
+.ask > div { display: grid; gap: .1em; min-width: 0; }
+.ask strong { font-size: max(.95em, 11px); }
+
+/* The camera, and the label of the box in front of it. */
+.scan { position: relative; display: grid; flex: 1; place-items: center; min-height: 9.4em; border-radius: 1.2em; background: var(--plate); }
+.box { display: grid; gap: .5em; width: 14.6em; padding: .75em .8em; border-radius: .5em; background: #ffffff; color: #0a0b08; }
+.box > span { display: flex; gap: .7em; align-items: baseline; justify-content: space-between; white-space: nowrap; }
+.box small { color: #4a5047; }
+.box strong { font-size: max(1.05em, 11px); }
+.box svg { width: 100%; height: 2.7em; }
+.box rect { fill: #0a0b08; }
+.scan > i { position: absolute; width: 1.5em; height: 1.5em; border: .2em solid var(--told); }
+.scan > [data-corner='0'] { top: .8em; left: .9em; border-right: 0; border-bottom: 0; border-top-left-radius: .6em; }
+.scan > [data-corner='1'] { top: .8em; right: .9em; border-bottom: 0; border-left: 0; border-top-right-radius: .6em; }
+.scan > [data-corner='2'] { bottom: .8em; left: .9em; border-top: 0; border-right: 0; border-bottom-left-radius: .6em; }
+.scan > [data-corner='3'] { right: .9em; bottom: .8em; border-top: 0; border-left: 0; border-bottom-right-radius: .6em; }
+.scan > b { position: absolute; top: 50%; right: 1.6em; left: 1.6em; height: .2em; margin-top: -.1em; border-radius: 99em; background: var(--told); animation: sweep .64s var(--ease-in-out) infinite alternate; }
+@keyframes sweep { from { transform: translateY(-2.4em); } to { transform: translateY(2.4em); } }
+.tally { display: grid; gap: .45em; font-size: max(.9em, 11px); }
+.tally strong { font-size: 1.4em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1; }
+.boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4em; list-style: none; }
+.boxes li { display: grid; place-items: center; height: 2.1em; border-radius: .55em; background: var(--g1); color: var(--lead); font-size: max(.85em, var(--small)); font-weight: 500; transition: background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.boxes li[data-state='here'] { background: color-mix(in srgb, var(--told) 30%, var(--card)); color: var(--ink); }
+.boxes li[data-state='lost'] { background: var(--ink); color: var(--card); }
+.lines { display: grid; list-style: none; }
+.lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7em; padding: .35em 0; border-top: 1px solid var(--g1); font-size: max(.9em, 11px); }
+.lines li:first-child { border-top: 0; }
+.lines b { font-weight: 600; }
+.lines b small { font-size: max(.89em, 11px); font-weight: 500; }
+
+/* The day of the store, from opening to close, and who is where. */
+.day { display: grid; flex: 1; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: .5em; min-height: 0; padding: .85em .9em; border-radius: 1em; background: var(--screen); }
+.crowd { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .22em; align-items: end; min-height: 0; margin-left: 3.5em; }
+.crowd i { border-radius: .25em .25em 0 0; background: var(--g2); }
+.crowd i[data-lit] { background: var(--g3); }
+.posts { display: grid; gap: .28em; }
+.posts > div { display: grid; grid-template-columns: 3.28em repeat(10, minmax(0, 1fr)); gap: .22em; align-items: center; }
+.posts > div > small { grid-column: 1; grid-row: 1; white-space: nowrap; }
+.posts > div > span { overflow: hidden; grid-row: 1; padding: .32em .5em; border-radius: .5em; background: var(--g1); font-size: var(--small); font-weight: 500; line-height: 1.1; white-space: nowrap; transition: background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.posts [data-gap] { background: var(--ink) !important; color: var(--card); text-align: center; }
+.posts [data-gap='done'] { background: var(--told) !important; color: #0a0b08; }
+.parts { display: flex; justify-content: space-between; margin-left: 3.5em; line-height: 1; }
+.team { display: grid; list-style: none; }
+.team > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7em; margin: 0 -.35em; padding: .5em .6em; border-radius: 1em; }
+.team > li:first-child { padding: .1em .35em .45em; font-size: max(.9em, 11px); }
+.team > li[data-lit] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
+.team div { display: grid; gap: .05em; }
+.team div strong { font-size: max(.9em, 11px); }
+.chat { display: grid; gap: .4em; font-size: max(.85em, var(--small)); line-height: 1.3; }
+.chat p { justify-self: end; padding: .55em .85em; border-radius: 1.1em 1.1em .3em; background: var(--g1); white-space: nowrap; transition: background-color .3s var(--ease-out), color .3s var(--ease-out); }
+.chat p[data-on] { background: var(--ink); color: var(--card); }
+.chat p[data-back] { justify-self: start; border-radius: 1.1em 1.1em 1.1em .3em; background: none; color: var(--lead); box-shadow: inset 0 0 0 1px var(--g1); }
+.chat p[data-back][data-on] { background: color-mix(in srgb, var(--told) 40%, var(--card)); color: var(--ink); box-shadow: none; }
+
+.coat { position: relative; flex: 1; min-height: 0; border-radius: 1.2em; background: var(--screen); }
+.coat svg { position: absolute; inset: .7em 0; width: 100%; height: calc(100% - 1.4em); }
+.item { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 .1em; }
+.item > div { display: grid; gap: .1em; }
+.item > div > strong { font-size: max(1.05em, 11px); }
+.item > strong { font-size: 1.5em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.checks { display: grid; list-style: none; }
+.checks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7em; padding: .45em .1em; border-top: 1px solid var(--g1); }
+.checks span { font-size: max(.9em, 11px); }
+.checks small { transition: opacity .3s var(--ease-out); }
+.checks li:not([data-on]) small { opacity: .4; }
+.bill { display: grid; padding: .35em .95em; border-radius: 1em; background: var(--screen); }
+.bill p { display: flex; align-items: baseline; justify-content: space-between; gap: .6em; padding: .5em 0; border-top: 1px solid var(--g1); font-size: max(.9em, 11px); }
+.bill p:first-child { border-top: 0; }
+.bill p:not(:last-child) span { color: var(--lead); }
+.bill b { font-weight: 500; }
+.bill p:last-child { font-weight: 600; }
+.bill p:last-child b { font-weight: 600; }
+
+/* A narrow place has room for the phone that is in the hand. */
+@container product (max-width: 960px) {
+  .place { grid-template-columns: 21em; justify-content: center; width: 100%; }
+  .place > * { grid-area: 1 / 1; opacity: 0; transition: opacity .3s .55s var(--ease-out); }
+  .place[data-turn='0'] > :nth-child(1), .place[data-turn='1'] > :nth-child(2), .place[data-turn='2'] > :nth-child(3) { opacity: 1; }
+  .app { gap: .7em; }
+  .box { width: 14em; }
+}
+@media (prefers-reduced-motion: reduce) { .scan > b { display: none; } }

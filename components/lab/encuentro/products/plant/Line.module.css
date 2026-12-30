@@ -1,0 +1,104 @@
+.body { grid-template: 12.4em minmax(0, 1fr) 10em / repeat(12, minmax(0, 1fr)); }
+.body > [data-area='line'] { grid-area: 1 / 1 / auto / span 12; }
+.body > [data-area='oee'] { grid-area: 2 / 1 / auto / span 3; }
+.body > [data-area='heat'] { grid-area: 2 / 4 / auto / span 4; }
+.body > [data-area='chart'] { grid-area: 2 / 8 / auto / span 5; }
+.body > [data-area='cause'] { grid-area: 3 / 1 / auto / span 4; }
+.body > [data-area='ask'] { grid-area: 3 / 5 / auto / span 4; }
+.body > [data-area='does'] { grid-area: 3 / 9 / auto / span 4; }
+.body > .only { display: none; }
+
+/* The line: six machines on one floor, and what each one says of itself. */
+.strip { gap: .5em; padding-bottom: .9em; }
+.line { display: grid; flex: 1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1em; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.line li { display: grid; position: relative; align-content: end; gap: .75em; min-width: 0; --body: var(--g2); --part: var(--g3); --glass: var(--card); }
+.line li[data-at='1'] { --body: var(--ink); --part: var(--lead); --glass: var(--told); }
+.line li[data-at='2'] { --body: var(--told); --part: var(--ink); --glass: var(--card); }
+.line svg { width: 10.8em; height: 5.832em; }
+.line svg :is(path, circle) { fill: var(--body); transition: fill .4s var(--ease-out); }
+.line svg :is(path, circle).dark, .line svg .dark :is(path, circle) { fill: var(--part); }
+.line svg .light { fill: var(--glass); }
+.line li > div::before { content: ''; position: absolute; top: -.4em; right: -1em; left: 0; height: 2px; border-radius: 1px; background: var(--g2); }
+.line li:last-child > div::before { right: 0; }
+.line li > div { display: grid; position: relative; gap: .1em; }
+.line strong { font-size: max(.9em, 11px); font-weight: 600; white-space: nowrap; }
+.line div > span { color: var(--lead); font-size: var(--small); white-space: nowrap; }
+.line li > span { position: absolute; top: -1.85em; left: 5.4em; transform: translateX(-50%); }
+
+.body > [data-area='oee'] { gap: .55em; }
+.total { font-size: 2.3em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.parts { display: grid; flex: 1; gap: .2em; align-content: space-evenly; margin: 0; padding: 0; list-style: none; }
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em; }
+.parts li > :not(:last-child) { font-size: max(.9em, 11px); }
+.parts b { font-weight: 500; }
+.parts li > :last-child { grid-column: 1 / -1; }
+.parts li:not([data-lit]) > :last-child > span { background: var(--g3); }
+.times { color: var(--lead); font-size: var(--small); line-height: 1.15; }
+
+/* What the camera of heat sees, from cold to hot: the hottest is ink. */
+.heat { display: grid; position: relative; flex: 1; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: .12em; min-height: 0; }
+.heat i, .scale i { border-radius: .18em; background: var(--g1); transition: background-color .7s var(--ease-out); }
+.heat i[data-level='0'] { opacity: .55; }
+.panelHeat i[data-level='1'] { background: color-mix(in srgb, var(--told) 24%, var(--g1)); }
+.panelHeat i[data-level='2'] { background: color-mix(in srgb, var(--told) 44%, var(--g1)); }
+.panelHeat i[data-level='3'] { background: color-mix(in srgb, var(--told) 70%, var(--g1)); }
+.panelHeat i[data-level='4'] { background: var(--told); }
+.panelHeat i[data-level='5'] { background: var(--ink); }
+.spot { position: absolute; top: 0; left: 57.7%; transform: translateX(-50%); }
+.scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4em 0; color: var(--lead); }
+.scale > span { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(5, 1fr); gap: .16em; }
+.scale i { height: .5em; }
+.scale small { font-size: var(--small); line-height: 1; }
+.scale small:nth-of-type(2) { text-align: center; }
+.scale small:nth-of-type(3) { text-align: right; }
+
+.chart { gap: .7em; }
+.plot { margin-top: 1.4em; }
+.span { display: flex; justify-content: space-between; margin-left: 6%; color: var(--lead); font-size: var(--small); line-height: 1; }
+.grid, .limit, .was, .breaks, .rests { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.grid { stroke: var(--g1); stroke-width: 1; }
+.limit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.was { stroke: var(--ink); stroke-width: 2.5; }
+.breaks { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 1 6; opacity: calc(1 - var(--solved) * .6); transition: opacity .6s var(--ease-out); }
+.over { fill: var(--ink); opacity: calc((1 - var(--solved)) * .14); transition: opacity .6s var(--ease-out); }
+.rests { stroke: var(--told); stroke-width: 4; }
+.rise { fill: var(--told); opacity: .24; }
+.now { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--g2); opacity: 0; transition: opacity .4s var(--ease-out); }
+.now[data-on] { opacity: 1; }
+.now i { position: absolute; left: .5px; width: .95em; height: .95em; margin: -.475em; border: .22em solid var(--ink); border-radius: 50%; background: var(--screen); }
+.now b { position: absolute; bottom: 100%; left: 0; padding-bottom: .35em; font-size: var(--small); font-weight: 600; line-height: 1; white-space: nowrap; transform: translateX(-50%); }
+.flag { position: absolute; padding: .5em .8em; border-radius: 99em; background: var(--told); color: #0a0b08; font-size: var(--small); font-weight: 500; line-height: 1; white-space: nowrap; opacity: 0; transform: translate(-50%, -120%); transition: opacity .3s var(--ease-out), transform .5s var(--ease-out); }
+.flag[data-on] { opacity: 1; transform: translate(-50%, -160%); }
+.flag[data-ink] { background: var(--ink); color: var(--card); transform: translate(-104%, -120%); }
+.flag[data-ink][data-on] { transform: translate(-112%, -120%); }
+
+/* How it shakes: a bar for each speed, and what each fault sounds like under them. */
+.knocks { display: flex; position: relative; flex: 1; gap: .22em; align-items: flex-end; min-height: 0; padding-bottom: 2.7em; }
+.knocks > i { flex: 1; border-radius: .15em; background: var(--g2); }
+.knocks > i[data-own] { background: color-mix(in srgb, var(--ink) calc(var(--sees) * 100%), var(--g2)); transform: scaleY(calc(.24 + var(--sees) * .76)); transform-origin: 0 100%; transition: transform .8s var(--ease-out), background-color .4s var(--ease-out); }
+.knocks > span { display: grid; position: absolute; bottom: 0; color: var(--lead); font-size: var(--small); line-height: 1.25; text-align: center; transform: translateX(-50%); }
+.knocks > span b { font-weight: 500; }
+.knocks > span[data-own] { color: var(--ink); font-weight: 600; }
+
+/* Before there is something to propose it is one more panel, that says what it is there for. */
+.ask { display: flex; position: relative; flex-direction: column; justify-content: space-between; gap: .9em; padding: 1.1em 1.3em 1.2em; border-radius: 1.05em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
+.ask[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); color: var(--ink); }
+.ask > p { font-size: max(1em, 11px); font-weight: 500; line-height: 1.32; text-wrap: balance; animation: comes .5s var(--ease-out); }
+.ask > span { align-self: flex-start; }
+.ask:not([data-on]) > span { opacity: 0; }
+@keyframes comes { from { opacity: 0; transform: translateY(.5em); } }
+.does { display: grid; flex: 1; align-content: space-evenly; margin: 0; padding: 0; list-style: none; }
+.does li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8em; opacity: .62; transition: opacity .4s var(--ease-out) calc(var(--i) * .25s); }
+.does li[data-on] { opacity: 1; }
+.does li > :first-child { transition-delay: calc(var(--i) * .25s); }
+.does li > :nth-child(2) { font-size: max(.9em, 11px); }
+.does small { color: var(--lead); font-size: var(--small); }
+
+@container product (max-width: 960px) {
+  .body { grid-template: 6.6em minmax(0, 1fr) 9em / 1fr 1fr; }
+  .body > .only { display: flex; }
+  .body > [data-area='figure'] { grid-area: 1 / 1; }
+  .body > [data-area='degrees'] { grid-area: 1 / 2; }
+  .body > [data-area='chart'] { grid-area: 2 / 1 / auto / span 2; }
+  .body > [data-area='ask'] { grid-area: 3 / 1 / auto / span 2; }
+}

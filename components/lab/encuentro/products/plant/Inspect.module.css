@@ -1,0 +1,86 @@
+.canvas { grid-template: minmax(0, 1fr) / 58.4em 19em; justify-content: space-between; align-items: center; }
+.tablet { height: 100%; }
+.phone { height: 40.4em; }
+.app { display: grid; flex: 1; grid-template: 18.4em minmax(0, 1fr) 8.6em / minmax(0, 1fr) 23.4em; gap: .8em; min-height: 0; padding: 0 1.1em 1.1em; }
+.app > [data-area='camera'] { grid-area: 1 / 1 / span 2 / auto; }
+.app > [data-area='checks'] { grid-area: 1 / 2; }
+.app > [data-area='mould'] { grid-area: 2 / 2; }
+.app > [data-area='samples'] { grid-area: 3 / 1; }
+.app > [data-area='ask'] { grid-area: 3 / 2; }
+
+/* What the camera sees. The finding is ink: it needs somebody. */
+.camera { overflow: hidden; align-items: center; justify-content: center; padding: .6em; background: var(--g1); }
+.view { position: relative; width: 28.2em; height: 26.45em; overflow: hidden; border-radius: .6em; }
+.view > svg { width: 100%; height: 100%; overflow: hidden; }
+.corners { fill: none; stroke: var(--g3); stroke-width: 2.4; stroke-linecap: round; }
+.lens { fill: var(--screen); }
+.reach { fill: none; stroke: var(--g3); stroke-width: 2; transition: stroke .4s var(--ease-out); }
+.view[data-found] .reach { stroke: var(--ink); }
+.size { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; opacity: 0; transition: opacity .4s var(--ease-out); }
+.measure { position: absolute; top: 3.4%; left: 37.2%; font-size: var(--small); font-weight: 600; line-height: 1; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); transition: opacity .4s var(--ease-out); }
+.measure[data-long] { top: 54%; left: 17%; transform: translate(-100%, -50%); }
+:is(.size, .measure)[data-on] { opacity: 1; }
+.finding { display: grid; position: absolute; top: 62%; left: 57%; gap: .5em; justify-items: center; width: 38.4%; text-align: center; }
+.finding small { min-height: 2.4em; color: var(--ink); font-size: var(--small); line-height: 1.25; }
+.beam { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; }
+.beam::before { content: ''; position: absolute; bottom: 0; right: 0; left: 0; height: 3px; background: var(--told); }
+.beam[data-on] { opacity: 1; animation: beam 1.7s var(--ease-in-out); }
+@keyframes beam { from { transform: translateY(-96%); } to { transform: translateY(-3%); } }
+
+.checks ul { flex: 1; justify-content: space-between; }
+.value { display: flex; align-items: center; gap: .7em; }
+.value b { font-size: max(.9em, 11px); font-weight: 500; white-space: nowrap; }
+.mould { display: grid; grid-template: auto minmax(0, 1fr) / 12em minmax(0, 1fr); gap: .5em 1.1em; align-items: center; }
+.mould > header { grid-column: 1 / -1; }
+.mould svg { width: 12em; height: 4.54em; }
+.mould path { fill: none; stroke: var(--g2); stroke-width: 1.6; }
+.mould circle { fill: var(--card); stroke: var(--g3); stroke-width: 1.6; transition: fill .4s var(--ease-out), stroke .4s var(--ease-out); }
+.mould circle[data-own] { fill: var(--ink); stroke: var(--ink); }
+.mould rect { fill: var(--g3); }
+.mould p, .job p, .photo p { display: grid; gap: .15em; min-width: 0; }
+.mould strong, .photo strong { font-size: max(.9em, 11px); font-weight: 600; }
+.mould small, .job small, .photo small { color: var(--lead); font-size: var(--small); line-height: 1.25; }
+.samples { display: grid; flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6em; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.samples li { display: flex; align-items: center; justify-content: center; gap: .7em; border-radius: .7em; background: var(--g1); }
+.samples li[data-now] { background: var(--card); box-shadow: inset 0 0 0 2px var(--told); }
+.small { width: 1.75em; height: 3.9em; fill: var(--g3); transition: fill .4s var(--ease-out); }
+.small[data-own] { fill: var(--ink); }
+.samples li > span:not([data-on]) { background: var(--card); }
+.samples li[data-now] > span:not([data-on]) { background: var(--g1); }
+
+.ask { display: flex; flex-direction: column; justify-content: space-between; gap: .5em; padding: .9em 1.1em 1em; border-radius: 1.05em; background: var(--screen); color: var(--lead); transition: background-color .5s var(--ease-out), color .3s var(--ease-out), opacity .32s var(--ease-out); }
+.ask[data-on] { background: color-mix(in srgb, var(--told) 24%, var(--card)); color: var(--ink); }
+.ask > p { font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; animation: comes .5s var(--ease-out); }
+.ask > span { align-self: flex-start; }
+.ask:not([data-on]) > span { opacity: 0; }
+@keyframes comes { from { opacity: 0; transform: translateY(.5em); } }
+
+/* The phone of who changes it: the order was there, and the photo comes into it. */
+.order { display: flex; flex: 1; flex-direction: column; gap: .7em; min-height: 0; padding: .1em .9em 1em; }
+.job { flex: 1; justify-content: space-between; }
+.job svg { width: 100%; height: 6.6em; }
+.mould small, .job strong, .photo small, .ask p, .finding small { text-wrap: balance; }
+.job strong { font-size: max(1em, 11px); font-weight: 600; line-height: 1.25; }
+.when { position: absolute; top: .75em; right: .8em; }
+.parts { padding: 0 .3em; }
+.photo { display: grid; flex: none; grid-template-columns: 4.4em minmax(0, 1fr); align-items: center; gap: .9em; height: 6em; padding: .8em; border-radius: 1.05em; background: var(--screen); transition: background-color .5s var(--ease-out); }
+.photo[data-on] { background: color-mix(in srgb, var(--told) 30%, var(--card)); }
+.photo svg { width: 4.4em; height: 4.4em; overflow: hidden; border-radius: .7em; background: var(--g1); }
+.photo[data-on] svg { background: var(--card); }
+
+@container product (max-width: 960px) {
+  .canvas { grid-template-columns: minmax(0, 1fr); }
+  .canvas > .phone { display: none; }
+  .app { grid-template: minmax(0, 1fr) 4.4em 7.7em / minmax(0, 1fr); gap: .7em; padding: 0 .7em .7em; }
+  .app > [data-area='camera'] { grid-area: 1 / 1; }
+  .app > [data-area='checks'] { grid-area: 2 / 1; }
+  .app > [data-area='ask'] { grid-area: 3 / 1; }
+  /* The camera goes closer, to the thread, and only the check that did not pass is left. */
+  .camera { padding: 0; }
+  .view { width: 24.4em; height: 100%; margin-left: -5em; }
+  .measure { top: 5%; }
+  .finding { top: 84%; }
+  .corners, :is(.size, .measure)[data-long], .finding small, .checks > header, .checks li:not(:last-child) { display: none; }
+  .checks { padding: 0 1em; }
+  .checks li { flex: 1; padding: 0; border: 0; }
+}

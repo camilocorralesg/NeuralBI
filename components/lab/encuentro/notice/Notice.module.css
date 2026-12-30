@@ -1,0 +1,14 @@
+/* The notice of what the site measures: a low bar at the foot of the window, that comes once the opening has been seen. */
+.notice { display: flex; position: fixed; z-index: 50; bottom: max(16px, env(safe-area-inset-bottom, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); gap: 10px; align-items: center; width: min(820px, calc(100vw - 96px)); padding: 12px 12px 12px 22px; border-radius: 24px; background: #111511; color: #c9cfc6; font-family: var(--font-ui); font-stretch: var(--stretch-ui); animation: comes .7s 1.4s var(--ease-out) backwards; }
+.notice p { flex: 1; margin: 0 14px 0 0; font-size: .875rem; line-height: 1.42; text-wrap: pretty; }
+.notice strong { display: block; color: #f1f4ee; font-weight: 500; }
+.notice a { padding: 2px 0; color: #f1f4ee; text-decoration: underline; text-underline-offset: 3px; }
+.notice a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+:global(html:not([data-consent='pending'])) .notice, :global([data-lab]) ~ .notice { display: none; }
+@keyframes comes { from { opacity: 0; transform: translateY(20px); } }
+@media (max-width: 760px) {
+  .notice { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); left: 12px; flex-wrap: wrap; width: auto; padding: 16px; }
+  .notice p { flex-basis: 100%; margin: 0 0 4px; }
+  .notice button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .notice { animation: none; } }

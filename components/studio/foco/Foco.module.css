@@ -1,0 +1,870 @@
+/* Brand Brief — NeuralBI «Foco» (Hero + Por qué NeuralBI)
+ * Material: Deep obsidian diamond-facet lattice illuminated by a calm studio light beam + calibrated watchmaker optical bezel.
+ * Typography: Archivo (500 at 118% display/h2, 600 at 108% controls, 400 body) + Martian Mono for calibrated telemetry & timings.
+ * Color: Pure obsidian (#000000) + restrained deep forest-graphite light (#0c1b12) + Electric Volt (#c6ff34, <4% viewport) strictly for the focal core and active calibration.
+ * Composition: Full-bleed theatrical asymmetric hero (left words clearing, right 580px optical instrument) flowing directly into a morphing optical proof stage for Why NeuralBI.
+ * Seal: A live 120-tick calibrated circular bezel + Volt focal iris that locks onto alignment when approaching the primary CTA.
+ */
+
+.page {
+  --gutter: clamp(20px, 3.5vw, 48px);
+  --container: 1320px;
+  min-height: 100svh;
+  background: #000000;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  padding: 10px 16px;
+  background: #c6ff34;
+  color: #080908;
+  font-weight: 600;
+  z-index: 1200;
+}
+
+.skipLink:focus {
+  left: 16px;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.headerInner {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navLink {
+  color: #b8b8b8;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 10px 0;
+  transition: color 180ms var(--st-ease-out);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.langBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  background: rgba(6, 9, 7, 0.65);
+  color: #c8cfc9;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 160ms var(--st-ease-out), border-color 160ms var(--st-ease-out), transform 120ms var(--st-ease-out);
+}
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 16, 14, 0.72);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 180ms var(--st-ease-out), background-color 180ms var(--st-ease-out), color 180ms var(--st-ease-out), transform 120ms var(--st-ease-out);
+}
+
+.menuBtn {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background: rgba(6, 9, 7, 0.8);
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.mobileMenu {
+  display: flex;
+  flex-direction: column;
+  padding: 12px var(--gutter) 20px;
+  background: #040605;
+  border-bottom: 1px solid #1d241f;
+}
+
+.mobileLink {
+  padding: 14px 0;
+  border-bottom: 1px solid #151b17;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+/* SECTION 1: HERO */
+.hero {
+  position: relative;
+  height: clamp(720px, 100svh, 940px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.heroStage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.coreReadout {
+  position: absolute;
+  left: 69%;
+  top: 52%;
+  transform: translate(-50%, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.coreReadoutTitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #e4ece6;
+  letter-spacing: 0.01em;
+}
+
+.coreReadoutSub {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #c6ff34;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding: 108px 0 92px;
+}
+
+.heroLeft {
+  max-width: min(600px, 49%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.85rem, 0.95rem + 2.15vw, 3.1rem);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.heroSub {
+  margin: 0;
+  font-size: clamp(1.0625rem, 0.96rem + 0.35vw, 1.1875rem);
+  line-height: 1.6;
+  color: #c2c8c4;
+  max-width: 46ch;
+}
+
+.heroCtaWrap {
+  display: flex;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.primaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 9999px;
+  border: 1px solid #f2f4ef;
+  background: #f2f4ef;
+  color: #080a08;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 200ms var(--st-ease-out), border-color 200ms var(--st-ease-out), transform 120ms var(--st-ease-out);
+}
+
+.pillDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #080a08;
+  transition: background-color 200ms var(--st-ease-out);
+}
+
+.heroFact {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #9da6a0;
+}
+
+.heroBottomBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 3;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.scrollLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #aeb6b0;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  min-height: 40px;
+  transition: color 160ms var(--st-ease-out);
+}
+
+.scrollLine {
+  width: 36px;
+  height: 1px;
+  background: #556158;
+}
+
+.pauseBtn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 9, 7, 0.75);
+  color: #b8c0ba;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 160ms var(--st-ease-out), color 160ms var(--st-ease-out), transform 120ms var(--st-ease-out);
+}
+
+/* SECTION 2: WHY NEURALBI */
+.whySection {
+  position: relative;
+  scroll-margin-top: 72px;
+  padding: 76px 0 116px;
+  background: #000000;
+  border-top: 1px solid #161d18;
+}
+
+.whyHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.whyTitle {
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.1rem);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.whySubtitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #b8b8b8;
+  max-width: 52ch;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.chapterRail {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #1e2520;
+}
+
+.chapterBtn {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 28px 20px 28px 24px;
+  border: 0;
+  border-bottom: 1px solid #1e2520;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.56;
+  transition: opacity 200ms var(--st-ease-out), background-color 200ms var(--st-ease-out);
+}
+
+.chapterBtnActive {
+  opacity: 1;
+  background: #070a08;
+}
+
+.chapterBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background-color 200ms var(--st-ease-out);
+}
+
+.chapterBtnActive .chapterBar {
+  background: #c6ff34;
+}
+
+.chapterTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.chapterBody {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #b8b8b8;
+}
+
+.chapterMeta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #c6ff34;
+}
+
+/* Right: Morphing Optical Instrument Stage */
+.instrumentStage {
+  border: 1px solid #1d241f;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 42%, #0c130f 0%, #050706 70%, #030404 100%);
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.instrumentMetaTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.instrumentBadge {
+  color: #c7d1ca;
+}
+
+.instrumentCounter {
+  color: #c6ff34;
+  font-variant-numeric: tabular-nums;
+}
+
+.lensShell {
+  position: relative;
+  width: min(100%, 402px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.lensSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chronoNeedle {
+  transform-origin: 230px 230px;
+  transition: transform 420ms var(--st-ease-out);
+}
+
+.lensOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  pointer-events: none;
+}
+
+.blockedChip {
+  position: absolute;
+  top: 24px;
+  right: 12px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 106, 85, 0.5);
+  border-radius: 9999px;
+  background: rgba(20, 8, 7, 0.92);
+  color: #ff8c7c;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.coreCard {
+  pointer-events: auto;
+  width: min(204px, 78%);
+  padding: 13px 15px;
+  border: 1px solid #2f3b33;
+  border-radius: 10px;
+  background: rgba(8, 11, 9, 0.97);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.coreCardId {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #c6ff34;
+}
+
+.coreCardSupplier {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.coreCardMath {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid #1f2722;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #e4ebe5;
+}
+
+.coreCardDelta {
+  color: #ffb547;
+}
+
+.chronoReadout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  padding-top: 122px;
+  max-width: 190px;
+}
+
+.chronoNum {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 500;
+  font-stretch: 118%;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.chronoUnit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #c6ff34;
+}
+
+.chronoCompare {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #a6b0a9;
+  margin-top: 3px;
+}
+
+.adoptionFootRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.adoptionStat {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #d6dfd8;
+}
+
+.adoptionStatVolt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #c6ff34;
+}
+
+.pcfCard {
+  pointer-events: auto;
+  width: min(232px, 75%);
+  padding: 15px 16px;
+  border: 1px solid #2c3630;
+  border-radius: 12px;
+  background: rgba(9, 12, 10, 0.97);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 220ms var(--st-ease-out);
+}
+
+.pcfCardDone {
+  border-color: #c6ff34;
+}
+
+.pcfMeta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9da6a0;
+}
+
+.pcfTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pcfDetail {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #c4cdc6;
+}
+
+.pcfBtn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #c6ff34;
+  border-radius: 9999px;
+  background: #c6ff34;
+  color: #080a08;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms var(--st-ease-out), color 180ms var(--st-ease-out), transform 120ms var(--st-ease-out);
+}
+
+.pcfBtnDone {
+  background: #131c0e;
+  color: #c6ff34;
+}
+
+.proofFoot {
+  border-top: 1px solid #1b221d;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stepPills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stepPill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #1e2620;
+  border-radius: 8px;
+  background: #080b09;
+  color: #b8c0ba;
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--st-ease-out), color 160ms var(--st-ease-out), background-color 160ms var(--st-ease-out);
+}
+
+.stepPillActive {
+  border-color: #465a31;
+  background: #101610;
+  color: #ffffff;
+}
+
+.monoDim {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9aa39d;
+  white-space: nowrap;
+}
+
+.milestoneRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.msBtn {
+  padding: 10px;
+  border: 1px solid #1e2620;
+  border-radius: 8px;
+  background: #080b09;
+  color: #b8c0ba;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 160ms var(--st-ease-out), background-color 160ms var(--st-ease-out);
+}
+
+.msBtnActive {
+  border-color: #c6ff34;
+  background: #10170d;
+  color: #ffffff;
+}
+
+.msTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #c6ff34;
+}
+
+.msName {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.proofSummary {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #aeb7b0;
+}
+
+/* Closing Transition Strip */
+.closingStrip {
+  margin-top: 72px;
+  padding-top: 36px;
+  border-top: 1px solid #1d241f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.closingHeading {
+  margin: 0 0 6px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-stretch: 118%;
+  color: #ffffff;
+}
+
+.closingBody {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #9da6a0;
+}
+
+/* Fine-pointer hover states */
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover,
+  .scrollLink:hover {
+    color: #ffffff;
+  }
+
+  .langBtn:hover,
+  .pauseBtn:hover,
+  .stepPill:hover,
+  .msBtn:hover {
+    color: #ffffff;
+    border-color: #4d5c52;
+  }
+
+  .headerCta:hover {
+    border-color: #c6ff34;
+    background: #c6ff34;
+    color: #080a08;
+  }
+
+  .primaryPill:hover {
+    background: #c6ff34;
+    border-color: #c6ff34;
+  }
+
+  .chapterBtn:hover {
+    opacity: 0.9;
+  }
+}
+
+.primaryPill:active,
+.headerCta:active,
+.pcfBtn:active,
+.langBtn:active,
+.pauseBtn:active {
+  transform: scale(0.97);
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid #c6ff34;
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    justify-content: flex-start;
+  }
+
+  .heroContent {
+    padding: 92px 0 344px;
+  }
+
+  .heroLeft {
+    max-width: 100%;
+  }
+
+  .coreReadout {
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, 22px);
+  }
+
+  .heroBottomBar {
+    position: relative;
+    bottom: auto;
+    padding: 0 0 22px;
+    justify-content: space-between;
+  }
+
+  .whyHeader,
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .milestoneRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nav,
+  .headerCta {
+    display: none;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stepPills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .heroTitle {
+    font-size: clamp(1.7rem, 6.8vw, 2.25rem);
+    font-stretch: 108%;
+  }
+
+  .instrumentStage {
+    padding: 18px 16px 20px;
+  }
+
+  .whySection {
+    padding: 72px 0 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

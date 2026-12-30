@@ -1,0 +1,97 @@
+.body { grid-template: minmax(0, 1fr) 19.3em / 28.4em minmax(0, 1fr) 22.9em; }
+.body > .thread { grid-area: 1 / 1 / span 2; padding: .1em .6em 0 0; }
+.body > [data-area='ties'] { grid-area: 1 / 2; }
+.body > [data-area='cuts'] { grid-area: 2 / 2; }
+.body > [data-area='deal'] { grid-area: 1 / 3 / span 2; }
+
+.turn { display: grid; gap: .7em; }
+.turn > ul li { padding: .55em 0; }
+.says { display: grid; gap: .8em; opacity: 0; transition: opacity .3s var(--ease-out); }
+.turn[data-says] .says { opacity: 1; }
+.more { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: .5em .5em .5em 1.2em; border-radius: 99em; background: var(--screen); color: var(--lead); font-size: max(.9em, 11px); }
+.more span { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--ink); color: var(--card); }
+.more svg { width: 1.2em; height: 1.2em; stroke-width: 2.2; }
+
+/* The raincoat and what goes with it: the more often, the thicker the line. */
+.ties { position: relative; flex: 1; min-height: 9.6em; }
+.ties > svg { position: absolute; top: 0; left: 0; width: 22em; height: 10em; }
+.ties > svg path { fill: none; stroke: var(--g1); }
+.ties > svg path[data-lit] { stroke: var(--told); stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transition: stroke-dashoffset .9s var(--ease-in-out); }
+.ties[data-on] > svg path[data-lit] { stroke-dashoffset: 0; }
+.hub { display: grid; position: absolute; top: .1em; left: 0; align-content: center; justify-items: center; gap: .15em; width: 9.4em; height: 9.4em; border-radius: 50%; background: var(--g1); transition: background-color .5s var(--ease-out); }
+.ties[data-on] .hub { background: color-mix(in srgb, var(--told) 34%, var(--card)); }
+.hub svg { width: 4.8em; height: 4.8em; }
+.hub strong { font-size: max(.85em, 11px); font-weight: 600; }
+.tie { display: grid; position: absolute; top: .1em; left: 11.2em; grid-template-columns: 4.4em minmax(0, 1fr); align-items: center; gap: .6em; }
+.tie[data-row='1'] { top: 5.1em; }
+.tie > svg { box-sizing: border-box; width: 4.4em; height: 4.4em; padding: .8em; border-radius: 50%; background: var(--g1); transition: background-color .5s var(--ease-out); }
+.ties[data-on] .tie > svg { background: color-mix(in srgb, var(--told) 34%, var(--card)); }
+.tie p { display: grid; gap: .1em; white-space: nowrap; }
+.tie strong { font-size: max(.9em, 11px); font-weight: 600; }
+.tie small { color: var(--lead); font-size: var(--small); opacity: 0; transition: opacity .4s .5s var(--ease-out); }
+.ties[data-on] .tie small { opacity: 1; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; padding-top: .9em; border-top: 1px solid var(--g1); list-style: none; }
+.pairs li { display: flex; align-items: center; }
+.pairs svg { box-sizing: border-box; width: 2.7em; height: 2.7em; padding: .45em; border-radius: 50%; background: var(--g1); }
+.pairs svg + svg { margin-left: -.35em; box-shadow: 0 0 0 .16em var(--screen); }
+.pairs small { margin-left: .75em; color: var(--lead); font-size: var(--small); line-height: 1.3; }
+
+/* Each line keeps as much of its price as it is tall. */
+.cuts { display: grid; flex: 1; grid-template-columns: 8.6em repeat(6, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: .5em .22em; min-height: 0; }
+.cuts > small { color: var(--lead); font-size: var(--small); line-height: 1.2; }
+.cuts > p { display: flex; grid-column: 1; align-items: center; gap: .55em; }
+.cuts > p svg { width: 1.9em; height: 1.9em; }
+.cuts > p span { display: grid; font-size: max(.9em, 11px); font-weight: 600; line-height: 1.15; }
+.cuts > p small { font-size: max(.89em, 11px); font-weight: 500; }
+.cuts > i { display: flex; position: relative; align-items: flex-end; padding: .28em .55em; font-style: normal; line-height: 1; }
+.cuts > [data-rail] { grid-column: 2 / -1; border-radius: .5em; background: var(--g1); opacity: .6; }
+.cuts > i:not([data-rail])::before { content: ''; position: absolute; inset: 0; border-radius: .5em; background: var(--g2); clip-path: inset(var(--off) 0 0 0 round .5em); transition: clip-path .8s var(--ease-in-out), background-color .5s var(--ease-out); }
+.cuts[data-on] > i:not([data-rail], [data-off='0'])::before { background: color-mix(in srgb, var(--told) 48%, var(--card)); }
+.cuts[data-on] > i:is([data-off='35'], [data-off='40'])::before { background: color-mix(in srgb, var(--told) 74%, var(--card)); }
+.cuts[data-on] > i[data-off='50']::before { background: var(--told); }
+.cuts b { position: relative; font-size: var(--small); font-weight: 600; white-space: nowrap; }
+.ends { display: grid; grid-template-columns: 1.25fr 1.25fr .8fr; gap: .8em; margin: 0; padding-top: .8em; border-top: 1px solid var(--g1); }
+.ends dt { color: var(--lead); font-size: var(--small); }
+.ends dd { display: flex; align-items: center; gap: .3em; margin: 0; font-size: max(1.05em, 11px); font-weight: 600; white-space: nowrap; }
+.ends dd small { color: var(--lead); font-size: max(.85em, 11px); font-weight: 500; }
+.ends dd svg { width: .85em; height: .85em; }
+
+/* The page. What changes is crossed out and written again, and the signature is somebody's. */
+.state { display: flex; position: absolute; top: .85em; right: 1.1em; }
+.page { display: flex; flex: 1; flex-direction: column; gap: 1.1em; min-height: 0; padding: 1.6em 1.5em 1.3em; border-radius: .5em; background: #ffffff; color: #0a0b08; box-shadow: 0 0 0 1px var(--g1); }
+.page header { display: grid; gap: .45em; padding-bottom: 1em; border-bottom: 1.5px solid #0a0b08; }
+.page header strong { font-size: 1.4em; font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+.page header p { display: flex; justify-content: space-between; color: #4a5047; font-size: var(--small); white-space: nowrap; }
+.page ol { display: grid; flex: 1; align-content: space-between; min-height: 0; list-style: none; }
+.page li { display: grid; align-content: start; gap: .25em; }
+.page li[data-long] { min-height: 4em; }
+.page li strong { font-size: max(.9em, 11px); font-weight: 600; }
+.page li p { font-size: max(.9em, 11px); line-height: 1.45; }
+.page del { color: #4a5047; text-decoration-thickness: .1em; }
+.page ins { display: inline-block; padding: 0 .32em; margin: 0 -.05em; border-radius: .3em; background: color-mix(in srgb, var(--told) 46%, #ffffff); text-decoration: none; }
+.page footer { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2em; }
+.page footer > div { display: grid; position: relative; grid-template-rows: 3.1em auto; gap: .4em; }
+.page footer small { padding-top: .45em; border-top: 1px solid #0a0b08; color: #4a5047; font-size: var(--small); white-space: nowrap; }
+.page footer > div > span:not(.press) { align-self: end; color: #4a5047; font-size: var(--small); opacity: .7; }
+.page footer svg { position: absolute; top: -.5em; left: 0; width: 10em; height: 3.6em; }
+.page footer path { fill: none; stroke: #0a0b08; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transition: stroke-dashoffset 1.3s var(--ease-in-out); }
+.page footer [data-on] path { stroke-dashoffset: 0; }
+.press { align-self: center; opacity: 0; transition: opacity .25s var(--ease-out); }
+.press[data-on] { opacity: 1; }
+
+@container product (max-width: 960px) {
+  .body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .body > .thread { grid-area: 1 / 1; padding: 0; }
+  .body > [data-area='deal'] { grid-area: 2 / 1; gap: .7em; }
+  .thread { gap: .7em; }
+  .thread header { display: none; }
+  .turn > * { grid-area: 1 / 1; }
+  .turn > ul { align-content: center; transition: opacity .2s var(--ease-out); }
+  .turn > ul li { padding: .2em .2em; font-size: max(.95em, 11px); }
+  .turn > ul em { font-size: var(--small); }
+  .turn[data-says] > ul { opacity: 0; }
+  .page { gap: .4em; padding: .8em 1.1em .7em; }
+  .page li { display: flex; align-items: baseline; justify-content: space-between; }
+  .page footer > div { grid-template-rows: 2.6em auto; }
+  .page footer svg { top: -.5em; width: 9em; height: 3.1em; }
+}

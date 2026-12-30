@@ -1,0 +1,92 @@
+.body { grid-template: 14.8em minmax(0, 1fr) 4.6em / 32.4em minmax(0, 1fr); }
+.body > [data-area='talk'] { grid-area: 1 / 1 / span 3 / auto; }
+.body > [data-area='chart'] { grid-area: 1 / 2; }
+.body > [data-area='net'] { grid-area: 2 / 2; }
+.body > [data-area='ready'] { grid-area: 3 / 2; }
+
+.talk { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1em; min-width: 0; min-height: 0; }
+.thread { gap: 1.2em; }
+.thread > :first-child { font-size: max(1.02em, 11px); }
+/* What it has not looked up yet is there, quiet, and so are the lines of what it is going to say. */
+.agent { min-width: 0; }
+.agent li[data-state][data-state] { padding: .5em 0; }
+.agent li[data-state] > span:first-child { width: 1.5em; height: 1.5em; }
+.agent ul li[data-state='wait'] { opacity: .38; }
+.agent ul li[data-state='wait'] > span:first-child { border-top-color: var(--g1); animation: none; }
+.says { position: relative; }
+.says > span { display: grid; position: absolute; inset: 1.2em 1.1em; gap: .9em; align-content: start; transition: opacity .24s var(--ease-out); }
+.says[data-on] > span { opacity: 0; }
+.says i { height: .55em; border-radius: 99em; background: var(--g1); }
+.says i:last-child { width: 62%; }
+.sources { opacity: 0; transition: opacity .4s var(--ease-out); }
+.sources[data-on] { opacity: 1; }
+.ask { display: flex; align-items: center; gap: 1.2em; min-height: 5.8em; padding: .9em 1.2em; border-radius: 1.05em; background: var(--screen); }
+.ask { transition: background-color .6s var(--ease-out); }
+.ask[data-on] { background: color-mix(in srgb, var(--told) 22%, var(--card)); }
+.ask > p { flex: 1; font-size: max(.95em, 11px); font-weight: 500; line-height: 1.3; }
+.ask:not([data-on]) > p { color: var(--lead); }
+.ask > span { transition: opacity .32s var(--ease-out), transform .16s var(--ease-out), background-color .32s var(--ease-out), color .32s var(--ease-out); }
+.ask:not([data-on]) > span { opacity: 0; }
+
+/* What is sent: the ones to the new account go in one row, right under the line that gets reported. */
+.key { display: flex; position: absolute; top: 1.35em; right: 1.4em; gap: 1.1em; margin: 0; padding: 0; color: var(--lead); font-size: var(--small); list-style: none; }
+.key li { display: flex; align-items: center; gap: .45em; }
+.key li::before { content: ''; width: .75em; height: .75em; border-radius: 50%; background: var(--told); }
+.key [data-i='1']::before { background: var(--g3); }
+.plot { margin-top: .9em; }
+.grid, .limit { fill: none; }
+.grid { stroke: var(--g1); stroke-width: 1; }
+.limit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.dot { position: absolute; width: .58em; height: .58em; margin: -.29em; border-radius: 50%; background: var(--g3); transition: transform .5s var(--ease-out), background-color .32s var(--ease-out); }
+.dot[data-told] { background: var(--told); transform: scale(1.16); }
+.days { position: relative; height: .8em; }
+
+/* Who sends to whom: the accounts on the left, their ways, and the account that gets it all. */
+.net { display: grid; position: relative; flex: 1; grid-template-columns: 19.4em minmax(0, 1fr) 9.6em; min-height: 0; }
+.accounts { display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.accounts li { display: grid; grid-template-columns: 1.3em minmax(0, 1fr) 4.8em 4.4em; align-items: center; gap: .5em; white-space: nowrap; }
+.accounts li > * { transition: opacity .4s var(--ease-out); }
+.accounts:not([data-on]) li:not([data-held]) > * { opacity: .38; }
+.accounts li + li { border-top: 1px solid var(--g1); }
+.accounts :is(strong, b) { font-size: max(.88em, 11px); font-weight: 500; }
+.accounts b { font-weight: 600; text-align: right; }
+.accounts small { color: var(--lead); font-size: var(--small); }
+.accounts li[data-held] small { color: var(--ink); font-weight: 600; }
+.same svg { width: 1.1em; height: 1.1em; stroke-width: 1.9; }
+.ways { position: relative; margin: 0 -3.1em 0 .8em; }
+.ways > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ways path { fill: none; stroke: var(--g2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ways .sends { stroke: var(--told); stroke-width: 3; }
+.ways .stopped { stroke: var(--ink); stroke-dasharray: 2 5; }
+.hub { display: grid; position: absolute; right: 0; justify-items: center; gap: .2em; width: 9.6em; text-align: center; transform: translateY(-1.7em); }
+.hub > span { width: 3.4em; height: 3.4em; margin-bottom: .3em; border-radius: 50%; }
+.hub > span svg { width: 1.5em; height: 1.5em; }
+.hub strong { font-size: max(.92em, 11px); font-weight: 600; white-space: nowrap; }
+.hub small { color: var(--lead); font-size: var(--small); white-space: nowrap; }
+.hub[data-frozen] small { color: var(--ink); font-weight: 600; }
+.shared { display: flex; position: absolute; right: 0; bottom: .2em; align-items: center; gap: .5em; margin: 0; color: var(--lead); font-size: var(--small); line-height: 1.25; }
+.shared svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.9; color: var(--ink); }
+
+.ready { display: grid; grid-template-columns: repeat(3, auto); align-items: center; justify-content: space-between; padding-block: 0; }
+.ready > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .7em; opacity: .55; transition: opacity .32s var(--ease-out); }
+.ready > div[data-on] { opacity: 1; }
+.ready p { display: grid; gap: .1em; margin: 0; white-space: nowrap; }
+.ready strong { font-size: max(.88em, 11px); font-weight: 500; }
+.ready small { color: var(--lead); font-size: var(--small); }
+
+@container product (max-width: 960px) {
+  .body { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .talk { display: contents; }
+  .thread { grid-area: 1 / 1; }
+  .thread > div { justify-self: stretch; max-width: none; }
+  .body > [data-area='net'] { grid-area: 2 / 1; }
+  .ask { grid-area: 3 / 1; flex-direction: column; align-items: flex-start; gap: .8em; justify-content: center; height: 8em; min-height: 0; padding: 0 1em; }
+  .ask > p { flex: none; }
+  .ask:not([data-on]) > span { display: none; }
+  .net { grid-template-columns: 10em minmax(0, 1fr) 8.6em; }
+  .ways { margin: 0 -2.6em 0 .5em; }
+  .accounts li { grid-template-columns: minmax(0, 1fr) auto; }
+  .accounts small, .same { display: none; }
+  .hub { width: 8.6em; }
+}
+@container product (max-width: 300px) { .net { grid-template-columns: 11.6em minmax(0, 1fr) 8.6em; } }

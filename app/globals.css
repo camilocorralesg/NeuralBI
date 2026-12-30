@@ -22,14 +22,20 @@ html {
   font-display: swap;
 }
 
+/* The faces of the visitor's own that stand in for Archivo and Martian Mono until they arrive, sized to take the same room (DESIGN.md, Typography). */
+@font-face { font-family: 'Archivo Respaldo'; src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto'); font-stretch: 100%; size-adjust: 98.2%; ascent-override: 89.4%; descent-override: 21.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Respaldo'; src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto'); font-stretch: 108%; size-adjust: 110.9%; ascent-override: 79.2%; descent-override: 18.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Respaldo'; src: local('Arial'), local('Liberation Sans'), local('Arimo'), local('Roboto'); font-stretch: 118%; size-adjust: 119.6%; ascent-override: 73.4%; descent-override: 17.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Martian Respaldo'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Menlo'); size-adjust: 116.6%; ascent-override: 85.8%; descent-override: 17.2%; line-gap-override: 0%; }
+
 :root {
   /* Core palette */
   --color-paper: #000000;
   --color-paper-2: #121212;
   --color-paper-3: #1a1a1a;
   --color-ink: #ffffff;
-  --color-ink-2: #a1a1aa;
-  --color-ink-3: #71717a;
+  --color-ink-2: #b8b8b8;
+  --color-ink-3: #9c9c9c;
   --color-accent: #c6ff34;
   --color-accent-hover: #d4ff66;
   --color-accent-ink: #000000;
@@ -43,18 +49,28 @@ html {
   --glass-border: rgba(255, 255, 255, 0.08);
   --layer-intro: 99999;
 
-  /* Typography - NeuralNet Stack. The families come from next/font (app/layout.jsx sets --font-dm-sans, --font-inter
-   * and --font-jetbrains-mono on <html>); a token never refers to itself, or the whole chain turns invalid. */
-  --font-sans: var(--font-dm-sans, 'DM Sans'), system-ui, sans-serif;
-  --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
-  /* Controls (buttons, navigation, tabs) speak in the display face: no third sans. */
+  /* Typography, «Instrumento» (DESIGN.md, Typography). The families come from next/font (app/fonts.js; app/layout.jsx sets --font-archivo and
+   * --font-martian on <html>); a token never refers to itself, or the whole chain turns invalid. */
+  --font-sans: var(--font-archivo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: var(--font-archivo), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* One family says everything: titles, text and controls. */
   --font-ui: var(--font-sans);
   --font-button: var(--font-sans);
   --font-serif: var(--font-sans);
   --font-display: var(--font-sans);
-  --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-martian), ui-monospace, 'SFMono-Regular', monospace;
   --font-tech: var(--font-mono);
-  
+  --weight-display: 500;
+  --weight-title: 500;
+  --weight-title-strong: 600;
+  --track-display: -0.008em;
+  --track-title: 0em;
+  /* Its width announces (h1, h2), acts (h3, buttons, navigation) or is read (everything else, at 100%). */
+  --stretch-display: 118%;
+  --stretch-ui: 108%;
+  --type-display: clamp(2.5rem, 1rem + 4.9vw, 5.5rem);
+  --type-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+
   /* Spacing (4pt system) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -126,6 +142,16 @@ html, body {
   line-height: 1.5;
   overflow-x: clip;
 }
+
+/* The three widths of the type. Defaults only: a class always wins over them. */
+:where(h1, h2) { font-stretch: var(--stretch-display); font-weight: var(--weight-display); letter-spacing: var(--track-display); }
+:where(h3, button, nav a) { font-stretch: var(--stretch-ui); }
+
+/* What is written in both languages shows the visitor's from the first frame (components/lab/base/Both.jsx), and what comes after it waits for
+ * the Spanish copy unseen, instead of being read in English first (LANGUAGE_BOOTSTRAP, lib/i18n.js). */
+html[lang='es'] [data-lang='en'],
+html:not([lang='es']) [data-lang='es'] { display: none; }
+html[data-language='late'] [data-words='first'] ~ * { visibility: hidden; }
 
 a {
   color: inherit;

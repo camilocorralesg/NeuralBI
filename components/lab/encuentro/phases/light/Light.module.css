@@ -1,0 +1,39 @@
+/* «Plano, obra y luz». Three symbols side by side, each over what is said of its phase. */
+.section { position: relative; padding: 0 var(--gutter); max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; scroll-margin-top: 4svh; }
+.header { width: min(100%, 34rem, 36vw); padding: 8svh 0 66svh; opacity: var(--seen); }
+.header h2 { text-wrap: balance; }
+@media (min-aspect-ratio: 1/1) { .header h2 { font-size: min(var(--type-h2), 3.3vw); } }
+.scene { height: 150svh; }
+.row { position: sticky; top: min(69svh, 100svh - 15.5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem); }
+.words { opacity: var(--seen); }
+.words h3 { font-size: clamp(1.25rem, .8rem + 1vw, 1.75rem); }
+.words h3 button { padding: 0; border: 0; border-radius: .25rem; background: none; color: inherit; font: inherit; font-stretch: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.words h3 button:focus-visible { outline: 2px solid #c6ff34; outline-offset: .375rem; }
+.words p { margin-top: .625rem; font-size: 1rem; }
+
+/* Where the three do not fit side by side, each one is read while its symbol is in sight. */
+@media (max-aspect-ratio: 1/1), (max-height: 480px) {
+  .row { top: calc(100svh - 17.5rem); grid-template-columns: minmax(0, 1fr); }
+  .scene { height: 222svh; }
+  .phase { grid-area: 1 / 1; }
+  /* Until the picture says which one is on, only the first is seen. */
+  :where(.phase + .phase) .words { opacity: var(--seen, 0); }
+  /* They are written one over another: only the one that is on takes a press. */
+  .phase:not(:has([aria-current])) { pointer-events: none; }
+  .words h3 { font-size: clamp(1.375rem, 6.4vw, 2rem); }
+}
+@media (max-aspect-ratio: 1/1) { .header { width: 100%; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .header p { margin-top: .5rem; font-size: 1rem; }
+  .row { top: calc(50svh - 4rem); }
+  .words h3 { font-size: 1.25rem; }
+  .words p { margin-top: .375rem; font-size: .9375rem; }
+}
+
+/* Without a GPU each phase has its own still over its words, and there is nothing to go to by its name. */
+[data-flat] ~ * .header { padding-bottom: 4svh; opacity: 1; }
+[data-flat] ~ * .scene { height: auto; padding-bottom: 8svh; }
+[data-flat] ~ * .row { position: static; row-gap: 6svh; }
+[data-flat] ~ * .phase { grid-area: auto; pointer-events: auto; }
+[data-flat] ~ * .words { opacity: 1; }
+[data-flat] ~ * .words h3 button { display: contents; }

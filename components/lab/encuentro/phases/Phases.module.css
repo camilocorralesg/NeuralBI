@@ -1,0 +1,19 @@
+/* What the three ways of telling the phases share: how their words are set. Where they go is each one's own. */
+.words h3 { font-size: clamp(1.75rem, 1rem + 2.1vw, 2.875rem); font-stretch: var(--stretch-display); font-weight: 500; line-height: 1.08; letter-spacing: var(--track-display); text-wrap: balance; }
+.words h3 span { display: block; margin-bottom: .5em; color: #a2a7a1; font: 500 1rem/1.2 var(--font-ui); font-stretch: var(--stretch-ui); letter-spacing: 0; }
+.body { margin-top: 1rem; max-width: 27em; color: #c4c8c2; font-size: var(--type-lead); line-height: 1.5; text-wrap: pretty; }
+/* The words that say what the picture is doing right now. */
+.body span { transition: color .45s var(--ease-out); }
+.body span[data-lit] { color: #ffffff; }
+.body span[data-lit="now"] { color: #d8ffa0; }
+
+@media (max-aspect-ratio: 1/1) {
+  .words h3 { font-size: clamp(1.5rem, 7vw, 2.25rem); }
+  .words h3 span { font-size: .9375rem; }
+  .body { margin-top: .625rem; font-size: 1.0625rem; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) { .body { margin-top: .5rem; font-size: 1rem; line-height: 1.4; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .words h3 { font-size: 1.375rem; }
+  .body { margin-top: .5rem; font-size: .9375rem; line-height: 1.4; }
+}

@@ -40,3 +40,5 @@ out/
 # Scratch & Temporary
 scratch/
 *.txt
+# The font licences (SIL OFL) travel with the font files.
+!app/fonts/*.txt

@@ -32,6 +32,6 @@
     "@vitejs/plugin-react": "^6.1.1",
     "happy-dom": "^20.14.5",
     "oxlint": "^1.69.0",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.2"
   }
 }
